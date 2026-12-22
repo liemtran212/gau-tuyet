@@ -147,6 +147,7 @@ const CHUDE=[
  {k:'so',ten:'Số đếm',vi:'số đếm',h:'🔢',ds:[['one','1','số một'],['two','2','số hai'],['three','3','số ba'],['four','4','số bốn'],['five','5','số năm'],['six','6','số sáu'],['seven','7','số bảy'],['eight','8','số tám'],['nine','9','số chín'],['ten','10','số mười']]},
  {k:'than',ten:'Cơ thể',vi:'cơ thể',h:'✋',ds:[['eye','👁️','con mắt'],['ear','👂','cái tai'],['nose','👃','cái mũi'],['mouth','👄','cái miệng'],['hand','✋','bàn tay'],['foot','🦶','bàn chân']]},
 ];
+const TRONGAPP=/Zalo|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent)||window.top!==window||!window.speechSynthesis;
 const SO=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'];
 const DO=['🍎','🍓','🐥','🎈','⭐','🍊','🐟','🧁','🌸','🚗','🦋','🍌'];
 const TENDO={'🍎':'quả táo','🍓':'quả dâu','🐥':'chú gà con','🎈':'quả bóng bay','⭐':'ngôi sao','🍊':'quả cam','🐟':'con cá','🧁':'cái bánh','🌸':'bông hoa','🚗':'ô tô','🦋':'con bướm','🍌':'quả chuối'};
@@ -161,8 +162,8 @@ const chonGiong=()=>{if(!TTS)return;const v=TTS.getVoices();const t=(l)=>v.filte
  const vi=t('vi'),en=t('en-us').concat(t('en-gb'),t('en'));GV.vi=vi.find(x=>/linh|an|google/i.test(x.name))||vi[0]||null;GV.en=en.find(x=>/samantha|karen|google us|aria|jenny/i.test(x.name))||en[0]||null};
 if(TTS){chonGiong();TTS.onvoiceschanged=chonGiong}
 let noi=0;
-function doc(text,lang='vi',xong){if(!xong)luot++;if(!TTS){xong&&xong();return}TTS.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang=='en'?'en-US':'vi-VN';const g=GV[lang];if(g)u.voice=g;u.rate=S.toc*(lang=='en'?0.95:1);u.pitch=1.1;
- noi++;nhacNho(true);u.onend=u.onerror=()=>{noi=Math.max(0,noi-1);if(!noi)nhacNho(false);xong&&xong()};TTS.speak(u)}
+const GIU=[];function doc(text,lang='vi',xong){if(!xong)luot++;if(!TTS){xong&&xong();return}const dang=TTS.speaking||TTS.pending;if(dang)TTS.cancel();const u=new SpeechSynthesisUtterance(text);GIU.push(u);if(GIU.length>20)GIU.shift();u.lang=lang=='en'?'en-US':'vi-VN';const g=GV[lang];if(g)try{u.voice=g}catch(e){}u.rate=S.toc*(lang=='en'?0.95:1);u.pitch=1.1;
+ noi++;nhacNho(true);let xg=false;const ket=()=>{if(xg)return;xg=true;noi=Math.max(0,noi-1);if(!noi)nhacNho(false);xong&&xong()};u.onend=u.onerror=ket;setTimeout(ket,Math.max(4000,text.length*260));const di=()=>{try{TTS.resume();TTS.speak(u)}catch(e){ket()}};if(dang)setTimeout(di,80);else di()}
 let luot=0;function docChuoi(ds){const id=++luot;let i=0;const tiep=()=>{if(id==luot&&i<ds.length){const[t,l]=ds[i++];doc(t,l,tiep)}};tiep()}
 
 /* ===== ÂM THANH & NHẠC ===== */
@@ -239,7 +240,7 @@ nha:()=>`<div class="hang"><h1 class="gian">Chào ${esc(S.ten)}!</h1><span class
  <div class="chao" style="margin:8px 0 18px"><div class="capy">${CAPY}</div><div class="boi">Hôm nay ${esc(S.ten)} muốn học gì nào?</div></div>
  <div class="luoi"><button class="o" data-a="vao" data-v="cv"><span class="hinh">🔤</span>Chữ cái</button><button class="o" data-a="vao" data-v="toan"><span class="hinh">🔢</span>Toán</button><button class="o" data-a="vao" data-v="en"><span class="hinh">🎈</span>Tiếng Anh</button></div>
  <div class="luoi" style="margin-top:16px;grid-template-columns:repeat(3,1fr)"><button class="o nho" data-a="vao" data-v="nhac"><span class="hinh">🎶</span>Nhạc</button><button class="o nho" data-a="vao" data-v="kho"><span class="hinh">🎁</span>Hình dán</button><button class="o nho" data-a="bome" aria-label="Dành cho bố mẹ, giữ 2 giây"><span class="hinh">⚙️</span>Bố mẹ</button></div>
- <p class="ghi" style="text-align:center">Nút Bố mẹ: giữ tay 2 giây để mở.</p>`,
+ ${TRONGAPP?`<p class="boi" style="font-size:19px;margin-top:14px">🔈 Nếu chạm 🔊 mà không nghe tiếng: hãy mở link này bằng <b>Safari</b> (không mở trong Zalo, Facebook hay khung xem trước), rồi Thêm vào Màn hình chính.</p>`:''}<p class="ghi" style="text-align:center">Nút Bố mẹ: giữ tay 2 giây để mở.</p>`,
 cv:()=>`${ve0('Chữ cái tiếng Việt')}<div class="luoi"><button class="o" data-a="cvbang"><span class="hinh">📖</span>Học chữ</button><button class="o" data-a="cvtim"><span class="hinh">🔍</span>Tìm chữ</button><button class="o" data-a="cvdau"><span class="hinh">🧩</span>Chữ gì đây?</button><button class="o" data-a="cvnoi"><span class="hinh">🎤</span>Nói theo</button></div>`,
 cvbang:()=>`${ve0('Học chữ')}<p class="ghi" style="text-align:center;margin:0 0 10px">Chạm vào một chữ để nghe Meomeo đọc.</p><div class="bang">${CV.map((c,i)=>`<button data-a="cvthe" data-v="${i}" class="${S.cv[c[0]]?'da':''}">${c[0]}</button>`).join('')}</div>`,
 cvthe:()=>{const c=CV[V.i];return`${ve0('Chữ '+c[0],1)}<div class="the moi"><p class="chu">${hoa(c[0])}<small>${c[0]}</small></p><div class="anh">${c[3]}</div><div class="tu">${daTo(c[2],c[0])}</div></div>
@@ -274,6 +275,7 @@ bome:()=>`${ve0('Dành cho bố mẹ')}
   <p style="margin:0 0 6px">Tiếng Anh: <b>${GV.en?esc(GV.en.name):'chưa thấy giọng tiếng Anh'}</b> <button data-a="thuen" style="font-size:18px;padding:4px 12px">Nghe thử</button></p>
   <p style="margin:0 0 6px">Luyện nói: <b>${SR?'máy hỗ trợ nghe giọng':'máy chưa hỗ trợ, bố mẹ nghe và chấm giúp bé'}</b></p>
   ${GV.vi?'':'<p class="ghi" style="margin:6px 0 0">Trên iPad: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt → tải giọng Linh.</p>'}
+  <p class="ghi" style="margin:6px 0 0"><b>Không nghe tiếng?</b> 1) Tắt chế độ im lặng (vuốt mở Trung tâm điều khiển, tắt biểu tượng chuông gạch chéo) và tăng âm lượng. 2) Mở bằng Safari, không mở trong Zalo hay khung xem trước. 3) Tải giọng tiếng Việt như hướng dẫn trên.</p>
   <p class="ghi" style="margin:6px 0 0">Khi bé bấm 🎤, tiếng nói được gửi tới dịch vụ nhận giọng của Apple/Google để chấm. App không lưu ghi âm.</p></div>
  <label>Tiến độ</label><p style="margin:0;font-size:20px">⭐ ${S.sao} sao · ${Object.keys(S.cv).length}/29 chữ Việt · ${Object.keys(S.en).length}/26 chữ ABC</p>
  <div class="nut2"><button data-a="luuten" style="background:var(--d);color:#fff">Lưu và quay lại</button><button data-a="xoa">Xóa tiến độ</button></div>`,
@@ -352,7 +354,8 @@ let giu;app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a
 ['pointerup','pointerleave','pointercancel'].forEach(k=>app.addEventListener(k,()=>clearTimeout(giu)));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){tatNhac();TTS&&TTS.cancel()}else if(S.nhac&&V.m!='moi')batNhac()});
 // iPad cần một lần chạm để bật âm thanh
-document.addEventListener('pointerdown',function m1(){ac();if(S.nhac&&S.ten&&!choi)batNhac();document.removeEventListener('pointerdown',m1)},{once:true});
+const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}if(TTS&&!moKhoa.xong){moKhoa.xong=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='vi-VN';TTS.speak(u)}catch(e){}}};
+['touchend','pointerdown','click'].forEach(k=>document.addEventListener(k,function m1(){moKhoa();if(S.nhac&&S.ten&&!choi)batNhac()},{once:true,capture:true}));
 ap();ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});navigator.storage?.persist?.();
