@@ -798,19 +798,21 @@ const BAY=()=>{const by=S.bay||(S.bay={mo:1});if(by.nac==null){by.nac=by.mo>=3?7
 const dsCanh=()=>ND.canh;
 const canhBay=()=>{const i=S.bayCanh;return i!=null&&i>=0&&dsCanh()[i]?dsCanh()[i]:canhNay()};
 Object.assign(M,{
- bay:()=>{const by=BAY(),bd=Math.min(V.nac||by.nac,by.nac);V.nac=bd;const cn=canhBay();
+ bay:()=>{capLuot();const by=BAY(),bd=Math.min(V.nac||by.nac,by.nac);V.nac=bd;const cn=canhBay();
   setTimeout(veBnv,0);return`${dauChoi(tenBay()[1]+' bay')}<p class="ghi" style="margin:0 0 4px;font-size:18px;text-align:center">Chọn bạn bay</p><div class="chonnho" style="justify-content:center;margin-bottom:8px">${BAYNV.map(([k,t])=>`<button data-a="baynv" data-v="${k}" aria-pressed="${(S.bayNv||'meo')==k}" aria-label="${t}" style="padding:4px 8px;font-size:17px;line-height:1.1"><canvas class="bnv" data-k="${k}" style="width:84px;height:72px;display:block"></canvas>${t}</button>`).join('')}</div>
   <p class="ghi" style="margin:0 0 4px;font-size:18px;text-align:center">Chọn cảnh</p><div class="chonnho" style="justify-content:center;margin-bottom:8px"><button data-a="baycanh" data-v="-1" aria-pressed="${S.bayCanh==null||S.bayCanh<0}" style="font-size:18px">🎲 Cảnh hôm nay</button>${dsCanh().map((c,i)=>`<button data-a="baycanh" data-v="${i}" aria-pressed="${S.bayCanh==i}" style="font-size:18px;background:linear-gradient(${c.troi[0]},${c.troi[1]});color:${c.chu}">${c.vat} ${c.ten}</button>`).join('')}</div>
   <p class="ghi" style="margin:0 0 4px;font-size:18px;text-align:center">Bắt đầu từ nấc (con đã mở ${by.nac}/${SO_NAC} nấc · kỷ lục ${by.tot||0} cột)</p><div class="chonnho" style="justify-content:center;margin-bottom:10px">${Array.from({length:SO_NAC},(_,i)=>i+1).map(n=>`<button data-a="baynac" data-v="${n}" aria-pressed="${bd==n}" style="font-size:19px;min-width:52px;padding:6px 8px">${n<=by.nac?n:'🔒'}</button>`).join('')}</div>
-  <p class="ghi" style="text-align:center;margin:0 0 8px;font-size:20px">${cn.vat} <b>${cn.ten}</b> · Huy hiệu: ${Object.values(S.huy||{}).join('')||'chưa có'}</p><div style="position:relative"><canvas id="bay" style="width:100%;height:min(62vh,560px);display:block;border:4px solid var(--ink);border-radius:24px;background:#BFE3F7;touch-action:none"></canvas>
+  <p style="text-align:center;margin:0 0 6px;font-size:24px;font-weight:800">${'❤️'.repeat(Math.min(10,S.bayLuot||0))||'🤍'} Còn <span id="bayluot">${S.bayLuot||0}</span> lượt bay</p><p class="ghi" style="text-align:center;margin:0 0 8px;font-size:20px">${cn.vat} <b>${cn.ten}</b> · Huy hiệu: ${Object.values(S.huy||{}).join('')||'chưa có'}</p><div style="position:relative"><canvas id="bay" style="width:100%;height:min(62vh,560px);display:block;border:4px solid var(--ink);border-radius:24px;background:#BFE3F7;touch-action:none"></canvas>
   <div id="baychu" style="position:absolute;left:0;right:0;top:40%;text-align:center;font-size:30px;font-weight:800;pointer-events:none"></div></div>`},
 });
-Object.assign(LAP,{bay:()=>{const th=canhBay(),co=(S.huy||{})[ngayThu()];doc(`${tenBay()[2]} bay ở ${th.ten}, bắt đầu từ nấc ${V.nac||1}! Con chạm vào màn hình để ${tenBay()[2]} bay lên. Cứ qua ${QUA_CHANG} cột là lên nấc mới, bay liền một mạch luôn${co?'':`. Qua nấc đầu tiên là được huy hiệu ${th.vten}`} nhé!`)}});
+Object.assign(LAP,{bay:()=>{const th=canhBay(),co=(S.huy||{})[ngayThu()];doc(`${tenBay()[2]} bay ở ${th.ten}, bắt đầu từ nấc ${V.nac||1}! Con còn ${S.bayLuot||0} lượt bay. Con chạm vào màn hình để ${tenBay()[2]} bay lên. Cứ qua ${QUA_CHANG} cột là lên nấc mới, bay liền một mạch luôn${co?'':`. Qua nấc đầu tiên là được huy hiệu ${th.vten}`} nhé!`)}});
 Object.assign(A,{baynv:v=>{S.bayNv=v;luu();setTimeout(()=>{batDauBayMenu()},80)},
  baycanh:v=>{S.bayCanh=+v;luu();setTimeout(batDauBayMenu,50)},
  baynac:v=>{if(+v>BAY().nac){doc('Nấc này còn khóa. Con bay qua các nấc trước là mở nhé!');return 1}V.nac=+v;setTimeout(batDauBayMenu,50)},
  chang:()=>{setTimeout(batDauBayMenu,50)}});
+function hetLuot(){dungBay();const lop=$('#lop');lop.innerHTML=`<div class="the moi"><div class="hinhsvg" style="width:40%;margin:0 auto">${CHIBI(ngNay().hinh)}</div><h2>🤍 Hết lượt bay rồi!</h2><p class="boi">Mỗi vé chơi được thêm ${S.luotVe==null?3:S.luotVe} lượt bay. Con học thêm để có vé nhé! Giờ chơi còn lại con chơi trò khác được.</p><div class="nut2"><button data-l="ok" style="background:var(--d);color:#fff">🎪</button></div></div>`;lop.hidden=false;doc('Hết lượt bay rồi! Con học thêm để có vé, mỗi vé được thêm lượt bay nhé!');lop.onclick=e=>{if(!e.target.closest('[data-l]'))return;lop.hidden=true;V={m:'khu'};ve()}}
 function dungBay(){if(B){cancelAnimationFrame(B.raf);B.dung=1;B=null}}
+function capLuot(){if(conGio()>0&&S.denGio&&S.bayPhien!=S.denGio){S.bayPhien=S.denGio;S.bayLuot=(S.bayLuot||0)+(S.luotVe==null?3:S.luotVe);luu()}}
 function batDauBayMenu(){dungBay();const cv=$('#bay');if(!cv)return;LAP.bay();khoiBay(cv,V.nac||BAY().nac)}
 // ===== Nhân vật bay: bé tự chọn =====
 const BAYNV=[['meo','Mèo','mèo'],['khi','Khỉ con','khỉ con'],['thienthan','Thiên thần','thiên thần nhỏ'],['vit','Vịt trời','vịt trời'],['bocau','Bồ câu','chim bồ câu'],['cho','Cún','cún con'],['tho','Thỏ','thỏ con'],['capy','Capybara','bạn capybara']];
@@ -877,14 +879,14 @@ function khoiBay(cv,k){let C=thongSo(k);const dpr=Math.min(2,devicePixelRatio||1
    if(st.y>H-r||st.y<r){thua()}}
   else if(!st.choi){st.y=H*0.45+Math.sin(st.t*3)*10}
   ve2();if(!st.dung)st.raf=requestAnimationFrame(buoc)};
- const thua=()=>{if(st.chet)return;st.chet=1;hieu('sai');luuDiem();chu.textContent=`Ối! Chạm để bay lại từ nấc ${st.nac}`;doc(loi(mot(['Ối! Cố lên, thử lại nào!','Suýt nữa thôi! Con thử lại nhé!','Không sao, bay lại nào!'])))};
+ const thua=()=>{if(st.chet)return;st.chet=1;hieu('sai');luuDiem();S.bayLuot=Math.max(0,(S.bayLuot||0)-1);luu();const bl=$('#bayluot');if(bl)bl.textContent=S.bayLuot;if(S.bayLuot<=0){chu.textContent='Hết lượt bay rồi!';setTimeout(hetLuot,1200);return}chu.textContent=`Ối! Còn ${S.bayLuot} lượt. Chạm để bay lại từ nấc ${st.nac}`;doc(loi(mot(['Ối! Cố lên, thử lại nào!','Suýt nữa thôi! Con thử lại nhé!','Không sao, bay lại nào!'])))};
  const lenNac=()=>{const by=BAY();const daXong=st.nac;S.huy=S.huy||{};const moiHuy=!S.huy[ngayThu()];if(moiHuy)S.huy[ngayThu()]=TH.vat;ghi('bay',{chang:'Nấc '+daXong,diem:st.diem,qua:1});
   st.nac=Math.min(SO_NAC,st.nac+1);st.trongNac=0;if(st.nac>by.nac)by.nac=st.nac;if(st.diem>(by.tot||0))by.tot=st.diem;luu();C=thongSo(st.nac);gap=Math.max(r*4.2,H*C.gap);
   tieng(660,AC?AC.currentTime:0,0.12,'triangle',0.2);tieng(990,AC?AC.currentTime+0.12:0,0.2,'triangle',0.2);bung(30);
   st.baoChu=daXong>=SO_NAC?'🏆 Siêu đỉnh!':`⭐ Nấc ${st.nac}!`;st.bao=1.6;
   doc((moiHuy?`Con được huy hiệu ${TH.vten}! `:'')+(daXong>=SO_NAC?'Con qua nấc cao nhất rồi! Bay tiếp nào!':mot([`Lên nấc ${st.nac}! Bay tiếp nào!`,`Giỏi quá! Nấc ${st.nac} rồi!`,`Hoan hô! Nấc ${st.nac}, nhanh hơn chút nhé!`])),'vi',null,'meo')};
  const luuDiem=()=>{const by=BAY();if(st.diem>(by.tot||0)){by.tot=st.diem;luu()}if(!st.daGhi){st.daGhi=1;ghi('bay',{chang:'Nấc '+st.nac,diem:st.diem})}};
- const cham=e=>{e.preventDefault();ac();if(st.chet){const n=st.nac;dungBay();V.nac=n;khoiBay(cv,n);B.choi=1;B.v=C.vo;$('#baychu').textContent='';return}if(!st.choi){st.choi=1;chu.textContent=''}st.v=C.vo;tieng(620,AC?AC.currentTime:0,0.08,'sine',0.12,900)};
+ const cham=e=>{e.preventDefault();ac();if(!(S.bayLuot>0)){hetLuot();return}if(st.chet){const n=st.nac;dungBay();V.nac=n;khoiBay(cv,n);B.choi=1;B.v=C.vo;$('#baychu').textContent='';return}if(!st.choi){st.choi=1;chu.textContent=''}st.v=C.vo;tieng(620,AC?AC.currentTime:0,0.08,'sine',0.12,900)};
  cv.onpointerdown=cham;st.raf=requestAnimationFrame(buoc)}
 
 /* ===================== BÁO KẾT QUẢ VỀ GOOGLE SHEET ===================== */
@@ -909,7 +911,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)ghiTG()},tr
 
 // Nhận cài đặt bố mẹ đổi từ app "Meomeo Bố mẹ" (qua cùng link Google Sheet)
 function apCD(c){if(!c||typeof c!='object')return;let doi=false,tang=0;const so=(v,a,b)=>{v=+v;return isFinite(v)&&v>=a&&v<=b};
- if(c.sua&&c.sua>(S.cdSua||0)){if(so(c.can,1,6))S.can=+c.can;if(so(c.phut,1,60))S.phut=+c.phut;if(so(c.baiVe,1,5))S.baiVe=+c.baiVe;if(so(c.choiMax,0,240))S.choiMax=+c.choiMax;if(so(c.tongMax,0,300))S.tongMax=+c.tongMax;if(so(c.ltMoi,0,20))S.ltMoi=+c.ltMoi;if(c.ltCong!=null)S.ltCong=!!+c.ltCong;if(c.khoaApp!=null)S.khoaApp=!!c.khoaApp;if(c.choTiep){const n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');if(c.choTiep==k)S.boQua=homNay()}
+ if(c.sua&&c.sua>(S.cdSua||0)){if(so(c.can,1,6))S.can=+c.can;if(so(c.phut,1,60))S.phut=+c.phut;if(so(c.baiVe,1,5))S.baiVe=+c.baiVe;if(so(c.choiMax,0,240))S.choiMax=+c.choiMax;if(so(c.tongMax,0,300))S.tongMax=+c.tongMax;if(so(c.ltMoi,0,20))S.ltMoi=+c.ltMoi;if(so(c.luotVe,1,20))S.luotVe=+c.luotVe;if(so(c.tmMoi,0,20))S.tmMoi=+c.tmMoi;if(c.ltCong!=null)S.ltCong=!!+c.ltCong;if(c.khoaApp!=null)S.khoaApp=!!c.khoaApp;if(c.choTiep){const n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');if(c.choTiep==k)S.boQua=homNay()}
   if(c.khoaChoi!=null){S.khoaChoi=!!c.khoaChoi;if(S.khoaChoi)S.denGio=0}S.cdSua=c.sua;doi=true}
  S.daTang=S.daTang||[];(Array.isArray(c.tang)?c.tang:[]).forEach(t=>{if(t&&t.id&&!S.daTang.includes(t.id)&&Date.now()-t.id<3*86400000){S.daTang.push(t.id);const n=Math.min(Math.max(+t.n||1,1),5);S.ve=(S.ve||0)+n;tang+=n;doi=true}});
  if(!doi)return;S.daTang=S.daTang.slice(-40);luu();ghi('nhancd',{sua:c.sua||0,veCon:S.ve});
@@ -1236,6 +1238,151 @@ window.__lt={tach,docDuoc,KBiet,lamBai,moDen,khoaBai,LTD};
 window.__bay=()=>B;
 window.__veCon=(...a)=>veCon(...a);
 
+/* ===== Con đường Toán (theo SGK Toán 1 và nghiên cứu dạy toán sớm: đếm 1-1, số lượng, nhìn nhanh, tách – gộp, so sánh, hình, quy luật, đo) ===== */
+const SO=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'];
+const TVAT=[['🍎','quả táo'],['🐟','con cá'],['🐥','chú gà con'],['🌸','bông hoa'],['⭐','ngôi sao'],['🎈','quả bóng bay'],['🐞','con bọ rùa'],['🍓','quả dâu'],['🚗','chiếc xe'],['🦆','con vịt'],['🐱','bạn mèo'],['🧁','chiếc bánh']];
+const TM=()=>S.tm||(S.tm={xong:{},moi:null});
+const ngT=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const rI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const vatT=()=>mot(TVAT);
+const tenVat=(v)=>v[1].split(' ').slice(1).join(' ');
+const loaiVat=(v)=>v[1].split(' ')[0];
+// hình biểu diễn số lượng
+const nhomH=(n,e,cl='',x='')=>`<div class="tmnhom ${cl}" ${x}>${n?Array.from({length:n},()=>`<span>${e}</span>`).join(''):'<i style="font-size:30px;color:#999">trống</i>'}</div>`;
+const k10H=(n,mau='#FF7A9C',n2=0,mau2='#4FA3F7')=>`<div class="tmk10">${Array.from({length:10},(_,i)=>`<b>${i<n?`<i style="background:${mau}"></i>`:i<n+n2?`<i style="background:${mau2}"></i>`:''}</b>`).join('')}</div>`;
+const XX={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const xxH=n=>`<div class="tmxx">${Array.from({length:9},(_,i)=>`<b>${(XX[n]||[]).includes(i)?'<i></i>':''}</b>`).join('')}</div>`;
+const HINH={tron:['hình tròn','<circle cx="50" cy="50" r="40"/>'],vuong:['hình vuông','<rect x="12" y="12" width="76" height="76" rx="4"/>'],tamgiac:['hình tam giác','<polygon points="50,8 92,88 8,88"/>'],chunhat:['hình chữ nhật','<rect x="4" y="24" width="92" height="52" rx="4"/>']};
+const MAUH=['#FF8FB1','#7BC8F6','#FFC94D','#8EDB8E','#C3A6FF'];
+const hinhH=(k,m)=>`<svg viewBox="0 0 100 100" width="110" height="110" style="display:block"><g fill="${m||mot(MAUH)}" stroke="#3B2A20" stroke-width="5" stroke-linejoin="round">${HINH[k][1]}</g></svg>`;
+const soH=n=>`<span style="font-size:64px;font-weight:800;line-height:1">${n}</span>`;
+const pt=(a,b,c)=>`<div style="font-size:52px;font-weight:800;text-align:center;letter-spacing:4px">${a} ${b} ${c} = <span style="color:#FF5A7A">?</span></div>`;
+
+// ---- dạng bài ----
+function soPA(dung,min,max){const s=new Set([dung]);let t=0;while(s.size<3&&t++<50){const x=rI(Math.max(min,dung-3),Math.min(max,dung+3));s.add(x)}let x=min;while(s.size<3)s.add(x++);return tron([...s])}
+const DANG={
+ dem:(a,b)=>{const n=rI(a,b),v=vatT();return{k:'dem',n,v,pa:soPA(n,Math.max(0,a-1),Math.min(10,b+2)).map(String),ok:null,dung:String(n),noi:`Con chạm vào từng ${loaiVat(v)} ${tenVat(v)} để đếm nhé.`,giai:`Mình đếm lại nhé: ${SO.slice(1,n+1).join(', ')}. Có tất cả ${SO[n]} ${loaiVat(v)} ${tenVat(v)}.`}},
+ nhanh:(a,b,kieu)=>{const n=rI(a,b),k=kieu||(n<=6&&Math.random()<0.5?'xx':'k10');return{k:'nhanh',n,kieu:k,pa:soPA(n,0,10).map(String),dung:String(n),noi:'Con nhìn thật nhanh nhé! Có mấy chấm?',giai:k=='k10'?`Có ${SO[n]} chấm. ${n>5?`Hàng trên đủ năm, hàng dưới thêm ${SO[n-5]}, là ${SO[n]}.`:'Con nhìn hàng chấm nhé.'}`:`Có ${SO[n]} chấm, giống mặt xúc xắc số ${SO[n]}.`}},
+ chonnhom:(a,b)=>{const n=rI(a,b),v=vatT(),s=soPA(n,Math.max(1,a-1),Math.min(10,b+1));return{k:'chon',de:`<div style="text-align:center">${soH(n)}</div>`,pa:s.map(x=>nhomH(x,v[0],'nho')),ok:s.indexOf(n),noi:`Nhóm nào có ${SO[n]} ${loaiVat(v)} ${tenVat(v)}?`,giai:`Con đếm từng nhóm nhé. Nhóm đúng có ${SO[n]} ${loaiVat(v)}.`}},
+ hon:(mx,it)=>{let a=rI(1,mx),b=rI(1,mx);while(b==a)b=rI(1,mx);const v=vatT(),it2=it=='it'||(it=='tron'&&Math.random()<0.5),ok=it2?(a<b?0:1):(a>b?0:1);return{k:'chon',de:'',pa:[nhomH(a,v[0],'nho'),nhomH(b,v[0],'nho')],ok,noi:`Nhóm nào có ${it2?'ít':'nhiều'} ${tenVat(v)} hơn?`,giai:`Nhóm này có ${SO[Math.max(a,b)]}, nhóm kia có ${SO[Math.min(a,b)]}. ${SO[Math.max(a,b)]} nhiều hơn ${SO[Math.min(a,b)]}.`}},
+ dau:(mx)=>{const a=rI(0,mx);let b=Math.random()<0.25?a:rI(0,mx);const v=vatT(),d=a>b?'>':a<b?'<':'=',L=['>','<','='];return{k:'chon',de:`<div class="tmdau"><div>${nhomH(a,v[0],'nho')}${soH(a)}</div><div style="font-size:60px;font-weight:800;color:#FF5A7A">?</div><div>${nhomH(b,v[0],'nho')}${soH(b)}</div></div>`,pa:L.map(x=>`<span style="font-size:60px;font-weight:800">${x}</span><small style="display:block;font-size:18px">${x=='>'?'lớn hơn':x=='<'?'bé hơn':'bằng'}</small>`),ok:L.indexOf(d),noi:`${SO[a]} so với ${SO[b]}, con chọn dấu nào?`,giai:`${SO[a]} ${d=='>'?'lớn hơn':d=='<'?'bé hơn':'bằng'} ${SO[b]}. ${d=='='?'Hai bên bằng nhau.':'Đầu nhọn của dấu luôn chỉ về số bé hơn.'}`}},
+ lien:(mx)=>{const s=rI(0,mx-3),seq=[s,s+1,s+2,s+3],h=rI(1,3);return{k:'chon',de:`<div class="tmtia">${seq.map((x,i)=>`<b class="${i==h?'tr':''}">${i==h?'?':x}</b>`).join('<i>→</i>')}</div>`,pa:soPA(seq[h],0,10).map(soH),ok:null,okv:seq[h],noi:'Số nào còn thiếu?',giai:`Đếm tiếp nhé: ${seq.map(x=>SO[x]).join(', ')}. Số còn thiếu là ${SO[seq[h]]}.`}},
+ hinh:(ds)=>{const L=ds||Object.keys(HINH),k=mot(L),pa=tron([k,...tron(Object.keys(HINH).filter(x=>x!=k)).slice(0,2)]);return{k:'chon',de:'',pa:pa.map(x=>hinhH(x)),ok:pa.indexOf(k),noi:`Đâu là ${HINH[k][0]}?`,giai:`Đây là ${HINH[k][0]}. ${k=='tron'?'Hình tròn tròn xoe, không có góc.':k=='vuong'?'Hình vuông có bốn cạnh dài bằng nhau.':k=='tamgiac'?'Hình tam giác có ba cạnh, ba góc.':'Hình chữ nhật có bốn cạnh, hai cạnh dài, hai cạnh ngắn.'}`}},
+ vitri:()=>{const [a,b]=tron(TVAT).slice(0,2),doc_=Math.random()<0.5,hoi=doc_?mot(['trên','dưới']):mot(['trái','phải']);const ok=doc_?(hoi=='trên'?0:1):(hoi=='trái'?0:1);return{k:'chon',de:`<div style="display:flex;${doc_?'flex-direction:column;':''}justify-content:center;align-items:center;gap:10px;font-size:84px;background:#FFF7E6;border-radius:20px;padding:14px">${doc_?`<span>${a[0]}</span><span style="font-size:30px">▬▬▬</span><span>${b[0]}</span>`:`<span>${a[0]}</span><span>${b[0]}</span>`}</div>`,pa:[`<span style="font-size:60px">${a[0]}</span>`,`<span style="font-size:60px">${b[0]}</span>`],ok,noi:doc_?`Cái nào ở ${hoi} cái bàn?`:`Cái nào ở bên ${hoi}?`,giai:doc_?`${[a,b][ok][1]} ở ${hoi}.`:`Bên ${hoi} là ${[a,b][ok][1]}.`}},
+ quyluat:()=>{const [a,b,c]=tron(TVAT).slice(0,3),m=mot([[a,b],[a,b,b],[a,a,b],[a,b,c]]),s=Array.from({length:7},(_,i)=>m[i%m.length]),cuoi=s[6],pa=tron([cuoi,...tron([a,b,c].filter(x=>x!=cuoi)).slice(0,2)]);return{k:'chon',de:`<div class="tmql">${s.slice(0,6).map(x=>`<span>${x[0]}</span>`).join('')}<span class="tr">?</span></div>`,pa:pa.map(x=>`<span style="font-size:60px">${x[0]}</span>`),ok:pa.indexOf(cuoi),noi:'Tiếp theo là gì? Con nhìn xem cái gì lặp lại nhé.',giai:`Cứ lặp lại: ${m.map(x=>tenVat(x)).join(', ')}. Tiếp theo là ${tenVat(cuoi)}.`}},
+ do:()=>{const cao=Math.random()<0.5,it=Math.random()<0.5,a=rI(2,9),b=(()=>{let x=rI(2,9);while(Math.abs(x-a)<2)x=rI(2,9);return x})(),m=tron(MAUH).slice(0,2),hoi=cao?(it?'thấp hơn':'cao hơn'):(it?'ngắn hơn':'dài hơn'),ok=it?(a<b?0:1):(a>b?0:1);
+  const ve_=(n,mu)=>cao?`<div style="width:56px;height:${n*18}px;background:${mu};border:3px solid #3B2A20;border-radius:8px;margin:0 auto"></div>`:`<div style="height:40px;width:${n*26}px;background:${mu};border:3px solid #3B2A20;border-radius:20px"></div>`;
+  return{k:'chon',de:'',pa:[ve_(a,m[0]),ve_(b,m[1])],ok,doc:!cao,noi:`${cao?'Tháp':'Thanh'} nào ${hoi}?`,giai:`Con so ${cao?'chiều cao':'chiều dài'} nhé. ${cao?'Tháp':'Thanh'} được chọn ${hoi}.`}},
+ tach:(n)=>{const a=Math.random()<0.15?mot([0,n]):rI(1,n-1),b=n-a,v=vatT();return{k:'chon',de:`<div class="tmbond"><div class="ca">${soH(n)}${nhomH(n,v[0],'nho')}</div><div class="hai"><div>${soH(a)}${nhomH(a,v[0],'nho')}</div><div>${soH('?')}</div></div></div>`,pa:soPA(b,0,n).map(soH),ok:null,okv:b,noi:`${SO[n]} gồm ${SO[a]} và mấy?`,giai:`${SO[n]} gồm ${SO[a]} và ${SO[b]}. Gộp ${SO[a]} và ${SO[b]} được ${SO[n]}.`}},
+ gop:(n)=>{const a=Math.random()<0.15?mot([0,n]):rI(1,n-1),b=n-a,v=vatT();return{k:'chon',de:`<div class="tmbond"><div class="ca">${soH('?')}</div><div class="hai"><div>${soH(a)}${nhomH(a,v[0],'nho')}</div><div>${soH(b)}${nhomH(b,v[0],'nho')}</div></div></div>`,pa:soPA(n,0,10).map(soH),ok:null,okv:n,noi:`Gộp ${SO[a]} và ${SO[b]} được mấy?`,giai:`Gộp ${SO[a]} và ${SO[b]} được ${SO[n]}.`}},
+ cong:(mx,co0)=>{let a=rI(co0?0:1,mx-1),b=rI(co0?0:1,mx-a);const v=vatT(),c=a+b;return{k:'chon',de:`<div class="tmcau"><div>${nhomH(a,v[0],'nho')}</div><div style="font-size:50px;font-weight:800">+</div><div class="moi">${nhomH(b,v[0],'nho')}</div></div>${pt(a,'+',b)}`,pa:soPA(c,0,10).map(soH),ok:null,okv:c,noi:`Có ${SO[a]} ${tenVat(v)}. Thêm ${SO[b]} ${tenVat(v)} nữa. Có tất cả mấy ${tenVat(v)}? ${SO[a]} cộng ${SO[b]} bằng mấy?`,giai:`${SO[a]} thêm ${SO[b]} là ${SO[c]}. ${SO[a]} cộng ${SO[b]} bằng ${SO[c]}.${b==0?' Cộng với không thì vẫn giữ nguyên.':''}`}},
+ tru:(mx,co0)=>{const a=rI(co0?0:2,mx),b=rI(co0?0:1,a);const v=vatT(),c=a-b;return{k:'chon',de:`<div class="tmcau"><div class="tmnhom nho">${Array.from({length:a},(_,i)=>`<span style="${i>=a-b?'opacity:.3;position:relative':''}">${v[0]}${i>=a-b?'<em class="gach">✕</em>':''}</span>`).join('')||'<i style="font-size:30px;color:#999">trống</i>'}</div></div>${pt(a,'−',b)}`,pa:soPA(c,0,10).map(soH),ok:null,okv:c,noi:`Có ${SO[a]} ${tenVat(v)}. Bớt đi ${SO[b]}. Còn lại mấy ${tenVat(v)}? ${SO[a]} trừ ${SO[b]} bằng mấy?`,giai:`${SO[a]} bớt ${SO[b]} còn ${SO[c]}. ${SO[a]} trừ ${SO[b]} bằng ${SO[c]}.${b==0?' Trừ đi không thì vẫn giữ nguyên.':c==0?' Bớt hết thì còn không.':''}`}}
+};
+
+// ---- giới thiệu (kiểu video: hiện dần, cô kể và đếm) ----
+const TGT={
+ so:(ds)=>({html:ds.map(n=>{const v=TVAT[n%TVAT.length];return`<div class="the tmgt"><div class="tmnhom">${n?Array.from({length:n},(_,i)=>`<span style="animation-delay:${0.4+i*0.75}s">${v[0]}</span>`).join(''):'<span style="animation-delay:.4s;font-size:40px">🧺 trống</span>'}</div><div style="display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap;margin-top:10px">${soH(n)}<span class="cviet" style="font-size:70px;line-height:1.4;color:#5B4DA0">${n}</span>${n<=6&&n>0?xxH(n):''}${k10H(n)}</div></div>`}).join(''),
+   noi:ds.flatMap(n=>{const v=TVAT[n%TVAT.length];return n?[[`Mình cùng đếm ${tenVat(v)} nhé.`],...SO.slice(1,n+1).map(x=>[x,'vi','meo']),[`Có tất cả ${SO[n]} ${loaiVat(v)} ${tenVat(v)}. Đây là số ${SO[n]}.`],[n>5?`Trong khung mười ô: hàng trên năm, hàng dưới ${SO[n-5]}.`:`Con giơ ${SO[n]} ngón tay nào!`]]:[['Giỏ này không có quả nào cả. Không có gì thì là số không.']]})}),
+ sosanh:()=>({html:`<div class="the tmgt"><div class="tmhang">${['🐱','🐱','🐱','🐱','🐱'].map((x,i)=>`<span style="animation-delay:${.3+i*.3}s">${x}</span>`).join('')}</div><div class="tmhang">${['🐟','🐟','🐟'].map((x,i)=>`<span style="animation-delay:${2+i*.3}s">${x}</span>`).join('')}</div><p style="text-align:center;font-size:24px">Mỗi bạn mèo một con cá. Còn 2 bạn mèo chưa có cá.</p></div>`,noi:[['Có năm bạn mèo và ba con cá.'],['Mỗi bạn mèo nhận một con cá. Còn hai bạn chưa có cá.'],['Vậy mèo nhiều hơn cá. Cá ít hơn mèo.'],['Muốn biết nhóm nào nhiều hơn, mình ghép từng cặp một nhé.']]}),
+ dau:()=>({html:`<div class="the tmgt" style="text-align:center"><div style="font-size:64px;font-weight:800">5 &gt; 3 &nbsp; 2 &lt; 4 &nbsp; 3 = 3</div><p style="font-size:24px">Đầu nhọn chỉ vào số bé hơn. Miệng mở về phía số lớn hơn.</p></div>`,noi:[['Năm lớn hơn ba. Mình viết dấu lớn hơn.'],['Hai bé hơn bốn. Mình viết dấu bé hơn.'],['Ba bằng ba. Mình viết dấu bằng.'],['Con nhớ nhé: đầu nhọn của dấu luôn chỉ vào số bé hơn.']]}),
+ lien:()=>({html:`<div class="the tmgt"><div class="tmtia">${[3,4,5].map(x=>`<b>${x}</b>`).join('<i>→</i>')}</div><p style="text-align:center;font-size:24px">Số liền trước của 4 là 3. Số liền sau của 4 là 5.</p></div>`,noi:[['Ba, bốn, năm.'],['Số đứng ngay trước bốn là ba. Ba là số liền trước của bốn.'],['Số đứng ngay sau bốn là năm. Năm là số liền sau của bốn.']]}),
+ nhanh:()=>({html:`<div class="the tmgt" style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap">${[2,3,4,5].map(n=>xxH(n)).join('')}</div>`,noi:[['Có những số mình nhìn là biết ngay, không cần đếm.'],['Như mặt xúc xắc: hai chấm, ba chấm, bốn chấm, năm chấm.'],['Bây giờ chấm sẽ hiện lên rồi trốn đi rất nhanh. Con nhìn thật nhanh nhé!']]}),
+ hinh:(ds)=>({html:`<div class="the tmgt" style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap">${ds.map((k,i)=>`<div style="text-align:center">${hinhH(k,MAUH[i])}<div style="font-size:22px">${HINH[k][0]}</div></div>`).join('')}</div>`,noi:ds.map(k=>[`Đây là ${HINH[k][0]}.`])}),
+ vitri:()=>({html:`<div class="the tmgt" style="text-align:center;font-size:70px">🐱<br><span style="font-size:30px">▬▬▬</span><br>🐶<p style="font-size:24px">Mèo ở trên bàn, cún ở dưới bàn.</p></div>`,noi:[['Bạn mèo ở trên bàn. Bạn cún ở dưới bàn.'],['Con giơ tay phải lên nào. Tay cầm thìa ăn cơm là tay phải. Tay kia là tay trái.']]}),
+ quyluat:()=>({html:`<div class="the tmgt"><div class="tmql"><span>🍎</span><span>🍌</span><span>🍎</span><span>🍌</span><span>🍎</span><span class="tr">?</span></div></div>`,noi:[['Táo, chuối, táo, chuối, táo...'],['Cứ lặp đi lặp lại. Tiếp theo là chuối!'],['Con tìm xem cái gì lặp lại nhé.']]}),
+ do:()=>({html:`<div class="the tmgt"><div style="height:40px;width:260px;background:#7BC8F6;border:3px solid #3B2A20;border-radius:20px;margin:8px 0"></div><div style="height:40px;width:140px;background:#FF8FB1;border:3px solid #3B2A20;border-radius:20px"></div><p style="font-size:24px">Thanh xanh dài hơn. Thanh hồng ngắn hơn.</p></div>`,noi:[['Mình đặt hai thanh thẳng hàng ở đầu bên trái.'],['Thanh nào thò ra xa hơn thì dài hơn.'],['Tháp nào lên cao hơn thì cao hơn.']]}),
+ tach:(n)=>({html:`<div class="the tmgt"><p style="text-align:center;font-size:26px;font-weight:700">${n} gồm…</p>${Array.from({length:n+1},(_,a)=>`<div class="tmtach" style="animation-delay:${0.5+a*1.6}s">${k10H(a,'#FF7A9C',n-a)}<b>${n} gồm ${a} và ${n-a}</b></div>`).join('')}</div>`,noi:[[`${SO[n]} có thể tách thành hai phần.`],...Array.from({length:n+1},(_,a)=>[`${SO[n]} gồm ${SO[a]} và ${SO[n-a]}.`]),[`Gộp hai phần lại thì lại được ${SO[n]}.`]]}),
+ cong:(a,b)=>({html:`<div class="the tmgt"><div class="tmcau"><div class="tmnhom">${Array.from({length:a},(_,i)=>`<span style="animation-delay:${.3+i*.3}s">🦆</span>`).join('')}</div><div style="font-size:50px;font-weight:800">+</div><div class="tmnhom">${Array.from({length:b},(_,i)=>`<span style="animation-delay:${2.4+i*.4}s">🦆</span>`).join('')}</div></div><div style="font-size:56px;font-weight:800;text-align:center">${a} + ${b} = ${a+b}</div></div>`,noi:[[`Có ${SO[a]} con vịt đang bơi.`],[`Thêm ${SO[b]} con vịt nữa bơi tới.`],[`Có tất cả mấy con vịt? Mình đếm nhé.`],...SO.slice(1,a+b+1).map(x=>[x,'vi','meo']),[`${SO[a]} thêm ${SO[b]} là ${SO[a+b]}. Mình viết: ${SO[a]} cộng ${SO[b]} bằng ${SO[a+b]}.`]]}),
+ tru:(a,b)=>({html:`<div class="the tmgt"><div class="tmnhom">${Array.from({length:a},(_,i)=>`<span style="${i>=a-b?'animation:tmbay 1.2s 3s forwards,tmpop .4s '+(.3+i*.3)+'s both':'animation-delay:'+(.3+i*.3)+'s'}">🎈</span>`).join('')}</div><div style="font-size:56px;font-weight:800;text-align:center">${a} − ${b} = ${a-b}</div></div>`,noi:[[`Có ${SO[a]} quả bóng bay.`],[`Gió thổi bay mất ${SO[b]} quả.`],[`Còn lại mấy quả? ${SO.slice(1,a-b+1).join(', ')}${a-b?'':'không còn quả nào'}.`],[`${SO[a]} bớt ${SO[b]} còn ${SO[a-b]}. Mình viết: ${SO[a]} trừ ${SO[b]} bằng ${SO[a-b]}.`]]})
+};
+
+// ---- con đường: 6 chặng ----
+const TMB=[
+ {c:1,ten:'Nhiều hơn, ít hơn',gt:['sosanh'],bt:[['hon',5,'nhieu'],['hon',5,'it'],['hon',5,'tron'],['hon',5,'tron'],['hon',5,'tron'],['hon',5,'tron']]},
+ {c:1,ten:'Số 1, 2, 3',gt:['so',[1,2,3]],bt:[['dem',1,3],['chonnhom',1,3],['dem',1,3],['nhanh',1,3,'xx'],['chonnhom',1,3],['dem',1,3]]},
+ {c:1,ten:'Số 4, 5',gt:['so',[4,5]],bt:[['dem',3,5],['chonnhom',3,5],['dem',1,5],['nhanh',2,5,'xx'],['chonnhom',1,5],['dem',3,5]]},
+ {c:1,ten:'Nhìn nhanh, biết ngay',gt:['nhanh'],bt:[['nhanh',1,5,'xx'],['nhanh',1,5,'xx'],['nhanh',1,5,'k10'],['nhanh',1,5,'xx'],['nhanh',1,5,'k10'],['nhanh',1,5,'xx']]},
+ {c:1,ten:'Lớn hơn, bé hơn, bằng nhau',gt:['dau'],bt:[['dau',5],['dau',5],['hon',5,'tron'],['dau',5],['dau',5],['dau',5]]},
+ {c:1,ten:'Số liền trước, liền sau',gt:['lien'],bt:[['lien',5],['lien',5],['lien',6],['lien',6],['lien',5],['lien',6]]},
+ {c:2,ten:'Hình tròn, hình vuông',gt:['hinh',['tron','vuong']],bt:[['hinh',['tron','vuong']],['hinh',['tron','vuong']],['hinh',['tron','vuong']],['hinh',['tron','vuong']],['hinh',['tron','vuong']],['hinh',['tron','vuong']]]},
+ {c:2,ten:'Hình tam giác, hình chữ nhật',gt:['hinh',['tron','vuong','tamgiac','chunhat']],bt:[['hinh',['tamgiac','chunhat']],['hinh'],['hinh',['tamgiac','chunhat']],['hinh'],['hinh'],['hinh']]},
+ {c:2,ten:'Trên, dưới, trái, phải',gt:['vitri'],bt:[['vitri'],['vitri'],['vitri'],['vitri'],['vitri'],['vitri']]},
+ {c:2,ten:'Tìm quy luật',gt:['quyluat'],bt:[['quyluat'],['quyluat'],['quyluat'],['quyluat'],['quyluat'],['quyluat']]},
+ {c:2,ten:'Dài hơn, cao hơn',gt:['do'],bt:[['do'],['do'],['do'],['do'],['do'],['do']]},
+ {c:3,ten:'Số 6, 7',gt:['so',[6,7]],bt:[['dem',5,7],['chonnhom',5,7],['nhanh',5,7,'k10'],['dem',5,7],['chonnhom',4,7],['nhanh',5,7,'k10']]},
+ {c:3,ten:'Số 8, 9',gt:['so',[8,9]],bt:[['dem',7,9],['chonnhom',6,9],['nhanh',6,9,'k10'],['dem',6,9],['chonnhom',7,9],['nhanh',7,9,'k10']]},
+ {c:3,ten:'Số 10',gt:['so',[10]],bt:[['dem',8,10],['nhanh',8,10,'k10'],['chonnhom',8,10],['dem',8,10],['nhanh',6,10,'k10'],['chonnhom',6,10]]},
+ {c:3,ten:'Số 0',gt:['so',[0]],bt:[['dem',0,3],['nhanh',0,4,'k10'],['dau',3],['dem',0,2],['lien',4],['nhanh',0,3,'k10']]},
+ {c:3,ten:'So sánh các số đến 10',gt:['dau'],bt:[['dau',10],['dau',10],['hon',10,'tron'],['dau',10],['dau',10],['hon',10,'tron']]},
+ {c:3,ten:'Đếm và xếp thứ tự đến 10',gt:['lien'],bt:[['lien',10],['dem',6,10],['lien',10],['nhanh',5,10,'k10'],['lien',10],['dem',6,10]]},
+ ...[3,4,5,6,7,8,9,10].map(n=>({c:4,ten:`Mấy và mấy: số ${n}`,gt:['tach',n],bt:[['tach',n],['tach',n],['gop',n],['tach',n],['gop',n],['tach',n]]})),
+ {c:5,ten:'Phép cộng trong phạm vi 3',gt:['cong',2,1],bt:[['cong',3],['cong',3],['cong',3],['gop',3],['cong',3],['cong',3]]},
+ {c:5,ten:'Phép cộng trong phạm vi 5',gt:['cong',3,2],bt:[['cong',5],['cong',5],['cong',5],['gop',5],['cong',5],['cong',4]]},
+ {c:5,ten:'Phép cộng trong phạm vi 7',gt:['cong',4,3],bt:[['cong',7],['cong',7],['cong',6],['gop',7],['cong',7],['cong',7]]},
+ {c:5,ten:'Phép cộng trong phạm vi 10',gt:['cong',6,3],bt:[['cong',10],['cong',10],['cong',9],['gop',10],['cong',10],['cong',8]]},
+ {c:5,ten:'Phép trừ trong phạm vi 3',gt:['tru',3,1],bt:[['tru',3],['tru',3],['tru',3],['tach',3],['tru',3],['tru',3]]},
+ {c:5,ten:'Phép trừ trong phạm vi 5',gt:['tru',5,2],bt:[['tru',5],['tru',5],['tru',5],['tach',5],['tru',4],['tru',5]]},
+ {c:5,ten:'Phép trừ trong phạm vi 7',gt:['tru',7,3],bt:[['tru',7],['tru',7],['tru',6],['tach',7],['tru',7],['tru',7]]},
+ {c:5,ten:'Phép trừ trong phạm vi 10',gt:['tru',9,4],bt:[['tru',10],['tru',10],['tru',9],['tach',10],['tru',10],['tru',8]]},
+ {c:5,ten:'Số 0 trong phép cộng, phép trừ',gt:['cong',3,0],bt:[['cong',5,1],['tru',5,1],['cong',5,1],['tru',5,1],['cong',5,1],['tru',5,1]]},
+ {c:6,ten:'Ôn tập: số đến 10',gt:null,bt:[['dem',5,10],['dau',10],['lien',10],['nhanh',3,10,'k10'],['chonnhom',4,10],['tach',mot([5,6,7,8])]]},
+ {c:6,ten:'Ôn tập: cộng, trừ trong phạm vi 10',gt:null,bt:[['cong',10],['tru',10],['cong',10],['tru',10],['gop',10],['tach',10]]}
+];
+const TMCH=['','🌱 Chặng 1: Số đến 5','🔷 Chặng 2: Hình, vị trí, quy luật','🔟 Chặng 3: Số đến 10','🧩 Chặng 4: Mấy và mấy','➕ Chặng 5: Cộng, trừ','🏆 Chặng 6: Ôn tập'];
+const tmMoiHN=()=>{const m=TM().moi;return m&&m.d==ngT()?m.n:0};
+const tmDen=()=>{const x=TM().xong;let i=0;while(i<TMB.length&&x[i]!=null)i++;return i};
+function tmKhoa(i){const k=tmDen();if(i<k)return'';if(i>k)return'Học xong bài trước đã nhé';const lm=S.tmMoi==null?2:S.tmMoi;if(lm&&tmMoiHN()>=lm)return lm==1?'Hôm nay con học bài Toán mới rồi, mai học tiếp nhé':`Hôm nay con học đủ ${lm} bài Toán mới rồi, mai học tiếp nhé`;return''}
+const taoCau=d=>{const q=DANG[d[0]](...d.slice(1));if(q.ok==null&&q.okv!=null){q.ok=q.pa.indexOf(soH(q.okv))}if(q.k=='nhanh'||q.k=='dem'){q.ok=q.pa.indexOf(q.dung)}return q};
+function tmBai(i){const b=TMB[i],ds=[];if(b.gt)ds.push({k:'gt',g:TGT[b.gt[0]](...b.gt.slice(1))});b.bt.forEach(d=>ds.push(taoCau(d)));
+ // ôn xen kẽ 2 câu của bài cũ (nhắc lại cách quãng)
+ const cu=Object.keys(TM().xong).map(Number).filter(j=>j<i);tron(cu).slice(0,2).forEach(j=>{const q=taoCau(mot(TMB[j].bt));q.on=1;ds.splice(rI(2,ds.length),0,q)});return ds}
+function tmOn(){const cu=Object.keys(TM().xong).map(Number);if(!cu.length)return[];return Array.from({length:6},()=>{const q=taoCau(mot(TMB[mot(cu)].bt));q.on=1;return q})}
+const tmCau=()=>V.ds&&V.ds[V.k];
+const hienSo=t=>t.replace(/(^|[\s,])(không|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)(?=[\s,?.!]|$)/gi,(m,a,w)=>a+SO.indexOf(w.toLowerCase()));
+function tmTiep(){V.k++;V.sai=0;V.chon=null;V.daDem=null;V.an=0;if(V.k>=V.ds.length){tmXong();return}ve();setTimeout(LAP.tm,200)}
+function tmXong(){const tong=Math.max(1,V.tong),d=Math.min(6,Math.round(V.dung/tong*6));if(V.b>=0){const x=TM().xong,moi=x[V.b]==null;x[V.b]=ngT();if(moi)TM().moi={d:ngT(),n:tmMoiHN()+1};ghi('tm',{bai:TMB[V.b].ten,chang:TMB[V.b].c,dung:V.dung,tong:V.tong,daHoc:Object.keys(x).length})}else ghi('tm',{bai:'Ôn Toán',dung:V.dung,tong:V.tong,daHoc:Object.keys(TM().xong).length});
+ luu();const b=V.b;ketThuc(d,6,'tm',b>=0?'Toán: '+TMB[b].ten:'Ôn Toán');V.lui='tmmap';V.tmb=b;ve()}
+{const l0=A.lai;A.lai=()=>{if(V.loai=='tm'){const b=V.tmb;V={m:'tm',lui:'tmmap',b,ds:b>=0?tmBai(b):tmOn(),k:0,dung:0,tong:0,sai:0};ve();setTimeout(LAP.tm,250);return 1}return l0()}}
+const TMCSS=`<style>.tmnhom{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:54px;max-width:380px;margin:0 auto}.tmnhom.nho{font-size:36px;gap:3px;max-width:220px}.tmnhom span,.tmhang span,.tmtach{display:inline-block;animation:tmpop .4s both}
+@keyframes tmpop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}@keyframes tmbay{to{transform:translateY(-140px);opacity:0}}
+.tmk10{display:grid;grid-template-columns:repeat(5,34px);gap:3px;background:#3B2A20;padding:3px;border-radius:8px}.tmk10 b{background:#fff;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center}.tmk10 i{width:24px;height:24px;border-radius:50%;display:block}
+.tmxx{display:grid;grid-template-columns:repeat(3,30px);gap:4px;background:#fff;border:4px solid #3B2A20;border-radius:14px;padding:8px}.tmxx b{height:30px;display:flex;align-items:center;justify-content:center}.tmxx i{width:24px;height:24px;border-radius:50%;background:#3B2A20;display:block}
+.tmdau{display:flex;justify-content:center;align-items:center;gap:16px}.tmdau>div{text-align:center}.tmtia{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}.tmtia b{font-size:52px;min-width:76px;height:76px;border:4px solid #3B2A20;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#fff}.tmtia b.tr{background:#FFE8A3;color:#FF5A7A}.tmtia i{font-style:normal;font-size:28px}
+.tmql{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;font-size:54px}.tmql .tr{background:#FFE8A3;border-radius:14px;padding:0 14px;color:#FF5A7A;font-weight:800}
+.tmbond{display:flex;flex-direction:column;align-items:center;gap:10px}.tmbond .ca,.tmbond .hai>div{border:4px solid #3B2A20;border-radius:24px;padding:8px 14px;background:#fff;text-align:center;min-width:120px}.tmbond .ca{background:#FFE8F0}.tmbond .hai{display:flex;gap:30px}
+.tmcau{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.tmcau .moi{background:#E3F2FF;border-radius:16px;padding:6px}.gach{position:absolute;left:0;right:0;top:-6px;text-align:center;color:#E33;font-style:normal;font-weight:800}
+.tmhang{display:flex;gap:18px;justify-content:center;font-size:54px;margin:6px 0}.tmtach{display:flex;align-items:center;gap:14px;justify-content:center;margin:6px 0;font-size:24px}
+.tmdem button{font-size:56px;min-width:84px;min-height:84px;padding:0;position:relative}.tmdem button.da{background:#C8F0D2}.tmdem button.da::after{content:attr(data-so);position:absolute;right:2px;top:-6px;font-size:22px;font-weight:800;color:#2B7A3F}
+.tmpa{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.tmpa button{min-width:120px;min-height:110px;padding:8px}.tmpa button.dung{background:#C8F0D2}.tmpa button.sai{background:#FFD1D1}
+.tmduong{display:flex;flex-wrap:wrap;gap:10px}.tmduong button{position:relative;min-width:120px;min-height:76px;border-radius:22px;font-size:18px;font-weight:700;padding:6px 10px;max-width:200px}.tmduong .xo{background:#C8F0D2}.tmduong .nay{background:#FFD86B;animation:ch-nhun 1.2s infinite}.tmduong .kh{opacity:.45}.tmduong i{position:absolute;right:-2px;top:-6px;font-style:normal;font-size:20px}</style>`;
+M.tmmap=()=>{const k=tmDen();let h='';[1,2,3,4,5,6].forEach(c=>{h+=`<h2 style="margin:18px 0 8px">${TMCH[c]}</h2><div class="tmduong">`;TMB.forEach((b,i)=>{if(b.c!=c)return;const xo=TM().xong[i]!=null,nay=i==k,kh=i>k;h+=`<button data-a="tmvao" data-v="${i}" class="${xo?'xo':nay?'nay':'kh'}">${esc(b.ten)}${xo?'<i>✓</i>':kh?'<i>🔒</i>':''}</button>`});h+='</div>'});
+ return`${dauTrang('🧮 Con đường Toán',1)}${TMCSS}<div class="chao"><div class="hinhsvg">${MEO}</div><div class="boi">${esc(S.ten)} đã học ${Object.keys(TM().xong).length}/${TMB.length} bài Toán. ${k<TMB.length?(tmKhoa(k)?esc(tmKhoa(k))+'.':'Chạm vào ô vàng để học bài mới.'):'Con học hết rồi!'}</div></div>${k>0?`<button class="o" data-a="tmonc" style="width:100%;min-height:90px;flex-direction:row;gap:14px;background:#FFD1DC"><span class="hinh">🔁</span>Ôn Toán</button>`:''}${h}`};
+LAP.tmmap=()=>{const k=tmDen(),kh=tmKhoa(k);doc(k>=TMB.length?'Con học hết con đường Toán rồi! Giỏi quá!':kh?kh:'Con chạm vào ô màu vàng để học bài Toán mới nhé.')};
+M.tm=()=>{const s=tmCau();if(!s)return'';const tieu=V.b>=0?TMB[V.b].ten:'🔁 Ôn Toán',tien=`<div style="height:10px;background:#eee;border-radius:6px;overflow:hidden;margin:0 0 12px"><i style="display:block;height:100%;width:${V.k/V.ds.length*100}%;background:var(--d)"></i></div>`,d=dauTrang(tieu,1)+TMCSS+tien;
+ if(s.k=='gt')return d+`<p style="text-align:center;font-size:24px;font-weight:700;margin:0 0 8px">📺 Xem cô giảng</p>${s.g.html}<div class="nut2"><button data-a="lap" style="font-size:26px">🔁 Xem lại</button><button data-a="tmok" style="background:var(--d);color:#fff;font-size:28px">Mình làm nhé ▶</button></div>`;
+ const hoi=`<p style="text-align:center;font-size:26px;font-weight:700;margin:0 0 10px">${s.on?'🔁 Ôn: ':''}${esc(hienSo(s.noi.split('?')[0].split('. ').pop()))}${s.noi.includes('?')?'?':''}</p>`;
+ const paH=()=>`<div class="tmpa">${s.pa.map((p,i)=>`<button data-a="tmchon" data-v="${i}" class="${V.chon==i?(i==s.ok?'dung':'sai'):''}">${p}</button>`).join('')}</div>`;
+ if(s.k=='dem'){const da=V.daDem||(V.daDem=[]);if(da.length<s.n)return d+`<p style="text-align:center;font-size:26px;font-weight:700">Chạm từng ${esc(loaiVat(s.v))} để đếm</p><div class="tmdem tmpa">${Array.from({length:s.n},(_,i)=>`<button data-a="tmdem" data-v="${i}" class="${da.includes(i)?'da':''}" data-so="${da.includes(i)?da.indexOf(i)+1:''}">${s.v[0]}</button>`).join('')}</div>${s.n==0?'':''}`;
+  return d+`<div class="tmdem tmpa" style="margin-bottom:14px">${Array.from({length:s.n},(_,i)=>`<button class="da" data-so="${da.indexOf(i)+1}" disabled>${s.v[0]}</button>`).join('')||'<p style="font-size:30px">🧺 Không có gì cả</p>'}</div><p style="text-align:center;font-size:26px;font-weight:700">Có tất cả mấy ${esc(tenVat(s.v))}?</p><div class="tmpa">${s.pa.map((p,i)=>`<button data-a="tmchon" data-v="${i}" class="${V.chon==i?(p==s.dung?'dung':'sai'):''}">${soH(p)}</button>`).join('')}</div>`}
+ if(s.k=='nhanh')return d+hoi+`<div class="the" style="display:flex;justify-content:center;min-height:140px;align-items:center">${V.an?'<span style="font-size:70px">🙈</span>':s.kieu=='xx'&&s.n>0&&s.n<=6?xxH(s.n):k10H(s.n)}</div>${V.an?`<div class="tmpa">${s.pa.map((p,i)=>`<button data-a="tmchon" data-v="${i}" class="${V.chon==i?(i==s.ok?'dung':'sai'):''}">${soH(p)}</button>`).join('')}</div><div class="nut2"><button data-a="tmxemlai" style="font-size:22px">👀 Xem lại chấm</button></div>`:''}`;
+ return d+hoi+(s.de?`<div class="the">${s.de}</div>`:'')+paH()};
+LAP.tm=()=>{const s=tmCau();if(!s)return;if(s.k=='gt'){docChuoi(s.g.noi);return}if(s.k=='dem'&&s.n==0){V.daDem=[];doc('Giỏ này có gì không? Có tất cả mấy?');return}
+ if(s.k=='nhanh'){V.an=0;doc(s.noi);clearTimeout(V.hen);V.hen=setTimeout(()=>{if(V.m=='tm'&&tmCau()==s){V.an=1;ve()}},s.n>5?2200:1500);return}doc(s.noi)};
+Object.assign(A,{
+ vao_toan:()=>{V={m:'tmmap',lui:'nha'};setTimeout(LAP.tmmap,200)},
+ tmvao:v=>{const i=+v,kh=tmKhoa(i);if(kh){doc(kh);return 1}V={m:'tm',lui:'tmmap',b:i,ds:tmBai(i),k:0,dung:0,tong:0,sai:0};setTimeout(LAP.tm,250)},
+ tmonc:()=>{const ds=tmOn();if(!ds.length){doc('Con học bài đầu tiên trước nhé!');return 1}V={m:'tm',lui:'tmmap',b:-1,ds,k:0,dung:0,tong:0,sai:0};setTimeout(LAP.tm,250)},
+ tmok:()=>{tmTiep();return 1},
+ tmxemlai:()=>{V.an=0;ve();clearTimeout(V.hen);V.hen=setTimeout(()=>{if(V.m=='tm'){V.an=1;ve()}},1500);return 1},
+ tmdem:v=>{const s=tmCau(),da=V.daDem||(V.daDem=[]),i=+v;if(da.includes(i))return 1;da.push(i);hieu('pop');doc(SO[da.length],'vi',null,'meo');if(da.length>=s.n){setTimeout(()=>{if(V.m=='tm'){ve();doc(`Có tất cả mấy ${tenVat(s.v)}? Số cuối cùng con đếm là số lượng đấy.`)}},900);return 1}ve();return 1},
+ tmchon:v=>{const s=tmCau(),i=+v;if(V.chon!=null&&V.chon==s.ok)return 1;V.chon=i;
+  if(i==s.ok){if(!V.sai)V.dung++;V.tong++;ve();dung(!V.sai,null,()=>{if(V.m=='tm')tmTiep()})}
+  else{if(!V.sai)V.tong++;V.sai=(V.sai||0)+1;ve();sai(null,s.giai);if(s.k=='nhanh'){V.an=0;ve();setTimeout(()=>{if(V.m=='tm'){V.an=1;V.chon=null;ve()}},2500)}}}
+});
+// mở nút Toán ở trang nhà
+{const n0=M.nha;M.nha=()=>n0().replace('<button class="o khoa" data-a="khoa" data-v="toan"><span class="hinh">🔢</span>Toán</button>','<button class="o" data-a="vao_toan" style="background:#D9F2FF"><span class="hinh">🧮</span>Toán</button>')}
+window.__tm={TMB,DANG,TGT,tmBai,tmDen,tmKhoa,taoCau};
+
 function ve(){if(V.m!='bay'&&typeof dungBay=='function')dungBay();app.innerHTML=M[V.m]();if(typeof kiemNghi=='function')kiemNghi();}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(!A[a]&&!M[a])return;ac();demGio();if(a!='tl'&&a!='bome')hieu('pop');
  const r=A[a]?A[a](b.dataset.v):(V={m:a});if(r!==1){ve();if(a!='tl'&&a!='mic'&&a!='chamd')scrollTo(0,0)}});
@@ -1259,6 +1406,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 navigator.storage?.persist?.();
-(()=>{const BAN='9fc29a3d';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='cbfb1e20';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
