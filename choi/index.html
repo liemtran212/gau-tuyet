@@ -235,7 +235,7 @@ try{const c=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,c);S.qua
 S.v=3;
 // Chế độ Gấu Tuyết: vé, giờ chơi và luật lấy chung từ dữ liệu của app Gấu Tuyết
 const docGT=()=>{try{return JSON.parse(localStorage.getItem(GT.khoa)||'{}')}catch(e){return{}}};
-if(GT){const g=docGT(),l=Object.assign({ty:0.7,baiVe:1,phut:10,choiMax:30},g.luat||{});S.ten=g.ten||S.ten||'con';S.cap=g.cap||0;S.ve=g.ve||0;S.denGio=g.denGio||0;S.choiNgay=g.choiNgay;S.baiVe=l.baiVe;S.phut=l.phut;S.choiMax=l.choiMax;S.nguoi=S.nguoi||'bo';S.link='';S.khoaApp=false;S.tongMax=0}
+if(GT){const g=docGT(),l=Object.assign({ty:0.7,baiVe:1,phut:10,choiMax:30},g.luat||{});S.ten=g.ten||S.ten||'con';S.cap=g.cap||0;S.ve=g.ve||0;S.denGio=g.denGio||0;S.choiNgay=g.choiNgay;S.baiVe=l.baiVe;S.phut=l.phut;S.choiMax=l.choiMax;S.nguoi=S.nguoi||'bo';S.link=g.baoLink||'';S.khoaApp=false;S.tongMax=0;if(g.khoaApp||g.nghi){setTimeout(()=>{location.href=GT.ve},50)}}
 const luu=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));if(GT){const g=docGT();g.ve=S.ve;g.denGio=S.denGio;g.choiNgay=S.choiNgay;localStorage.setItem(GT.khoa,JSON.stringify(g))}}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tron=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -791,7 +791,7 @@ function khoiBay(cv,k){const C=CHANG[k],dpr=Math.min(2,devicePixelRatio||1),W=cv
  cv.onpointerdown=cham;st.raf=requestAnimationFrame(buoc)}
 
 /* ===================== BÁO KẾT QUẢ VỀ GOOGLE SHEET ===================== */
-function ghi(loai,o={}){S.hang=S.hang||[];S.hang.push({t:new Date().toISOString(),loai,...o});if(S.hang.length>3000)S.hang.splice(0,S.hang.length-3000);luu()}
+function ghi(loai,o={}){S.hang=S.hang||[];S.hang.push({t:new Date().toISOString(),loai,...o,...(GT?{app:'gt'}:{})});if(S.hang.length>3000)S.hang.splice(0,S.hang.length-3000);luu()}
 let dangGui=false;
 async function guiDi(){if(dangGui||!S.link||!(S.hang||[]).length||navigator.onLine===false)return;dangGui=true;const lo=S.hang.slice(0,200);
  try{await fetch(S.link,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({be:S.ten,ds:lo})});S.hang.splice(0,lo.length);S.guiLuc=new Date().toISOString();luu()}catch(e){}
@@ -817,7 +817,7 @@ function apCD(c){if(!c||typeof c!='object')return;let doi=false,tang=0;const so=
  S.daTang=S.daTang||[];(Array.isArray(c.tang)?c.tang:[]).forEach(t=>{if(t&&t.id&&!S.daTang.includes(t.id)&&Date.now()-t.id<3*86400000){S.daTang.push(t.id);const n=Math.min(Math.max(+t.n||1,1),5);S.ve=(S.ve||0)+n;tang+=n;doi=true}});
  if(!doi)return;S.daTang=S.daTang.slice(-40);luu();ghi('nhancd',{sua:c.sua||0,veCon:S.ve});
  kiemNghi();if(V.m=='nha'||V.m=='khu')ve();if(tang&&S.ten)setTimeout(()=>{hieu('qua');doc(`Bố mẹ vừa tặng con ${tang} vé chơi!`)},600)}
-async function layCD(){if(!S.link||navigator.onLine===false||document.hidden)return;try{const r=await fetch(S.link+'?cd=1&t='+Date.now(),{cache:'no-store'});apCD(await r.json())}catch(e){}}
+async function layCD(){if(GT){if(!S.link||document.hidden)return;try{const c=await (await fetch(S.link+'?cd=1&t='+Date.now(),{cache:'no-store'})).json(),g=c.gt||{};if(g.khoaApp){luu();location.href=GT.ve}}catch(e){}return}if(!S.link||navigator.onLine===false||document.hidden)return;try{const r=await fetch(S.link+'?cd=1&t='+Date.now(),{cache:'no-store'});apCD(await r.json())}catch(e){}}
 setInterval(layCD,60000);setTimeout(layCD,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(layCD,1500)});
 
 // Giới hạn dùng app: đếm thời gian mở app mỗi ngày; quá giới hạn hoặc bố mẹ bấm "Dừng app" thì hiện màn nghỉ
@@ -931,6 +931,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 navigator.storage?.persist?.();
-(()=>{const BAN='810d09bc';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='e7caa7c0';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>

@@ -278,6 +278,9 @@ ${coKhu()?(V.luat?`<div class="the"><b>Luật khu vui chơi (bố mẹ)</b>
   <p style="margin:8px 0 4px">Vượt mấy bài thì được 1 vé:</p><div class="chon">${[1,2,3].map(v=>`<button data-a="luat" data-v="baiVe:${v}" aria-pressed="${luat().baiVe==v}">${v} bài</button>`).join('')}</div>
   <p style="margin:8px 0 4px">Mỗi vé chơi bao nhiêu phút:</p><div class="chon">${[5,10,15,20].map(v=>`<button data-a="luat" data-v="phut:${v}" aria-pressed="${luat().phut==v}">${v} phút</button>`).join('')}</div>
   <p style="margin:8px 0 4px">Chơi tối đa mỗi ngày:</p><div class="chon">${[20,30,45,60,0].map(v=>`<button data-a="luat" data-v="choiMax:${v}" aria-pressed="${luat().choiMax==v}">${v?v+' phút':'Không giới hạn'}</button>`).join('')}</div>
+  <p style="margin:8px 0 4px">Tổng thời gian dùng app mỗi ngày (học + chơi):</p><div class="chon">${[30,45,60,90,0].map(v=>`<button data-a="tongmax" data-v="${v}" aria-pressed="${(S.tongMax||0)==v}">${v?v+' phút':'Không giới hạn'}</button>`).join('')}</div>
+  ${S.nghi?`<p style="margin:8px 0 4px"><b>App đang tạm dừng.</b></p><div class="chon"><button data-a="chodunggt">▶ Cho dùng tiếp hôm nay</button></div>`:''}
+  <p style="margin:8px 0 4px">Link báo kết quả về app Bố mẹ:</p><input id="baolink" value="${esc(S.baoLink||'')}" placeholder="https://script.google.com/macros/s/…/exec" style="width:100%"><div class="chon" style="margin-top:6px"><button data-a="luubaolink">Lưu link</button></div>
   <p style="margin:8px 0 4px">Đang có ${S.ve||0} vé.</p><div class="chon"><button data-a="tangve">🎟️ Tặng 1 vé</button><button data-a="doima">Đổi mã bố mẹ</button></div></div>`:`<button data-a="luatmo" style="width:100%;margin-bottom:10px">🔒 Luật khu vui chơi (bố mẹ)</button>`):''}
  <button class="to" data-a="nha">Xong</button>`,
 the:()=>{const b=BAIS[V.b-1],t=b.the[V.i],kt=khoaDoc('t'+b.so+'-'+V.i,t[1]+' '+t[2],5,25);return`${dau('Bài '+b.so)}<p style="margin:6px 0 0"><span class="nhan">${b.ten}</span></p>
@@ -311,10 +314,10 @@ go:()=>{if(V.k>=V.ds.length){const s=Math.round((Date.now()-V.t0)/1000);return`$
 const LUAT_MD={ty:0.7,baiVe:1,phut:10,choiMax:30};
 const luat=()=>Object.assign({},LUAT_MD,S.luat||{});
 const coKhu=()=>!!GOI.khuChoi;
-function datVe(dung,tong){if(V.nvK==null)V.nvK=(window.nvKet&&tong)?nvKet(dung,tong):'';return V.nvK+datVe0(dung,tong)}
+function datVe(dung,tong){if(!V.daGhiGT&&tong){V.daGhiGT=1;const mon=V.monThi?tenMon(V.monThi):V.mon?tenMon(V.mon):'Tin học',ten=V.thi?'Thi thử '+mon:(V.dt||(V.b?'Bài '+V.b:GOI.dcTen));ghiGT(V.thi?'thi':'bai',{mon,tro:ten,dung,tong,...(V.thi?{diem:Math.round(dung/tong*100)/10}:{}),dat:dung/tong>=luat().ty?1:0})}if(V.nvK==null)V.nvK=(window.nvKet&&tong)?nvKet(dung,tong):'';return V.nvK+datVe0(dung,tong)}
 function datVe0(dung,tong){if(!coKhu()||!tong)return'';if(V.veMsg!=null)return V.veMsg;const c=luat();
  if(dung/tong<c.ty)V.veMsg=`<p class="nho" style="text-align:center">Đúng từ ${Math.round(c.ty*100)}% số câu trở lên là được vé vào khu vui chơi 🎟️</p>`;
- else{S.tich=(S.tich||0)+1;S.cap=(S.cap||0)+1;let t;if(S.tich>=c.baiVe){S.tich=0;S.ve=(S.ve||0)+1;t=`🎟️ Được 1 vé vào khu vui chơi! (đang có ${S.ve} vé)`}else t=`🌟 Vượt thử thách! Thêm ${c.baiVe-S.tich} bài nữa là được vé.`;luu();
+ else{S.tich=(S.tich||0)+1;S.cap=(S.cap||0)+1;let t;if(S.tich>=c.baiVe){S.tich=0;S.ve=(S.ve||0)+1;ghiGT('ve',{veCon:S.ve});t=`🎟️ Được 1 vé vào khu vui chơi! (đang có ${S.ve} vé)`}else t=`🌟 Vượt thử thách! Thêm ${c.baiVe-S.tich} bài nữa là được vé.`;luu();
   V.veMsg=`<div class="the" style="text-align:center;background:#FFF3C4"><b>${t}</b>${S.ve?'<br><button data-a="khuchoi" style="margin-top:8px">🎪 Vào khu vui chơi</button>':''}</div>`}
  return V.veMsg}
 // ===== Học kỹ: đọc lý thuyết trước, đọc câu hỏi chậm, đọc giải thích khi sai =====
@@ -336,6 +339,9 @@ const dh=()=>{const s=Math.max(0,V.het-Math.floor((Date.now())/1000));return Mat
 const lamDs=qs=>qs.map(q=>({...q,pa:tron([q.ok,...q.sai])}));
 const A={
  khuchoi:()=>{luu();location.href='choi/';return 2},
+ tongmax:v=>{S.tongMax=+v},
+ chodunggt:()=>{S.khoaApp=false;S.boQua=new Date().toDateString();S.nghi=false},
+ luubaolink:()=>{const u=($('#baolink').value||'').trim();if(!u){S.baoLink='';return}if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){alert('Link chưa đúng. Link phải bắt đầu bằng https://script.google.com/macros/s/ và kết thúc bằng /exec');return 1}S.baoLink=u;ghiGT('thu',{ghichu:'Gửi thử từ Gấu Tuyết'});guiGT();alert('Đã lưu và gửi thử.')},
  luatmo:()=>{const m=prompt('Nhập mã bố mẹ (4 số):');if(m==null)return 1;if(m.trim()==(S.maBoMe||GOI.maBoMe||'2468')){V.luat=1}else{alert('Sai mã rồi.');return 1}},
  luat:v=>{const[k,x]=v.split(':');S.luat=Object.assign({},S.luat||{},{[k]:+x});hieu('k')},
  tangve:()=>{S.ve=(S.ve||0)+1;hieu('dung')},
@@ -386,6 +392,27 @@ $('#tuyet').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${Math.rando
  g('cdmo',(v,o)=>{const[m,i]=v.split('|');if(!daDoc(m+i)){if(V.m=='nho'&&V.mon==m&&V.ci==i&&KD.k=='n'+m+i&&KD.het<=Date.now())ghiDoc(m+i);else{A.cdnho(v);bao('Đọc Ghi nhớ trước đã, đọc xong mới được luyện nhé!');return}}return o(v)});
  g('mthi',(v,o)=>{const c=MONND[v].cd.map((d,i)=>daDoc(v+i)?null:d.ten).filter(x=>x);if(c.length){bao('Phải đọc Ghi nhớ trước: '+c.join(', ')+'.');return 1}return o(v)});
 }
+// ===== Báo kết quả về app Bố mẹ và nhận lệnh từ bố mẹ =====
+try{const h=new URLSearchParams(location.hash.slice(1)),u=h.get('bao');if(u&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){S.baoLink=u;luu();history.replaceState(null,'',location.pathname);setTimeout(()=>{ghiGT('thu',{ghichu:'Kết nối Gấu Tuyết'});guiGT();bao('Đã kết nối với app Bố mẹ!')},900)}}catch(e){}
+function ghiGT(loai,o={}){if(!S.baoLink)return;S.hang=S.hang||[];S.hang.push({t:new Date().toISOString(),loai,...o,app:'gt'});if(S.hang.length>2000)S.hang.splice(0,S.hang.length-2000);luu()}
+let dangGuiGT=false;async function guiGT(){if(dangGuiGT||!S.baoLink||!(S.hang||[]).length||navigator.onLine===false)return;dangGuiGT=true;const lo=S.hang.slice(0,200);try{await fetch(S.baoLink,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({be:S.ten,ds:lo})});S.hang.splice(0,lo.length);luu()}catch(e){}dangGuiGT=false}
+setInterval(guiGT,30000);setTimeout(guiGT,3000);
+const homNayGT=()=>new Date().toDateString(),hnKey=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+let tgH=0;const ghiTGH=()=>{if(tgH>0){ghiGT('tg',{hoc:Math.round(tgH/6)/10,choi:0});tgH=0}};
+setInterval(()=>{if(document.hidden||!S.ten)return;if(!['nha','moi','caidat'].includes(V.m))tgH+=15;S.dungApp=S.dungApp&&S.dungApp.d==homNayGT()?S.dungApp:{d:homNayGT(),s:0};S.dungApp.s+=15;if(tgH>=300)ghiTGH();if(S.dungApp.s%60==0)luu();kiemNghiGT()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){ghiTGH();if(S.baoLink&&(S.hang||[]).length&&navigator.sendBeacon){const lo=S.hang.slice(0,200);if(navigator.sendBeacon(S.baoLink,new Blob([JSON.stringify({be:S.ten,ds:lo})],{type:'text/plain'}))){S.hang.splice(0,lo.length);luu()}}}else setTimeout(layCDGT,1500)},true);
+async function layCDGT(){if(!S.baoLink||document.hidden||navigator.onLine===false)return;try{const c=await (await fetch(S.baoLink+'?cd=1&t='+Date.now(),{cache:'no-store'})).json();apCDGT(c.gt)}catch(e){}}
+function apCDGT(g){if(!g||typeof g!='object')return;let doi=false,tang=0;const so=(v,a,b)=>{v=+v;return isFinite(v)&&v>=a&&v<=b};
+ if(g.sua&&g.sua>(S.cdSua||0)){S.cdSua=g.sua;const L={};if(so(g.ty,0.3,1))L.ty=+g.ty;if(so(g.baiVe,1,5))L.baiVe=+g.baiVe;if(so(g.phut,1,60))L.phut=+g.phut;if(so(g.choiMax,0,240))L.choiMax=+g.choiMax;S.luat=Object.assign({},S.luat||{},L);if(so(g.tongMax,0,300))S.tongMax=+g.tongMax;if(g.khoaApp!=null)S.khoaApp=!!g.khoaApp;if(g.choTiep==hnKey())S.boQua=homNayGT();doi=true}
+ S.daTang=S.daTang||[];(Array.isArray(g.tang)?g.tang:[]).forEach(t=>{if(t&&t.id&&!S.daTang.includes(t.id)&&Date.now()-t.id<3*864e5){S.daTang.push(t.id);const n=Math.min(5,Math.max(1,+t.n||1));S.ve=(S.ve||0)+n;tang+=n;doi=true}});
+ if(!doi)return;S.daTang=S.daTang.slice(-40);luu();ghiGT('nhancd',{sua:g.sua||0,veCon:S.ve});kiemNghiGT();if(tang)bao(`Bố mẹ vừa tặng ${S.ten} ${tang} vé chơi! 🎟️`);if(V.m=='nha')ve()}
+setInterval(layCDGT,60000);setTimeout(layCDGT,4000);
+function kiemNghiGT(){const hn=homNayGT(),het=S.tongMax&&S.boQua!=hn&&((S.dungApp&&S.dungApp.d==hn?S.dungApp.s:0)>=S.tongMax*60),ly=S.khoaApp?'khoa':het?'het':'';if(S.nghi!=!!ly){S.nghi=!!ly;luu()}
+ let o=document.getElementById('nghiGT');if(!ly||V.m=='caidat'){if(o)o.remove();return}if(o&&o.dataset.ly==ly)return;if(o)o.remove();
+ o=document.createElement('div');o.id='nghiGT';o.dataset.ly=ly;o.style.cssText='position:fixed;inset:0;z-index:998;background:#EAF4FF;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center';
+ o.innerHTML=`<div style="width:170px">${CANHCUT()}</div><h2 style="margin:10px 0">😴 ${esc(GOI.linhVat)} cho ${esc(S.ten)} nghỉ rồi</h2><p style="font-size:19px;max-width:520px;margin:0">${ly=='khoa'?'Bố mẹ cho tạm nghỉ một lát. Đứng dậy vận động, đi làm việc khác nhé!':'Hôm nay dùng app đủ giờ rồi. Cho mắt nghỉ ngơi, mai học tiếp nhé!'}</p><button id="nghiMo" style="margin-top:22px">⚙️ Bố mẹ</button>`;
+ document.body.append(o);o.querySelector('#nghiMo').onclick=()=>{V={m:'caidat'};ve()}}
+{const veGoc=ve;ve=function(){veGoc();kiemNghiGT()}}
 // ===== Nhân vật gia đình đồng hành cùng chị Linh Chi (lớp 4) =====
 // Lời lẽ cho học sinh lớp 4: gợi ý cách học, khích lệ, không nói kiểu em bé. Em Tuệ Minh gọi Chi là "chị".
 // Nhân vật chibi cả nhà (vẽ bằng SVG, không dùng ảnh thật). o.full = vẽ toàn thân để thay đồ
@@ -538,6 +565,6 @@ window.__dangO=()=>V.m;
 if(!S.ten)V={m:'moi'};S.nhac=false;ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='b68c7fc1';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='4c983618';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
