@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="vi"><head><script>window.CHE={khoa:"noel-tin4",ve:"../"}</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Khu vui chơi Gấu Tuyết</title>
+<meta name="theme-color" content="#FFD6E5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meomeo"><meta name="robots" content="noindex"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="meo-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root{--c:#FFD6E5;--d:#E86A92;--ink:#3B2A20;--nen:#FFF9F4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--nen),var(--c));min-height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overflow-x:hidden}
+main{max-width:940px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px 40px}
+button{font:inherit;color:inherit;cursor:pointer;border:4px solid var(--ink);border-radius:26px;background:#fff;box-shadow:0 6px 0 var(--ink);padding:10px 14px;font-weight:700;touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+button[disabled]{opacity:.45}
+h1{font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1}
+h2{font-size:clamp(22px,4vw,32px);margin:0 0 10px;line-height:1.15}
+.hang{display:flex;align-items:center;gap:12px}
+.gian{flex:1;min-width:0}
+.tron{width:68px;height:68px;border-radius:50%;padding:0;display:grid;place-items:center;font-size:32px;flex:none}
+.hinhsvg svg{width:100%;height:auto;display:block}
+.av{width:84px;height:84px;border-radius:50%;border:4px solid var(--ink);background:#fff;overflow:hidden;flex:none}
+.av svg{width:100%;height:100%;display:block}
+.chao{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.boi{background:#fff;border:4px solid var(--ink);border-radius:28px;padding:12px 18px;font-size:23px;font-weight:700}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.o{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:26px;background:var(--c);position:relative}
+.o .hinh{font-size:64px;line-height:1}
+.o.khoa{background:#EEE6E0;color:#8A7A70}
+.o.khoa::after{content:'🔒';position:absolute;top:8px;right:12px;font-size:28px}
+.o.nho{min-height:118px;font-size:21px}.o.nho .hinh{font-size:42px}
+.sao{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:2px 14px;font-weight:800;font-size:22px;white-space:nowrap}
+.the{background:#fff;border:4px solid var(--ink);border-radius:32px;padding:18px;text-align:center}
+.chu{font-size:clamp(120px,30vw,220px);line-height:1;font-weight:800;margin:0}
+.chu small{font-size:.55em;opacity:.8;margin-left:12px}
+.anh{font-size:clamp(90px,22vw,150px);line-height:1.1}
+.tu{font-size:clamp(36px,8vw,56px);font-weight:800}
+.tu b{color:var(--d)}
+.chon{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(3,1fr)}
+.chon button{min-height:150px;font-size:clamp(56px,12vw,96px);font-weight:800;line-height:1}
+.chon button.dung{background:#BFF0C9}.chon button.sai{background:#FFD1D1;animation:lac .4s}
+@keyframes lac{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bang{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px}
+.bang button{aspect-ratio:1;font-size:40px;font-weight:800;padding:0;background:var(--c)}
+.bang button.da{background:#fff}
+.thanh{height:18px;border:3px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;margin:10px 0}
+.thanh i{display:block;height:100%;background:var(--d)}
+.nut2{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.nut2 button{font-size:26px;min-width:120px}
+.mic{font-size:30px;padding:16px 26px;background:var(--d);color:#fff;min-width:240px}
+.mic.nghe{animation:nhip 1s infinite}
+@keyframes nhip{50%{transform:scale(1.06)}}
+.chamb{display:flex;gap:14px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.chamb button{font-size:24px}
+/* người hướng dẫn */
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ng button{padding:12px 8px;background:#fff;font-size:24px}
+.ng button[aria-pressed=true]{background:var(--c);outline:6px solid var(--d);outline-offset:2px}
+.ng .hinhsvg{width:80%;margin:0 auto 4px}
+/* mảnh ghép */
+.ghep{position:relative;width:100%;max-width:600px;margin:0 auto;aspect-ratio:3/2;border:4px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff}
+.ghep svg{position:absolute;inset:0;width:100%;height:100%}
+.ghep .luoighep{position:absolute;inset:0;display:grid}
+.ghep .luoighep i{border:2px solid rgba(255,255,255,.9);display:grid;place-items:center;font-style:normal;font-size:clamp(20px,4vw,34px);font-weight:800;color:#fff;transition:opacity .6s}
+.ghep .luoighep i.mo{opacity:0}
+.ghep .luoighep i.moi{animation:lat .9s}
+@keyframes lat{0%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1.15) rotate(8deg)}100%{opacity:0}}
+.ghep.nho{max-width:260px;border-radius:16px;border-width:3px}
+.cham5{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.cham5 b{width:26px;height:26px;border-radius:50%;border:3px solid var(--ink);background:#fff}
+.cham5 b.co{background:#FFC93C}
+.qua{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.qua button{padding:8px;background:#fff;font-size:20px}
+.qua button[aria-pressed=true]{background:var(--c);outline:6px solid var(--d);outline-offset:2px}
+/* bố mẹ */
+label{display:block;font-weight:700;font-size:20px;margin:16px 0 6px}
+input[type=text]{font:inherit;font-size:24px;width:100%;border:4px solid var(--ink);border-radius:20px;padding:8px 14px}
+.mauchon{display:flex;gap:12px;flex-wrap:wrap}
+.mauchon button{width:70px;height:70px;border-radius:50%;padding:0}
+.mauchon button[aria-pressed=true]{outline:6px solid var(--ink);outline-offset:3px}
+.chonnho{display:flex;gap:10px;flex-wrap:wrap}
+.chonnho button{font-size:19px;padding:6px 14px;box-shadow:0 4px 0 var(--ink)}
+.chonnho button[aria-pressed=true]{background:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:18px;background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+th,td{padding:6px 10px;border-bottom:1px solid #E5D8CF;text-align:left}
+th{background:var(--c)}
+.ghi{font-size:18px;opacity:.85}
+.am{display:flex;align-items:center;gap:6px}
+.am i{display:inline-block;width:10px;border-radius:4px;background:var(--ink);opacity:.25}
+.am i.co{opacity:1}
+/* khen, pháo hoa, thông báo */
+.khen{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) scale(.6);opacity:0;background:#fff;border:4px solid var(--ink);border-radius:28px;padding:8px 18px 8px 8px;display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;transition:.3s;pointer-events:none;z-index:9;max-width:92vw}
+.khen.hien{opacity:1;transform:translateX(-50%) scale(1)}
+.khen .av{width:70px;height:70px}
+.phao{position:fixed;top:-40px;font-size:34px;pointer-events:none;z-index:8;animation:roi 1.8s ease-in forwards}
+@keyframes roi{to{transform:translateY(110vh) rotate(540deg)}}
+.lop{position:fixed;inset:0;background:rgba(59,42,32,.45);display:grid;place-items:center;z-index:11;padding:16px}
+.lop[hidden]{display:none}
+.lop .the{max-width:620px;width:100%}
+.bao{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);max-width:680px;margin:0 auto;background:#fff;border:4px solid var(--ink);border-radius:24px;padding:12px 16px;z-index:12;font-size:19px;line-height:1.35}
+.bao[hidden]{display:none}.bao p{margin:0 0 10px}.bao button{font-size:18px;padding:4px 14px;margin-right:10px}
+.moi{animation:hien .35s ease-out}
+@keyframes hien{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:620px){.chao{grid-template-columns:110px 1fr}.chon button{min-height:120px}.ng{gap:10px}.ng button{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="app"></main>
+<div class="khen" id="khen" aria-live="polite"></div>
+<div class="lop" id="lop" hidden></div>
+<div class="bao" id="bao" role="alert" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),GT=window.CHE||null,KEY=GT?'gt-choi-v1':'meomeo-v1';
+const MEO=`<svg viewBox="0 0 240 220" stroke="#3B2A20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Mèo con Meomeo đang đọc sách"> <!-- đệm -->
+ <ellipse cx="120" cy="196" rx="100" ry="18" fill="var(--c,#FFD6E5)"/>
+ <!-- đuôi -->
+ <path d="M168 178 Q214 176 206 140 Q202 124 190 130" fill="none" stroke-width="14" stroke="#3B2A20"/>
+ <path d="M168 178 Q214 176 206 140 Q202 124 190 130" fill="none" stroke-width="8" stroke="#FFD9A8"/>
+ <!-- thân -->
+ <path d="M70 190 Q60 120 120 116 Q180 120 170 190 Z" fill="#FFD9A8"/>
+ <ellipse cx="120" cy="168" rx="28" ry="22" fill="#FFF4E6" stroke="none"/>
+ <!-- tai -->
+ <path d="M56 70 L50 18 L96 44 Z" fill="#FFD9A8"/><path d="M62 58 L60 32 L84 46 Z" fill="#FFB3C7" stroke="none"/>
+ <path d="M184 70 L190 18 L144 44 Z" fill="#FFD9A8"/><path d="M178 58 L180 32 L156 46 Z" fill="#FFB3C7" stroke="none"/>
+ <!-- đầu -->
+ <ellipse cx="120" cy="82" rx="74" ry="58" fill="#FFD9A8"/>
+ <path d="M104 30 Q110 42 108 52M120 26 V48M136 30 Q130 42 132 52" fill="none" stroke="#E8A65F" stroke-width="5"/>
+ <!-- nơ -->
+ <path d="M150 34 L172 22 L170 46 Z M150 34 L130 20 L130 44 Z" fill="var(--d,#E86A92)"/><circle cx="150" cy="34" r="6" fill="var(--d,#E86A92)"/>
+ <!-- mắt -->
+ <ellipse cx="92" cy="84" rx="11" ry="13" fill="#3B2A20" stroke="none"/><ellipse cx="148" cy="84" rx="11" ry="13" fill="#3B2A20" stroke="none"/>
+ <circle cx="96" cy="79" r="4" fill="#fff" stroke="none"/><circle cx="152" cy="79" r="4" fill="#fff" stroke="none"/>
+ <circle cx="89" cy="89" r="2" fill="#fff" stroke="none"/><circle cx="145" cy="89" r="2" fill="#fff" stroke="none"/>
+ <!-- má, mũi, miệng -->
+ <ellipse cx="74" cy="104" rx="11" ry="6" fill="#FF9DB5" stroke="none" opacity=".7"/><ellipse cx="166" cy="104" rx="11" ry="6" fill="#FF9DB5" stroke="none" opacity=".7"/>
+ <path d="M114 100 L126 100 L120 107 Z" fill="#FF8FA8" stroke-width="2.5"/>
+ <path d="M120 107 Q120 114 112 114M120 107 Q120 114 128 114" fill="none" stroke-width="3"/>
+ <path d="M40 92 L70 98M38 106 L70 104M200 92 L170 98M202 106 L170 104" stroke-width="2.5"/>
+ <!-- sách -->
+ <path d="M82 150 L120 142 L158 150 L158 178 L120 170 L82 178 Z" fill="#fff"/>
+ <path d="M120 142 V170"/>
+ <path d="M92 155 L111 151M92 161 L111 157M129 151 L148 155M129 157 L148 161" stroke-width="2.5" stroke="#9AA6B8"/>
+ <ellipse cx="84" cy="170" rx="11" ry="9" fill="#FFD9A8"/><ellipse cx="156" cy="170" rx="11" ry="9" fill="#FFD9A8"/>
+</svg>`;
+// Nhân vật chibi cả nhà (vẽ bằng SVG, không dùng ảnh thật). o.full = vẽ toàn thân để thay đồ
+const CHIBI=(k,o={})=>{
+ const da='#FFE1CC',vien='#3B2A20',toc='#2A1E1A';
+ const mat=(kieu)=>{
+  const m=(x)=>`<ellipse cx="${x}" cy="112" rx="10" ry="12" fill="${vien}" stroke="none"/><circle cx="${x+3.5}" cy="107" r="4" fill="#fff" stroke="none"/><circle cx="${x-3}" cy="117" r="1.8" fill="#fff" stroke="none"/>`;
+  let s=m(76)+m(124);
+  if(kieu=='nghiem')s+=`<path d="M62 93 Q75 92 87 98M138 93 Q125 92 113 98" stroke-width="4.5" fill="none"/>`;
+  else if(kieu=='bo')s+=`<path d="M62 95 Q75 89 88 94M112 94 Q125 89 138 95" stroke-width="5" fill="none"/>`;
+  else s+=`<path d="M64 96 Q76 91 86 95M114 95 Q124 91 136 96" stroke-width="3" fill="none"/>`;
+  return s};
+ const ma0=`<ellipse cx="62" cy="130" rx="10" ry="6" fill="#FF9DB5" stroke="none" opacity=".65"/><ellipse cx="138" cy="130" rx="10" ry="6" fill="#FF9DB5" stroke="none" opacity=".65"/>`;
+ const mieng={cuoi:`<path d="M92 134 Q100 142 108 134" fill="none" stroke-width="3.5"/>`,
+  toe:`<path d="M88 132 Q100 148 112 132 Z" fill="#E8505B" stroke-width="3"/>`,
+  nghiem:`<path d="M92 136 Q101 140 109 134" fill="none" stroke-width="3.5"/>`,
+  hien:`<path d="M90 134 Q100 140 110 134" fill="none" stroke-width="3.5"/>`};
+ const P={
+  be:{ao:'#FFC9D6',duoi:{kieu:'vayxoe',mau:'#FFC9D6'},sau:`<path d="M30 92 Q30 20 100 20 Q170 20 170 92 L172 196 Q150 206 132 196 L132 150 L68 150 L68 196 Q50 206 28 196 Z" fill="${toc}"/>`,
+      truoc:`<path d="M34 98 Q30 30 100 28 Q170 30 166 98 L166 94 L34 94 Z" fill="${toc}"/><path d="M70 60 V92M100 56 V92M130 60 V92" stroke="#4A3A33" stroke-width="2.5"/>`,
+      mat:'be',mieng:'hien',them:`<path d="M60 180 Q100 196 140 180" stroke="#E86A92" stroke-width="3" fill="none"/>`},
+  chi:{ao:'#C9A7F0',duoi:{kieu:'quan',mau:'#C8CBD2'},sau:`<path d="M28 96 Q26 22 100 22 Q174 22 172 96 L170 156 Q150 166 136 152 L64 152 Q50 166 30 156 Z" fill="${toc}"/>`,
+      truoc:`<path d="M32 100 Q30 30 100 28 Q170 30 168 100 L156 92 L150 80 L140 94 L128 78 L116 92 L104 76 L94 92 L82 78 L72 94 L62 80 L54 92 L44 88 Z" fill="${toc}"/>`,
+      mat:'be',mieng:'toe',them:`<circle cx="100" cy="190" r="10" fill="#9FD3F5" stroke-width="2.5"/>`},
+  me:{ao:'#D9363E',duoi:{kieu:'vaydai',mau:'#2B2B3A'},sau:`<path d="M26 100 Q24 18 100 18 Q176 18 174 100 L178 214 L22 214 Z" fill="${toc}"/>`,
+      truoc:`<path d="M100 28 Q56 30 40 70 Q32 92 36 120 Q44 88 62 70 Q82 50 100 40 Q118 50 138 70 Q156 88 164 120 Q168 92 160 70 Q144 30 100 28 Z" fill="${toc}"/>`,
+      mat:'nghiem',mieng:'nghiem',them:`<rect x="118" y="172" width="34" height="26" rx="3" fill="#2E5A9C" stroke-width="2.5"/><path d="M135 172 V198" stroke="#fff" stroke-width="2"/>`},
+  bo:{ao:'#E6D8C3',duoi:{kieu:'quan',mau:'#4A5568'},sau:'',
+      truoc:`<path d="M34 104 Q28 52 54 32 Q86 6 136 18 Q172 28 168 66 Q166 86 164 104 L156 76 Q140 60 112 58 Q80 58 58 66 Q44 76 40 104 Z" fill="${toc}"/><path d="M60 60 Q100 30 150 46" stroke="#4A3A33" stroke-width="3" fill="none"/>`,
+      mat:'bo',mieng:'cuoi',them:`<path d="M80 166 L100 186 L120 166" fill="#fff" stroke-width="3"/><circle cx="100" cy="196" r="2.5" fill="${vien}" stroke="none"/>`},
+  co:{ao:'#FF9FB8',duoi:{kieu:'vay',mau:'#8E6CCF'},sau:`<path d="M24 100 Q22 18 100 18 Q178 18 176 100 Q182 150 170 200 Q150 214 136 196 L136 150 L64 150 L64 196 Q50 214 30 200 Q18 150 24 100 Z" fill="#5A3A2A"/>`,
+      truoc:`<path d="M34 100 Q30 28 100 26 Q170 28 166 100 Q150 56 104 50 Q120 70 112 94 Q96 58 60 66 Q44 80 34 100 Z" fill="#5A3A2A"/><text x="146" y="58" font-size="26" text-anchor="middle" stroke="none">💗</text>`,
+      mat:'be',mieng:'toe',them:`<text x="100" y="200" font-size="18" text-anchor="middle" stroke="none">💗</text>`},
+  chu:{ao:'#2E2A4F',duoi:{kieu:'quan',mau:'#1F1B3A'},sau:'',mu:'haiquan',
+      truoc:`<path d="M36 100 Q32 56 58 40 Q100 22 142 40 Q168 56 164 100 L156 80 Q130 66 100 66 Q70 66 44 80 Z" fill="${toc}"/>`,
+      mat:'bo',mieng:'cuoi',them:`<rect x="44" y="172" width="22" height="8" rx="3" fill="#E8C547" stroke-width="2"/><rect x="134" y="172" width="22" height="8" rx="3" fill="#E8C547" stroke-width="2"/><circle cx="122" cy="196" r="7" fill="#E8C547" stroke-width="2"/><path d="M100 166 V220" stroke="#16132B" stroke-width="3"/>`},
+  cau:{ao:'#F2F5FA',duoi:{kieu:'quan',mau:'#3A4A66'},sau:'',beo:1,kinh:'tron',
+      truoc:`<path d="M34 104 Q30 50 60 34 Q100 16 140 34 Q170 50 166 104 L158 84 L150 92 L142 74 L130 88 L118 70 L106 86 L94 68 L82 86 L70 72 L60 90 L48 80 Z" fill="${toc}"/>`,
+      mat:'bo',mieng:'toe',them:`<path d="M84 164 L100 180 L116 164" fill="#fff" stroke-width="3"/><path d="M100 180 L94 214 L100 222 L106 214 Z" fill="#2E6BD6" stroke-width="2.5"/><rect x="120" y="186" width="20" height="14" rx="2" fill="#9FD3F5" stroke-width="2"/>`},
+  caubv:{ao:'#3B6FD6',duoi:{kieu:'quan',mau:'#2B3A55'},sau:'',beo:1,kinh:'tron',mu:'baove',
+      truoc:`<path d="M34 104 Q30 50 60 34 Q100 16 140 34 Q170 50 166 104 L158 84 L150 92 L142 74 L130 88 L118 70 L106 86 L94 68 L82 86 L70 72 L60 90 L48 80 Z" fill="${toc}"/>`,
+      mat:'bo',mieng:'toe',them:`<rect x="112" y="182" width="34" height="16" rx="3" fill="#FFD23F" stroke-width="2"/><text x="129" y="194" font-size="9" font-weight="700" text-anchor="middle" stroke="none" fill="#2B3A55">BẢO VỆ</text>`},
+  mo:{ao:'#FFFFFF',duoi:{kieu:'vay',mau:'#7FB3E8'},sau:`<path d="M28 100 Q26 22 100 22 Q174 22 172 100 L168 128 Q160 80 100 72 Q40 80 32 128 Z" fill="${toc}"/><circle cx="100" cy="16" r="20" fill="${toc}"/>`,
+      truoc:`<path d="M34 100 Q32 30 100 28 Q168 30 166 100 Q156 62 100 56 Q44 62 34 100 Z" fill="${toc}"/>`,
+      mat:'be',mieng:'hien',them:`<path d="M80 166 L100 200 L120 166" fill="#7FB3E8" stroke-width="2.5"/><text x="132" y="208" font-size="20" text-anchor="middle" stroke="none">🦷</text><path d="M60 190 Q66 214 86 214" stroke="#555" stroke-width="3" fill="none"/><circle cx="88" cy="214" r="5" fill="#999" stroke-width="2"/>`},
+ }[k]||{ao:'#ccc',duoi:{kieu:'quan',mau:'#888'},sau:'',truoc:'',mat:'be',mieng:'cuoi',them:''};
+ const ma=P.beo?`<ellipse cx="58" cy="132" rx="15" ry="9" fill="#FF9DB5" stroke="none" opacity=".7"/><ellipse cx="142" cy="132" rx="15" ry="9" fill="#FF9DB5" stroke="none" opacity=".7"/>`:ma0;
+ const ao=o.ao||P.ao, coDo=o.ao||o.hoa;
+ // hoa văn áo
+ const hoa={cham:`<g fill="#fff" stroke="none" opacity=".85"><circle cx="70" cy="190" r="5"/><circle cx="100" cy="205" r="5"/><circle cx="130" cy="190" r="5"/><circle cx="85" cy="222" r="5"/><circle cx="118" cy="222" r="5"/></g>`,
+  soc:`<g stroke="#fff" stroke-width="6" opacity=".8"><path d="M50 192 H150M48 210 H152M46 228 H154"/></g>`,
+  sao:`<g font-size="20" text-anchor="middle"><text x="78" y="205" stroke="none">⭐</text><text x="122" y="222" stroke="none">⭐</text></g>`,
+  tim:`<g font-size="20" text-anchor="middle"><text x="80" y="208" stroke="none">💖</text><text x="120" y="226" stroke="none">💖</text></g>`}[o.hoa]||(String(o.hoa||'').startsWith('e:')?`<g font-size="20" text-anchor="middle"><text x="78" y="205" stroke="none">${o.hoa.slice(2)}</text><text x="122" y="222" stroke="none">${o.hoa.slice(2)}</text><text x="100" y="190" stroke="none" font-size="14">${o.hoa.slice(2)}</text></g>`:'');
+ const mu={haiquan:`<path d="M40 58 Q40 14 100 12 Q160 14 160 58 Z" fill="#2E2A4F"/><path d="M30 60 Q100 44 170 60 Q172 72 150 70 Q100 62 50 70 Q28 72 30 60 Z" fill="#16132B"/><rect x="42" y="46" width="116" height="10" fill="#E8C547" stroke-width="2"/><circle cx="100" cy="32" r="10" fill="#E8C547" stroke-width="2"/><text x="100" y="37" font-size="12" text-anchor="middle" stroke="none">⭐</text>`,
+  baove:`<path d="M42 60 Q42 18 100 16 Q158 18 158 60 Z" fill="#2B3A55"/><path d="M36 62 Q100 50 164 62 Q166 72 146 70 Q100 64 54 70 Q34 72 36 62 Z" fill="#1B2640"/><rect x="86" y="30" width="28" height="16" rx="3" fill="#FFD23F" stroke-width="2"/>`,
+  no:`<path d="M126 34 L150 20 L148 48 Z M126 34 L104 22 L104 46 Z" fill="#FF6FA3"/><circle cx="126" cy="34" r="7" fill="#FF6FA3"/>`,
+  vuong:`<path d="M58 40 L66 6 L84 30 L100 0 L116 30 L134 6 L142 40 Z" fill="#FFD23F"/><circle cx="100" cy="24" r="5" fill="#E8414A"/>`,
+  len:`<path d="M34 64 Q36 4 100 4 Q164 4 166 64 Z" fill="#7FB3E8"/><rect x="30" y="56" width="140" height="16" rx="8" fill="#fff"/><circle cx="100" cy="4" r="12" fill="#fff"/>`,
+  noel:`<path d="M36 62 Q60 -6 150 10 L176 40 Q140 20 164 62 Z" fill="#E8414A"/><rect x="30" y="54" width="140" height="16" rx="8" fill="#fff"/><circle cx="178" cy="44" r="11" fill="#fff"/>`,
+  coi:`<ellipse cx="100" cy="50" rx="96" ry="16" fill="#F2D59B"/><path d="M52 50 Q54 6 100 6 Q146 6 148 50 Z" fill="#F2D59B"/><path d="M54 40 H146" stroke="#E8505B" stroke-width="7"/>`,
+  tai:`<path d="M40 60 L44 10 L80 40 Z M160 60 L156 10 L120 40 Z" fill="#FFD9A8"/><path d="M48 46 L50 24 L68 38 Z M152 46 L150 24 L132 38 Z" fill="#FFB3C7" stroke="none"/>`}[o.mu||P.mu]||(String(o.mu||'').startsWith('e:')?`<text x="132" y="52" font-size="46" text-anchor="middle" stroke="none">${o.mu.slice(2)}</text>`:'');
+ const okinh=o.kinh||P.kinh;const kinh={tron:`<g fill="#fff" fill-opacity=".2"><circle cx="76" cy="112" r="17"/><circle cx="124" cy="112" r="17"/></g><path d="M93 110 Q100 104 107 110" fill="none"/>`,
+  tim:`<g fill="#FF6FA3" fill-opacity=".55"><path d="M76 128 L60 112 Q56 98 68 98 Q74 98 76 104 Q78 98 84 98 Q96 98 92 112 Z"/><path d="M124 128 L108 112 Q104 98 116 98 Q122 98 124 104 Q126 98 132 98 Q144 98 140 112 Z"/></g><path d="M92 108 H108" />`,
+  ram:`<g fill="#2A2A3A"><rect x="56" y="100" width="40" height="26" rx="10"/><rect x="104" y="100" width="40" height="26" rx="10"/></g><path d="M96 108 H104"/>`}[okinh]||'';
+ const dau=`${P.sau}`, mat2=`<rect x="88" y="150" width="24" height="20" fill="${da}" stroke="none"/><ellipse cx="100" cy="104" rx="68" ry="64" fill="${da}"/><ellipse cx="33" cy="112" rx="8" ry="11" fill="${da}"/><ellipse cx="167" cy="112" rx="8" ry="11" fill="${da}"/>${P.truoc}${mat(P.mat)}${ma}${mieng[P.mieng]}${kinh}${mu}`;
+ if(!o.full) return `<svg viewBox="0 0 200 220" stroke="${vien}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${dau}${P.beo?`<path d="M22 220 Q20 158 100 156 Q180 158 178 220 Z" fill="${ao}"/>`:`<path d="M40 220 Q40 168 100 164 Q160 168 160 220 Z" fill="${ao}"/>`}${coDo?hoa:P.them}${mat2}</svg>`;
+ // toàn thân
+ const d=o.duoi||P.duoi, md=d.mau, giay=o.giay||'#3B2A20';
+ const duoi={quan:`<path d="M60 232 H140 L138 296 H106 L100 252 L94 296 H62 Z" fill="${md}"/>`,
+  short:`<path d="M60 232 H140 L142 266 H104 L100 252 L96 266 H58 Z" fill="${md}"/>`,
+  vay:`<path d="M62 230 H138 L152 272 Q100 284 48 272 Z" fill="${md}"/>`,
+  vayxoe:`<path d="M62 230 H138 L162 280 Q100 296 38 280 Z" fill="${md}"/><path d="M44 278 Q100 292 156 278" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`,
+  vaydai:`<path d="M62 230 H138 L160 298 Q100 308 40 298 Z" fill="${md}"/>`}[d.kieu]||'';
+ const chan=d.kieu=='quan'||d.kieu=='vaydai'?'':`<path d="M80 ${d.kieu=='short'?266:276} V298M120 ${d.kieu=='short'?266:276} V298" stroke="${da}" stroke-width="14"/><path d="M80 ${d.kieu=='short'?266:276} V298M120 ${d.kieu=='short'?266:276} V298" stroke="${vien}" stroke-width="18" opacity="0"/>`;
+ const phu={tui:`<path d="M156 226 Q156 206 170 206 Q184 206 184 226" fill="none"/><rect x="150" y="224" width="40" height="32" rx="8" fill="#FF8FC1"/>`,
+  bong:`<path d="M166 236 Q176 180 178 120" fill="none" stroke-width="2"/><ellipse cx="178" cy="104" rx="18" ry="22" fill="#FF6F6F"/>`,
+  gau:`<text x="172" y="258" font-size="44" text-anchor="middle" stroke="none">🧸</text>`,
+  dua:`<path d="M164 240 L186 168" stroke-width="5"/><text x="188" y="172" font-size="30" text-anchor="middle" stroke="none">⭐</text>`}[o.phu]||(String(o.phu||'').startsWith('e:')?`<text x="174" y="262" font-size="42" text-anchor="middle" stroke="none">${o.phu.slice(2)}</text>`:'');
+ return `<svg viewBox="0 0 200 320" stroke="${vien}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${dau}
+ ${chan}${duoi}
+ <path d="M40 200 Q30 220 36 244" stroke="${ao}" stroke-width="16" fill="none"/><path d="M160 200 Q170 220 164 244" stroke="${ao}" stroke-width="16" fill="none"/>
+ <circle cx="36" cy="248" r="8" fill="${da}"/><circle cx="164" cy="248" r="8" fill="${da}"/>
+ ${P.beo?`<path d="M36 244 Q22 166 100 158 Q178 166 164 244 Z" fill="${ao}"/>`:`<path d="M52 236 Q44 172 100 164 Q156 172 148 236 Z" fill="${ao}"/>`}${coDo?hoa:P.them}
+ <ellipse cx="80" cy="304" rx="17" ry="9" fill="${giay}"/><ellipse cx="120" cy="304" rx="17" ry="9" fill="${giay}"/>
+ ${mat2}${phu}</svg>`};
+
+const MAU={hong:['#FFD6E5','#E86A92','Hồng'],xanh:['#BFE3F7','#3F8FC0','Xanh dương'],tim:['#E0D7FF','#8A6FD6','Tím'],vang:['#FFF1B8','#D99A00','Vàng'],bac:['#C7EFE3','#2E9C7A','Bạc hà'],dao:['#FFE0CC','#E8794A','Cam đào']};
+/* ===== TRẠNG THÁI (lưu trên máy) ===== */
+const MOI={ten:'Tuệ Minh',mau:'hong',nguoi:'',tenNg:{bo:'Bố Liêm',me:'Mẹ Phương',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'},giong:1,am:0.3,nhac:true,bai:0,toc:0.85,
+ cv:{},chu:{},nk:{},qua:{dang:'banh',dem:0,mo:{}},tat:{},kho:[],sao:0,ve:0,cap:0,can:4,phut:5,denGio:0,tt:{},nau:{},bay:{mo:1,de:0,vua:0,kho:0},hang:[],link:''};
+let S=JSON.parse(JSON.stringify(MOI));
+try{const c=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,c);S.qua=Object.assign({dang:'banh',dem:0,mo:{}},c.qua||{});S.tenNg=Object.assign({},MOI.tenNg,c.tenNg||{});['cv','chu','nk','tat','tt','nau'].forEach(k=>{if(typeof S[k]!='object'||!S[k])S[k]={}});if(!Array.isArray(S.kho))S.kho=[];if(!Array.isArray(S.hang))S.hang=[];if(!S.bay||typeof S.bay!='object')S.bay={mo:1,de:0,vua:0,kho:0};if(c.ten&&!c.nguoi&&c.v!=3){S.nguoi=''}}catch(e){}
+S.v=3;
+// Chế độ Gấu Tuyết: vé, giờ chơi và luật lấy chung từ dữ liệu của app Gấu Tuyết
+const docGT=()=>{try{return JSON.parse(localStorage.getItem(GT.khoa)||'{}')}catch(e){return{}}};
+if(GT){const g=docGT(),l=Object.assign({ty:0.7,baiVe:1,phut:10,choiMax:30},g.luat||{});S.ten=g.ten||S.ten||'con';S.cap=g.cap||0;S.ve=g.ve||0;S.denGio=g.denGio||0;S.choiNgay=g.choiNgay;S.baiVe=l.baiVe;S.phut=l.phut;S.choiMax=l.choiMax;S.nguoi=S.nguoi||'bo';S.link='';S.khoaApp=false;S.tongMax=0}
+const luu=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));if(GT){const g=docGT();g.ve=S.ve;g.denGio=S.denGio;g.choiNgay=S.choiNgay;localStorage.setItem(GT.khoa,JSON.stringify(g))}}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tron=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mot=a=>a[Math.random()*a.length|0];
+const homnay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ap=()=>{const m=MAU[S.mau]||MAU.hong;document.documentElement.style.setProperty('--c',m[0]);document.documentElement.style.setProperty('--d',m[1]);document.querySelector('meta[name=theme-color]')?.setAttribute('content',m[0])};
+
+/* ===== NGƯỜI HƯỚNG DẪN ===== */
+// Người hướng dẫn: giọng (cao = cao độ, toc = tốc độ), câu chào, hỏi han, khen, động viên, khi xong bài.
+// {t} = tên bé. Mỗi người xưng hô theo vai của mình trong nhà.
+const NG={
+ bo:{hinh:'bo',cao:0.8,toc:0.95,
+  gioi:'Chào {t}! Bố Liêm đây. Hôm nay bố con mình cùng học nhé!',
+  moi:'Con chạm vào Tiếng Việt để học nhé. Học giỏi thì được vé vào khu vui chơi đấy!',
+  chao:['Chào con gái yêu của bố! Hôm nay mình học cùng nhau nhé.','Bố đây! Con sẵn sàng học chưa nào?','Công chúa nhỏ của bố đến rồi! Mình bắt đầu thôi!','Bố nhớ con quá! Học với bố một chút nhé.','{t} ơi, hôm nay con có vui không? Mình học cùng bố nào!','Chào buổi sáng tốt lành, con yêu!','Bố con mình là một đội siêu nhân! Gét gô nào!','Hôm nay bố có nhiều câu đố hay lắm, con thử nhé!','Ngồi cạnh bố nào, mình cùng học chữ nhé!','Con gái bố ngoan quá, mình học thôi!'],
+  hoi:['Hôm nay ở lớp con chơi với bạn nào?','Con ăn cơm ngon miệng không?','Con thích con vật nào nhất? Bố thích con mèo giống con!','Tối nay con muốn bố đọc truyện gì?','Con có nhớ uống nước không đấy?','Cuối tuần này con muốn đi chơi đâu với bố?','Con yêu ai nhất? Bố đoán là… cả nhà!','Hôm nay con đã ôm mẹ chưa?'],
+  khen:['Giỏi quá! Con gái bố thông minh ghê!','Đúng rồi! Bố thương {t} nhất!','Tuyệt vời, bố tự hào về con!','Chuẩn luôn! {t} giỏi thật đấy!','Đập tay với bố nào! Giỏi quá!','Ôi, con nhanh hơn cả bố!','Đúng rồi! Con là ngôi sao sáng nhất nhà!','Bố phải học con mới được, giỏi quá!','Siêu quá con ơi!','Đỉnh nóc kịch trần luôn con gái!','Mười điểm không có nhưng!','Con gái bố xịn sò quá!','Đúng rồi, bố thơm con một cái nào!','Hay quá! Bố vỗ tay cho con đây!'],
+  vien:['Chưa đúng rồi, con thử lại nhé, bố tin con!','Không sao, mình thử lần nữa nào!','Cố lên con, gần đúng rồi!','Sai một chút thôi, con làm lại là đúng ngay!','Bố cũng hay nhầm lắm, mình thử lại nhé!','Từ từ thôi con, nhìn kỹ rồi chọn nhé!','Không sao cả, sai thì mình học thêm được một điều!'],
+  xong:['Xong rồi! Bố thương con nhiều lắm!','Con học xong bài rồi! Bố tự hào về con!','Hết bài rồi! Đập tay với bố nào!','Giỏi quá! Bố con mình nghỉ một chút nhé!']},
+ me:{hinh:'me',cao:1.05,toc:1.08,
+  gioi:'Chào {t}! Mẹ Phương đây. Ngồi ngay ngắn, mình học nghiêm túc nhé!',
+  moi:'Con chạm vào Tiếng Việt để học bài nhé. Học xong mới được chơi!',
+  chao:['Ngồi ngay ngắn nào! Mẹ kiểm tra bài đây.','Nào, tập trung học với mẹ nhé!','Mẹ đây! Hôm nay mình học thật chăm nhé.','Chào con! Rửa tay sạch chưa? Mình học thôi.','Học trước, chơi sau. Mình bắt đầu nào!','Mẹ chuẩn bị bài mới cho con rồi đấy!','Con gái mẹ hôm nay có chăm không nào?'],
+  hoi:['Hôm nay con đã đánh răng chưa?','Con đã cất đồ chơi gọn gàng chưa?','Hôm nay cô giáo dạy con điều gì?','Con đã ăn hết rau chưa?','Con có nhớ chào ông bà không?','Con có ngoan nghe lời cô giáo không?'],
+  khen:['Đúng! Thế mới là con gái mẹ!','Chuẩn rồi. Mẹ cho điểm mười!','Rất tốt! Tiếp nào!','Giỏi! Mẹ rất hài lòng.','Đúng rồi, con nhớ bài tốt lắm.','Tốt lắm, mẹ khen!','Chính xác! Giữ phong độ nhé!','Được đấy! Mẹ thấy con tiến bộ rồi.','Rất giỏi. Mẹ thưởng con một ngôi sao!','Đúng. Con làm mẹ vui lắm đấy.'],
+  vien:['Chưa đúng! Tập trung vào nào, làm lại!','Nhìn kỹ lại đi con, cố lên!','Chưa đúng rồi. Mẹ tin con làm được, làm lại nào!','Đọc chậm thôi, nghĩ kỹ rồi chọn.','Sai rồi, nhưng không sao. Mẹ giải thích, con nghe kỹ nhé.','Lần này nhớ kỹ nhé con!'],
+  xong:['Xong bài rồi! Mẹ khen con giỏi.','Hoàn thành tốt! Mẹ rất vui.','Xong rồi. Con học chăm lắm, mẹ thương!','Bài này con làm tốt. Mai mình học tiếp nhé!']},
+ chi:{hinh:'chi',cao:1.4,toc:1.05,
+  gioi:'Em ơi! Chị Linh Chi đây. Hai chị em mình cùng học nhé!',
+  moi:'Em chạm vào Tiếng Việt để học nhé. Học giỏi là được vé vào khu vui chơi đó!',
+  chao:['Em ơi, chị dạy em học nhé!','Chị đây! Mình cùng chơi học nhé em!','Hello em! Chị vừa đi học về, mình học cùng nhau nha!','Chị em mình là cặp bài trùng! Gét gô!','Em ơi, hôm nay chị có bài siêu vui nè!','Học xong chị em mình chơi Mèo bay nhé!','Chị nhớ em quá, học với chị nào!'],
+  hoi:['Em thích màu gì nhất? Chị thích màu tím!','Em có muốn chơi trốn tìm với chị không?','Hôm nay em vẽ tranh chưa?','Em biết hát bài gì mới không?','Em đoán xem chị được mấy điểm hôm nay?','Trend tìm con vật giống mình nè: chị thấy em giống mèo con nhất!'],
+  khen:['Em giỏi quá! Giỏi hơn chị hồi bé luôn!','Đúng rồi em ơi! Đập tay nào!','Hay quá! Chị thích em ghê!','{t} giỏi quá đi!','Chuẩn không cần chỉnh luôn em ơi!','Đỉnh của chóp! Em xịn quá!','U là trời, em nhanh ghê!','Mười điểm cho em gái chị!','Tuyệt đối điện ảnh luôn!','Em là thiên tài nhỏ đó nha!','Quá dữ! Chị phục em luôn!','Wow! Em học siêu ghê!'],
+  vien:['Không sao đâu em, cố lên, chị chờ em!','Thử lại đi em, chị tin em!','Gần đúng rồi, cố lên em ơi!','Chị hồi bé cũng nhầm chữ này đó, thử lại nha!','Từ từ thôi em, mình làm lại nè!','Không sao, nghe chị giải thích nè!'],
+  xong:['Xong rồi! Em giỏi quá, chị thưởng em một cái ôm!','Hết bài rồi! Chị em mình đập tay nào!','Em làm xong rồi! Siêu quá đi!','Xong bài! Giờ em được nghỉ xíu nha!']},
+ co:{hinh:'co',cao:1.18,toc:0.98,
+  gioi:'Cháu yêu của cô ơi! Cô Hương đây. Cô thương cháu nhiều lắm, mình cùng học nhé!',
+  moi:'Cháu chạm vào Tiếng Việt để học với cô nhé. Học xong cô cháu mình đi chơi!',
+  chao:['Cháu yêu của cô đây rồi! Cô nhớ cháu quá!','Cô Hương đây! Thơm cô một cái rồi mình học nhé!','Ôi, cháu cô hôm nay xinh quá! Mình học nào!','Cô mang bài mới cho cháu nè!','Cháu ngoan của cô, hôm nay học với cô nhé!','Cô thương cháu nhất trên đời! Học cùng cô nào!','Cháu yêu ơi, cô đến chơi đây!'],
+  hoi:['Cháu có nhớ cô không?','Lần tới cô mua bánh cho cháu nhé, cháu thích bánh gì?','Cháu kể cô nghe hôm nay cháu chơi gì nào?','Cháu thích cô tết tóc kiểu gì?','Cuối tuần cháu sang nhà cô chơi nhé!','Cháu có ngoan với bố mẹ không?'],
+  khen:['Giỏi quá! Cháu cô thông minh nhất!','Đúng rồi! Cô thơm cháu một cái!','Ôi, cháu cô giỏi quá đi mất!','Cô tự hào về cháu lắm!','Chuẩn luôn! Cô thương cháu nhiều!','Cháu yêu giỏi ghê, cô vỗ tay nè!','Đúng rồi! Cô thưởng cháu một cái ôm thật chặt!','Xinh lại còn giỏi, cháu cô là nhất!','Tuyệt vời ông mặt trời!','Cháu cô là số một!'],
+  vien:['Không sao đâu cháu yêu, mình thử lại nhé!','Cô tin cháu làm được mà!','Gần đúng rồi, cháu cố lên nào!','Sai một tí thôi, cô giải thích cho cháu nhé!','Cháu yêu từ từ thôi, cô chờ cháu!'],
+  xong:['Xong rồi! Cô thương cháu nhiều lắm!','Cháu cô học giỏi quá! Cô ôm cháu nào!','Xong bài rồi, cô thưởng cháu một ngôi sao!','Hết bài rồi! Cô tự hào về cháu lắm!']},
+ chu:{hinh:'chu',cao:0.72,toc:0.97,
+  gioi:'Chào cháu! Chú Thắng đây, chú làm ở Hải quan. Hôm nay chú cháu mình cùng kiểm tra bài nhé!',
+  moi:'Cháu chạm vào Tiếng Việt để làm nhiệm vụ học bài nhé. Hoàn thành nhiệm vụ là có vé chơi!',
+  chao:['Chú Thắng chào cháu! Sẵn sàng làm nhiệm vụ chưa?','Chào cháu! Hôm nay chú kiểm tra bài thật kỹ nhé!','Chú vừa đi làm về đây. Cháu học với chú nhé!','Nghiêm! Chào! Chú cháu mình bắt đầu nhiệm vụ học chữ!','Chào nhà thám tử nhí! Mình đi tìm chữ cái nào!','Chú đến rồi đây! Hôm nay mình học thật vui nhé!'],
+  hoi:['Cháu có biết chú Hải quan làm gì không? Chú kiểm tra hàng hóa ở cửa khẩu và sân bay đấy!','Cháu đã đi máy bay bao giờ chưa?','Ở sân bay có chú chó nghiệp vụ giỏi lắm, cháu có thích chó không?','Cháu muốn lớn lên làm nghề gì?','Cháu có ăn sáng đầy đủ không? Ăn no mới khỏe!'],
+  khen:['Chính xác! Nhiệm vụ hoàn thành!','Giỏi! Chú cho cháu qua cửa!','Đúng rồi! Mắt cháu tinh như chú Hải quan!','Tuyệt! Chú đóng dấu “Đạt” cho cháu!','Đúng! Cháu kiểm tra kỹ lắm!','Hoan hô! Cháu là cán bộ nhí giỏi nhất!','Chuẩn! Không sai một li!','Xuất sắc! Chú khen!'],
+  vien:['Chưa đúng, cháu kiểm tra lại nhé!','Hàng này chưa khớp rồi, mình xem lại nào!','Không sao, chú Hải quan cũng phải kiểm tra nhiều lần đấy!','Cố lên cháu, nhìn kỹ lại nhé!','Sai rồi, chú giải thích cho cháu nghe nhé!'],
+  xong:['Nhiệm vụ hoàn thành! Chú tự hào về cháu!','Xong bài! Chú đóng dấu “Xuất sắc”!','Cháu làm xong rồi! Chào cán bộ nhí!','Giỏi lắm! Nghỉ ngơi một chút rồi làm nhiệm vụ tiếp nhé!']},
+ cau:{hinh:'cau',cao:0.7,toc:0.95,
+  gioi:'Chào cháu! Cậu Trưởng đây, cậu làm ở công ty Misa. Hồi đi học cậu học giỏi lắm đấy! Giờ cậu dạy cháu học nhé!',
+  moi:'Cháu chạm vào Tiếng Việt để học với cậu nhé. Học giỏi thì được vé vào khu vui chơi!',
+  chao:['Cậu Trưởng đây! Hôm nay cậu cháu mình học thật giỏi nhé!','Chào cháu! Cậu vừa làm việc xong ở Misa, giờ học cùng cháu nào!','Cậu đến rồi! Cháu có nhớ cậu không?','Ô la la! Cháu của cậu đây rồi! Gét gô!','Cậu có bí kíp học giỏi, hôm nay cậu chỉ cho cháu nhé!','Học với cậu là vừa vui vừa giỏi! Mình bắt đầu thôi!','Chào học trò nhỏ của cậu!'],
+  hoi:['Cháu có biết bí kíp học giỏi của cậu không? Học một chút mỗi ngày, không bỏ ngày nào!','Ở công ty Misa cậu làm việc với máy tính, giúp các cô chú tính toán sổ sách đấy!','Hồi bé cậu thích nhất là giải câu đố. Cháu có thích câu đố không?','Cháu biết đếm từ một đến mười chưa? Cậu đếm cùng cháu nhé!','Cháu thích ăn gì nhất? Cậu thích ăn tất cả, nên bụng cậu mới tròn thế này!','Muốn học giỏi thì phải ngủ đủ giấc. Tối qua cháu ngủ ngon không?'],
+  khen:['Giỏi quá! Cháu thông minh giống cậu rồi!','Đúng rồi! Cậu cho cháu một tràng pháo tay!','Ôi, cháu nhanh hơn cả máy tính của cậu!','Chuẩn luôn! Học giỏi thế này sau làm kỹ sư như cậu nhé!','Đỉnh quá cháu ơi!','Ha ha, đúng rồi! Cháu thông minh ghê!','Siêu nhân nhí của cậu đây rồi!','Chính xác một trăm phần trăm!','Đúng rồi, cậu thưởng cháu một cái ôm thật to!','Mười điểm không có nhưng!'],
+  vien:['Ối, chưa đúng rồi! Không sao, sai thì mình học được thêm!','Thử lại đi cháu, cậu chờ!','Gần đúng rồi, cố lên nào!','Nghe cậu giải thích nhé, rồi cháu làm lại là đúng!','Bình tĩnh, nhìn kỹ lại nào. Người giỏi cũng phải thử nhiều lần đấy!'],
+  xong:['Xong rồi! Cháu học giỏi quá, cậu tự hào lắm!','Hết bài rồi! Cháu giỏi y như cậu hồi bé!','Xong bài! Học xong thì đi chơi thôi!','Giỏi quá, đập tay với cậu nào!']},
+ mo:{hinh:'mo',cao:1.1,toc:1.0,
+  gioi:'Chào cháu! Mợ Dịu đây, mợ là bác sĩ nha khoa. Học chăm và đánh răng chăm thì răng đẹp, đầu óc lại thông minh nhé!',
+  moi:'Cháu chạm vào Tiếng Việt để học với mợ nhé. Học xong mời cháu đến phòng khám nha khoa của mợ chơi!',
+  chao:['Chào cháu! Hôm nay răng cháu có sạch không nào?','Mợ Dịu đây! Cười lên cho mợ xem răng nào! Đẹp quá!','Chào bệnh nhân nhí ngoan nhất của mợ!','Mợ vừa khám xong cho các bạn, giờ học với cháu nhé!','Cháu ơi, mình học xong rồi đánh răng thật sạch nhé!','Chào cháu yêu! Mợ có bài học mới cho cháu đây!'],
+  hoi:['Mỗi ngày cháu đánh răng mấy lần? Phải hai lần, sáng và tối nhé!','Cháu có biết răng sữa rồi sẽ thay bằng răng mới không?','Cháu ăn kẹo xong có súc miệng không?','Cháu có thích ăn cà rốt không? Cà rốt tốt cho răng lắm!','Cháu biết bàn chải của cháu màu gì không?'],
+  khen:['Đúng rồi! Giỏi như hàm răng trắng sáng!','Tuyệt vời! Mợ khen cháu!','Chính xác! Cháu thông minh lắm!','Đúng rồi! Cười lên nào, răng đẹp quá!','Giỏi quá! Mợ tặng cháu một ngôi sao răng sạch!','Chuẩn rồi! Mợ rất vui!','Cháu học giỏi quá, sau này làm bác sĩ giống mợ nhé!','Sáng chói như răng mới đánh!'],
+  vien:['Chưa đúng rồi, mợ giải thích cho cháu nhé!','Không sao, mình thử lại nào!','Gần đúng rồi cháu ơi, cố lên!','Bình tĩnh, nhìn kỹ lại nhé!','Sai không sao, quan trọng là mình hiểu vì sao!'],
+  xong:['Xong rồi! Cháu giỏi quá, mợ thưởng cháu nụ cười răng sạch!','Hết bài rồi! Mợ rất tự hào về cháu!','Xong bài! Nhớ đánh răng trước khi ngủ nhé!','Giỏi lắm cháu yêu!']},
+};
+// Câu dùng chung cho mọi người hướng dẫn (bổ sung cho đa dạng)
+const CHUNG={
+ khen:['Giỏi quá đi thôi!','Hoan hô {t}!','Đúng rồi! Bạn Meomeo cũng vỗ tay nè!','Tuyệt cú mèo!','Xuất sắc!','Quá đỉnh!','Siêu ghê!','Đúng rồi! Một ngôi sao cho {t}!','Wow! Chuẩn luôn!','Yeah! Đúng rồi!','{t} là nhất!','Giỏi như siêu nhân!','Mười điểm!','Đúng rồi! Nhanh như chớp!','Chính xác luôn!','Quá xịn!','Đúng rồi, đập tay nào!','Thông minh quá!','Bạn Meomeo meo meo khen {t} giỏi!','Hay lắm!'],
+ hoi:['{t} có biết mèo kêu thế nào không? Meo meo!','Con có biết trời mưa thì cầu vồng hiện ra không?','Con có biết con voi có cái vòi dài để làm gì không? Để uống nước và cầm đồ đấy!','Con có biết cá thở bằng mang không?','Con có biết mặt trời mọc ở hướng đông không?','Con có biết con ong làm ra mật không?','Con có biết rau xanh giúp con khỏe mạnh không?','Con có biết con hươu cao cổ có cái cổ dài nhất không?','Hôm nay trời đẹp ghê, con có thấy không?','Uống nước đi con, uống nước giúp con thông minh hơn đấy!','Con nhớ ngồi thẳng lưng, để mắt cách màn hình xa một chút nhé!']
+};
+
+const ngNay=()=>NG[S.nguoi]||NG.bo;
+const tenNg=k=>S.tenNg[k]||{bo:'Bố',me:'Mẹ',chi:'Chị',co:'Cô',chu:'Chú',cau:'Cậu',mo:'Mợ'}[k];
+const DSNG=['bo','me','chi','co','chu','cau','mo'];
+const loi=t=>t.replace(/\{t\}/g,S.ten||'con');
+
+/* ===== QUÀ & MẢNH GHÉP ===== */
+const QUA=[
+ {k:'banh',ten:'chiếc bánh kem',m:4,nen:'#FFE3EC',e:'🎂'},
+ {k:'xuc',ten:'cây xúc xích',m:4,nen:'#FFE9D6',e:'🌭'},
+ {k:'sua',ten:'hộp sữa',m:6,nen:'#E3F1FF',e:'🥛'},
+ {k:'t1',ten:'một nghìn đồng',m:6,tien:'1.000',mau:'#E9D3A6'},
+ {k:'t2',ten:'hai nghìn đồng',m:8,tien:'2.000',mau:'#C9B79C'},
+ {k:'t5',ten:'năm nghìn đồng',m:10,tien:'5.000',mau:'#AFC9E6'},
+ {k:'t10',ten:'mười nghìn đồng',m:15,tien:'10.000',mau:'#E6BE86'},
+ {k:'t20',ten:'hai mươi nghìn đồng',m:20,tien:'20.000',mau:'#93B4DE'},
+];
+const LUOI={4:[2,2],6:[3,2],8:[4,2],10:[5,2],15:[5,3],20:[5,4]};
+const quaDung=()=>QUA.filter(q=>!S.tat[q.k]);
+const quaNay=()=>QUA.find(q=>q.k==S.qua.dang&&!S.tat[q.k])||quaDung()[0]||QUA[0];
+const veQua=q=>q.tien?`<svg viewBox="0 0 300 200"><rect x="0" y="0" width="300" height="200" fill="#FFF8EC"/><rect x="18" y="38" width="264" height="124" rx="14" fill="${q.mau}" stroke="#3B2A20" stroke-width="4"/><rect x="30" y="50" width="240" height="100" rx="8" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>
+ <circle cx="76" cy="100" r="30" fill="#fff" opacity=".55"/><text x="76" y="112" font-size="34" text-anchor="middle">🐱</text>
+ <text x="190" y="104" font-family="Baloo 2,system-ui" font-weight="800" font-size="${q.tien.length>5?40:46}" text-anchor="middle" fill="#3B2A20">${q.tien}</text><text x="190" y="134" font-family="Baloo 2,system-ui" font-weight="700" font-size="20" text-anchor="middle" fill="#3B2A20">ĐỒNG</text>
+ <text x="262" y="72" font-size="18" text-anchor="middle">⭐</text><text x="40" y="146" font-size="14" text-anchor="middle">✿</text></svg>`
+ :`<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="${q.nen}"/><circle cx="150" cy="100" r="82" fill="#fff" opacity=".7"/><text x="150" y="140" font-size="120" text-anchor="middle">${q.e}</text></svg>`;
+// thứ tự lật mảnh cố định cho mỗi quà
+const thuTu=q=>{let h=0;for(const c of q.k)h=h*31+c.charCodeAt(0)|0;const a=[...Array(q.m).keys()];for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)&0x7fffffff;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const MAUO=['#F49AB8','#F7B267','#9BD0F5','#B9A3F0','#8ED1B5','#F5D76E'];
+function ghep(q,mo,nho,moi){const[c,r]=LUOI[q.m],tt=thuTu(q),daMo=new Set(tt.slice(0,mo));
+ return`<div class="ghep ${nho?'nho':''}">${veQua(q)}<div class="luoighep" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)">${[...Array(q.m).keys()].map(i=>`<i class="${daMo.has(i)?(moi&&i==tt[mo-1]?'moi mo':'mo'):''}" style="background:${MAUO[i%MAUO.length]}">?</i>`).join('')}</div></div>`}
+
+/* ===== DỮ LIỆU CHỮ ===== */
+const CV=[['a','a','áo','👕'],['ă','á','ăn','🍚'],['â','ớ','ấm','🫖'],['b','bờ','bò','🐄'],['c','cờ','cá','🐟'],['d','dờ','dê','🐐'],['đ','đờ','đèn','💡'],['e','e','em bé','👶'],['ê','ê','ếch','🐸'],['g','gờ','gà','🐔'],['h','hờ','hoa','🌸'],['i','i','chim','🐦'],['k','ca','kéo','✂️'],['l','lờ','lá','🍃'],['m','mờ','mèo','🐱'],['n','nờ','nấm','🍄'],['o','o','ong','🐝'],['ô','ô','ô tô','🚗'],['ơ','ơ','ớt','🌶️'],['p','pờ','pin','🔋'],['q','quờ','quả cam','🍊'],['r','rờ','rùa','🐢'],['s','sờ','sao','⭐'],['t','tờ','táo','🍎'],['u','u','cú','🦉'],['ư','ư','sư tử','🦁'],['v','vờ','voi','🐘'],['x','xờ','xe đạp','🚲'],['y','i dài','y tá','🧑‍⚕️']];
+const HOA={'ă':'Ă','â':'Â','đ':'Đ','ê':'Ê','ô':'Ô','ơ':'Ơ','ư':'Ư'};
+const hoa=c=>HOA[c]||c.toUpperCase();
+const bo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
+const goc=x=>x.normalize('NFD').replace(/[\u0300\u0301\u0303\u0309\u0323]/g,'').normalize('NFC');
+const daTo=(tu,c)=>{let xong=false;return [...tu].map(k=>{if(!xong&&goc(k)==c){xong=true;return`<b>${k}</b>`}return k}).join('')};
+// chữ có từ bắt đầu bằng chính nó (dùng cho trò nghe âm chọn hình)
+const CVDAU=CV.filter(c=>goc([...c[2]][0])==c[0]||(c[0]=='q'&&c[2].startsWith('qu')));
+
+/* ===== GIỌNG ĐỌC ===== */
+const TTS=window.speechSynthesis;let GV={vi:null,en:null};
+const chonGiong=()=>{if(!TTS)return;const v=TTS.getVoices();const t=(l)=>v.filter(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(l));
+ const vi=t('vi'),en=t('en-us').concat(t('en-gb'),t('en'));GV.vi=vi.find(x=>/linh|an|google/i.test(x.name))||vi[0]||null;GV.en=en.find(x=>/samantha|karen|google us|aria|jenny/i.test(x.name))||en[0]||null};
+if(TTS){chonGiong();TTS.onvoiceschanged=chonGiong}
+let noi=0,uNay=null,hen1,hen2;
+const daBao={};
+function baoTieng(k){if(daBao[k])return;daBao[k]=1;const b=$('#bao');b.dataset.k=k;
+ b.innerHTML=`<p>${{khong:'<b>Cửa sổ này không có giọng đọc.</b> Bố mẹ mở Meomeo bằng Safari (iPad, iPhone) hoặc Chrome (Android, máy tính) nhé.',vi:'<b>Máy chưa có giọng tiếng Việt.</b> iPad, iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt → tải giọng Linh. Xong thì mở lại Meomeo.',loi:'<b>Meomeo chưa phát được tiếng.</b> Bố mẹ tăng âm lượng iPad rồi bấm Thử lại. Nếu vẫn im, mở Meomeo bằng Safari.'}[k]}</p>${k=='khong'?'':'<button data-b="thu">🔊 Thử lại</button>'}<button data-b="dong">Đóng</button>`;b.hidden=false}
+$('#bao').addEventListener('click',e=>{const x=e.target.closest('[data-b]');if(!x)return;$('#bao').hidden=true;if(x.dataset.b=='thu'){delete daBao.loi;ac();hieu('pop');doc('Xin chào, mình là Meomeo')}});
+// ai đang nói: 'ng' = người hướng dẫn (đổi cao độ giọng), 'meo' = giọng thường
+let choHet=null;
+function doc(text,lang='vi',xong,ai='ng',chuoi){if(!chuoi)luot++;clearTimeout(hen1);clearTimeout(hen2);if(choHet){const h=choHet;choHet=null;h()}
+ if(!TTS){baoTieng('khong');xong&&xong();return}
+ if(!GV.vi||!GV.en)chonGiong();
+ if(lang=='vi'&&!GV.vi&&TTS.getVoices().length)baoTieng('vi');
+ const n=ngNay(),u=new SpeechSynthesisUtterance(text);u.lang=lang=='en'?'en-US':'vi-VN';const g=GV[lang];if(g)try{u.voice=g}catch(e){}
+ const nn=ai=='ng'?n:NG[ai];u.rate=S.toc*(nn?nn.toc:1)*(lang=='en'?0.95:1);u.pitch=nn?nn.cao:1.1;u.volume=S.giong;
+ let dau=false,ket=false;uNay=u;noi=1;nhacNho(true);
+ const het=()=>{if(ket)return;ket=true;if(choHet==het)choHet=null;if(uNay==u){uNay=null;clearTimeout(hen2);noi=0;nhacNho(false)}xong&&xong()};
+ u.onstart=()=>{dau=true;const b=$('#bao');if(b.dataset.k=='loi')b.hidden=true};u.onend=het;
+ u.onerror=e=>{if(uNay==u&&!['interrupted','canceled'].includes(e.error))baoTieng('loi');het()};
+ const phat=()=>{TTS.resume();TTS.speak(u);hen2=setTimeout(()=>{if(!dau&&uNay==u){baoTieng('loi');luot++;TTS.cancel();het()}},4000)};
+ if(TTS.speaking||TTS.pending){TTS.cancel();choHet=het;hen1=setTimeout(()=>{choHet=null;phat()},80)}else phat()}
+let luot=0;function docChuoi(ds){const id=++luot;let i=0;const tiep=()=>{if(id==luot&&i<ds.length){const x=ds[i++];doc(x[0],x[1]||'vi',tiep,x[2]||'ng',true)}};tiep()}
+
+/* ===== ÂM THANH & NHẠC ===== */
+let AC,MG;
+const phien=k=>{try{if(navigator.audioSession)navigator.audioSession.type=k}catch(e){}};phien('playback');
+const ac=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=0;MG.connect(AC.destination)}catch(e){}}if(AC&&AC.state!='running')AC.resume().catch(()=>{});return AC};
+function tieng(f,t0,d,kieu='sine',g=0.25,dich){const a=ac();if(!a)return;g*=1.8*S.giong;const o=a.createOscillator(),v=a.createGain();o.type=kieu;o.frequency.setValueAtTime(f,t0);if(dich)o.frequency.exponentialRampToValueAtTime(dich,t0+d);v.gain.setValueAtTime(0.0001,t0);v.gain.exponentialRampToValueAtTime(Math.max(0.001,g),t0+0.015);v.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(v);v.connect(a.destination);o.start(t0);o.stop(t0+d+0.05)}
+const hieu=k=>{const a=ac();if(!a)return;const t=a.currentTime;
+ if(k=='pop')tieng(520,t,0.09,'sine',0.18,880);
+ if(k=='dung'){[784,988,1319].forEach((f,i)=>tieng(f,t+i*0.09,0.35,'triangle',0.2))}
+ if(k=='sai')tieng(300,t,0.25,'sine',0.15,220);
+ if(k=='qua'){[523,659,784,1047,784,1047].forEach((f,i)=>tieng(f,t+i*0.11,0.3,'triangle',0.2))}
+ if(k=='manh'){[659,784,988,1319,1568].forEach((f,i)=>tieng(f,t+i*0.08,0.4,'triangle',0.22))}};
+const BAI=[
+ ['Ngôi sao lấp lánh','⭐',100,'C4 C4 G4 G4 A4 A4 G4/2 F4 F4 E4 E4 D4 D4 C4/2 G4 G4 F4 F4 E4 E4 D4/2 G4 G4 F4 F4 E4 E4 D4/2 C4 C4 G4 G4 A4 A4 G4/2 F4 F4 E4 E4 D4 D4 C4/2'],
+ ['Kìa con bướm vàng','🦋',110,'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4/2 E4 F4 G4/2 G4/.5 A4/.5 G4/.5 F4/.5 E4 C4 G4/.5 A4/.5 G4/.5 F4/.5 E4 C4 C4 G3 C4/2 C4 G3 C4/2'],
+ ['Chú cừu nhỏ của Mary','🐑',112,'E4 D4 C4 D4 E4 E4 E4/2 D4 D4 D4/2 E4 G4 G4/2 E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4/3'],
+ ['Chèo thuyền','🚣',96,'C4/1.5 C4/1.5 C4 D4/.5 E4/1.5 E4 D4/.5 E4 F4/.5 G4/3 C5/.5 C5/.5 C5/.5 G4/.5 G4/.5 G4/.5 E4/.5 E4/.5 E4/.5 C4/.5 C4/.5 C4/.5 G4 F4/.5 E4 D4/.5 C4/3'],
+ ['Cầu London','🌉',116,'G4/1.5 A4/.5 G4 F4 E4 F4 G4/2 D4 E4 F4/2 E4 F4 G4/2 G4/1.5 A4/.5 G4 F4 E4 F4 G4/2 D4/2 G4/2 E4 C4/2'],
+ ['Niềm vui','🎉',104,'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4/1.5 D4/.5 D4/2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4/1.5 C4/.5 C4/2'],
+ ['Chúc mừng sinh nhật','🎂',96,'G4/.75 G4/.25 A4 G4 C5 B4/2 G4/.75 G4/.25 A4 G4 D5 C5/2 G4/.75 G4/.25 G5 E5 C5 B4 A4/2 F5/.75 F5/.25 E5 C5 D5 C5/2'],
+ ['Nông trại vui vẻ','🐮',120,'G4 G4 G4 D4 E4 E4 D4/2 B4 B4 A4 A4 G4/3 R D4 G4 G4 G4 D4 E4 E4 D4/2 B4 B4 A4 A4 G4/3'],
+ ['Ru con ngủ ngoan','🌙',84,'E4/.5 E4/.5 G4/2 E4/.5 E4/.5 G4/2 E4/.5 G4/.5 C5 B4/1.5 A4/.5 A4 G4 D4/.5 E4/.5 F4 D4 D4/.5 E4/.5 F4/2 D4/.5 F4/.5 B4/.5 A4/.5 G4 B4 C5/3'],
+ ['Bánh nóng hổi','🥐',110,'E4 D4 C4/2 E4 D4 C4/2 C4/.5 C4/.5 C4/.5 C4/.5 D4/.5 D4/.5 D4/.5 D4/.5 E4 D4 C4/2'],
+ ['Chú lính chì','🥁',126,'C4 C4 D4 E4 C4 E4 D4 G3 C4 C4 D4 E4 C4/2 B3/2 C4 C4 D4 E4 F4 E4 D4 C4 B3 G3 A3 B3 C4/2 C4/2'],
+ ['Dưới ánh trăng','🌕',100,'C4 C4 C4 D4 E4/2 D4/2 C4 E4 D4 D4 C4/3 R C4 C4 C4 D4 E4/2 D4/2 C4 E4 D4 D4 C4/3 R'],
+ ['Thuyền nhẹ trôi','⛵',108,'G4 E4 E4/2 F4 D4 D4/2 C4 D4 E4 F4 G4 G4 G4/2 G4 E4 E4/2 F4 D4 D4/2 C4 E4 G4 G4 C4/3'],
+ ['Chuông ngân vang','🔔',132,'E4 E4 E4/2 E4 E4 E4/2 E4 G4 C4/1.5 D4/.5 E4/3 R F4 F4 F4/1.5 F4/.5 F4 E4 E4 E4/.5 E4/.5 E4 D4 D4 E4 D4/2 G4/2'],
+];
+const TAN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const hz=n=>{const m=n.match(/^([A-G])(#?)(\d)$/);return 440*Math.pow(2,((+m[3]+1)*12+TAN[m[1]]+(m[2]?1:0)-69)/12)};
+let choi=null;
+function batNhac(){const a=ac();if(!a||choi)return;const b=BAI[S.bai%BAI.length],nh=60/b[2],ds=b[3].split(' ').map(x=>{const[n,d]=x.split('/');return[n,d?+d:1]});
+ let i=0,t=a.currentTime+0.2;MG.gain.cancelScheduledValues(a.currentTime);MG.gain.setTargetAtTime(S.am*0.22*(noi?0.25:1),a.currentTime,0.3);
+ choi=setInterval(()=>{while(t<a.currentTime+0.6){const[n,d]=ds[i];if(n!='R'){const f=hz(n),dd=Math.max(0.25,d*nh*1.1);
+   const o=a.createOscillator(),o2=a.createOscillator(),v=a.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;
+   v.gain.setValueAtTime(0.0001,t);v.gain.exponentialRampToValueAtTime(0.5,t+0.01);v.gain.exponentialRampToValueAtTime(0.0001,t+dd);
+   const v2=a.createGain();v2.gain.value=0.18;o2.connect(v2);v2.connect(v);o.connect(v);v.connect(MG);o.start(t);o2.start(t);o.stop(t+dd+0.05);o2.stop(t+dd+0.05)}
+  t+=d*nh;i++;if(i>=ds.length){i=0;t+=nh*1.5}}},120)}
+function tatNhac(){if(choi){clearInterval(choi);choi=null}if(MG&&AC)MG.gain.setTargetAtTime(0,AC.currentTime,0.1)}
+function nhacNho(nho){if(MG&&AC&&choi)MG.gain.setTargetAtTime(S.am*0.22*(nho?0.25:1),AC.currentTime,0.15)}
+const doiBai=k=>{tatNhac();S.bai=k;luu();if(S.nhac)batNhac()};
+
+
+/* ===== KHEN & PHẦN THƯỞNG ===== */
+let tk;
+function bung(n=24){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=['⭐','💖','🌟','🧩','✨','🎈'];for(let i=0;i<n;i++){const e=document.createElement('div');e.className='phao';e.textContent=mot(d);e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*0.5+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}}
+function bong(t){const k=$('#khen');k.innerHTML=`<div class="av">${CHIBI(ngNay().hinh)}</div><span>${esc(t)}</span>`;k.classList.add('hien');clearTimeout(tk);tk=setTimeout(()=>k.classList.remove('hien'),2200)}
+function ghiNk(dung){const d=homnay(),x=S.nk[d]||(S.nk[d]={d:0,s:0,g:0});dung?x.d++:x.s++}
+// ghi thời gian học: cộng dồn khoảng giữa hai lần chạm (tối đa 2 phút)
+let lanCham=0;function demGio(){const n=Date.now();if(lanCham&&n-lanCham<120000){const d=homnay(),x=S.nk[d]||(S.nk[d]={d:0,s:0,g:0});x.g=(x.g||0)+Math.round((n-lanCham)/1000)}lanCham=n}
+// đúng ngay lần đầu thì tính vào mảnh ghép
+function dung(lanDau,chu,sau){const n=ngNay();S.sao++;ghiNk(true);ghi('cau',{tro:TEN[V.loai]||'Nói theo',chu:chu||'',kq:'đúng',lanDau:lanDau?1:0});if(chu){const c=S.chu[chu]||(S.chu[chu]=[0,0]);c[0]++}
+ let manh=false,xongQua=false;
+ if(lanDau){S.qua.dem++;if(S.qua.dem>=5){S.qua.dem=0;const q=quaNay();S.qua.mo[q.k]=(S.qua.mo[q.k]||0)+1;manh=true;if(S.qua.mo[q.k]>=q.m){xongQua=true}}}
+ luu();hieu('dung');bung(18);const t=loi(mot(Math.random()<0.7?n.khen:CHUNG.khen));bong(t);
+ if(manh){setTimeout(()=>moManh(xongQua,sau),1600);doc(t)}else{doc(t,'vi',sau&&(()=>setTimeout(sau,500)))}}
+function sai(chu,gt){ghiNk(false);ghi('cau',{tro:TEN[V.loai]||'Nói theo',chu:chu||'',kq:'chưa đúng'});if(chu){const c=S.chu[chu]||(S.chu[chu]=[0,0]);c[1]++}luu();hieu('sai');const t=loi(mot(ngNay().vien));bong(t);if(gt)docChuoi([[t],[gt]]);else doc(t)}
+function moManh(xongQua,sau){const q=quaNay(),mo=S.qua.mo[q.k];ghi('manh',{qua:q.ten,mo:mo+'/'+q.m});hieu('manh');bung(40);
+ const lop=$('#lop');lop.innerHTML=`<div class="the moi"><h2>🧩 Mở được một mảnh ghép!</h2>${ghep(q,mo,false,true)}<p class="ghi" style="margin:10px 0 0">${mo}/${q.m} mảnh · ${q.ten}</p><div class="nut2"><button data-l="ok" style="background:var(--d);color:#fff">👍</button></div></div>`;lop.hidden=false;
+ const con=q.m-mo;doc(xongQua?'Hoan hô! Con mở được mảnh ghép cuối cùng!':`Hoan hô! Con mở được một mảnh ghép! Còn ${con} mảnh nữa là được ${q.ten}.`);
+ lop.onclick=e=>{if(!e.target.closest('[data-l]'))return;hieu('pop');lop.hidden=true;if(xongQua)nhanQua(q);else sau&&sau()}}
+function nhanQua(q){ghi('qua',{qua:q.ten});S.kho.push({k:q.k,ten:q.ten,ngay:new Date().toISOString(),trao:0});S.qua.mo[q.k]=0;luu();V={m:'nhanqua',q:q.k};ve();hieu('qua');bung(60);
+ docChuoi([[`Hoan hô ${S.ten}! Con đã ghép xong ${q.ten}!`],[`Con đưa iPad cho bố mẹ xem để nhận quà nhé!`]])}
+
+/* ===== NHẬN GIỌNG NÓI ===== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function nghe(lang,cb){if(!SR){cb(null,'khong');return}let r;try{r=new SR()}catch(e){cb(null,'khong');return}
+ r.lang=lang=='en'?'en-US':'vi-VN';r.interimResults=false;r.maxAlternatives=5;let xong=false;
+ const het=setTimeout(()=>{try{r.stop()}catch(e){}},7000);
+ r.onresult=e=>{xong=true;clearTimeout(het);const ds=[];for(const kq of e.results)for(const x of kq)ds.push(x.transcript.toLowerCase().trim());cb(ds)};
+ r.onerror=e=>{if(xong)return;xong=true;clearTimeout(het);cb(null,e.error)};r.onend=()=>{if(!xong){xong=true;clearTimeout(het);cb([])}};
+ clearTimeout(hen1);clearTimeout(hen2);if(TTS)TTS.cancel();tatTam();phien('play-and-record');try{r.start()}catch(e){cb(null,'khong')}}
+let tamTat=false;const tatTam=()=>{if(choi){tatNhac();tamTat=true}};const batLai=()=>{phien('playback');if(tamTat&&S.nhac){tamTat=false;batNhac()}};
+const khop=(ds,dich,lang)=>{const n=x=>(lang=='vi'?x:x).toLowerCase().replace(/[.,!?]/g,'').trim();const d=n(dich);
+ if(ds.some(x=>n(x)==d||n(x).split(' ').includes(d)||n(x).includes(d)))return 2;
+ if(lang=='vi'&&ds.some(x=>bo(n(x)).includes(bo(d))))return 1;
+ if(lang=='en'&&ds.some(x=>n(x).replace(/[^a-z]/g,'').includes(d.replace(/[^a-z]/g,''))))return 2;return 0};
+
+
+
+/* ===== MÀN HÌNH ===== */
+let coLuu=false;try{coLuu=!!localStorage.getItem(KEY)}catch(e){}
+let V={m:GT?'khu':!coLuu?'dau':S.nguoi?'nha':'chonng'};
+const amVach=()=>`<span class="am" aria-hidden="true">${[0.4,0.7,1].map((v,i)=>`<i class="${S.giong>=v?'co':''}" style="height:${12+i*9}px"></i>`).join('')}</span>`;
+const dauTrang=(t,lap)=>`<div class="hang" style="margin-bottom:14px"><button class="tron" data-a="${V.lui||'nha'}" aria-label="Quay lại">🏠</button><h2 class="gian" style="margin:0">${t}</h2>${lap?`<button class="tron" data-a="lap" aria-label="Nghe lại">🔊</button>`:''}<span class="sao">⭐ ${S.sao}</span></div>`;
+const M={
+dau:()=>`<div class="chao moi"><div class="hinhsvg">${MEO}</div><div><h1>Meomeo</h1><p class="boi" style="margin:10px 0">Chào bố mẹ! Điền tên bé và chọn màu bé thích nhé.</p></div></div>
+ <label for="ten">Tên của bé</label><input type="text" id="ten" maxlength="16" value="${esc(S.ten)}" autocomplete="off">
+ <label>Màu bé thích</label><div class="mauchon">${Object.entries(MAU).map(([k,m])=>`<button data-a="mau" data-v="${k}" style="background:${m[0]}" aria-label="${m[2]}" aria-pressed="${S.mau==k}"></button>`).join('')}</div>
+ <div class="nut2"><button data-a="tiep" style="background:var(--d);color:#fff;font-size:28px;padding:12px 40px">Tiếp ▶</button></div>`,
+chonng:()=>`<div class="hang" style="margin-bottom:12px">${S.nguoi?`<button class="tron" data-a="nha" aria-label="Quay lại">🏠</button>`:''}<h2 class="gian" style="margin:0">Con học với ai nào?</h2><button class="tron" data-a="lap" aria-label="Nghe lại">🔊</button></div>
+ <div class="ng">${DSNG.map(k=>`<button data-a="ng" data-v="${k}" aria-pressed="${V.chon==k}"><div class="hinhsvg">${CHIBI(k)}</div>${esc(tenNg(k))}</button>`).join('')}</div>
+ ${V.chon?`<div class="nut2"><button data-a="hocthoi" style="background:var(--d);color:#fff;font-size:34px;padding:14px 44px">▶ Học thôi!</button></div>`:''}`,
+nha:()=>{const q=quaNay(),mo=S.qua.mo[q.k]||0;return`<div class="hang"><div class="av">${CHIBI('be')}</div><h1 class="gian">Chào ${esc(S.ten)}!</h1><button class="tron" data-a="lap" aria-label="Nghe lại">🔊</button><button class="tron" data-a="to" aria-label="Âm lượng giọng đọc" style="width:auto;padding:0 14px;border-radius:34px;gap:6px;display:flex">🔈${amVach()}</button><button class="tron" data-a="bnhac" aria-label="${S.nhac?'Tắt nhạc':'Bật nhạc'}">${S.nhac?'🎵':'🔇'}</button></div>
+ <div class="chao" style="margin:12px 0 16px"><button data-a="vao" data-v="chonng" style="padding:6px;border-radius:50%" aria-label="Đổi người học cùng"><div class="hinhsvg">${CHIBI(ngNay().hinh)}</div></button><div class="boi">${esc(tenNg(S.nguoi))}: Hôm nay ${esc(S.ten)} muốn học gì nào?</div></div>
+ <div class="luoi"><button class="o" data-a="vao" data-v="tv"><span class="hinh">🔤</span>Tiếng Việt</button><button class="o khoa" data-a="khoa" data-v="toan"><span class="hinh">🔢</span>Toán</button><button class="o khoa" data-a="khoa" data-v="en"><span class="hinh">🎈</span>Tiếng Anh</button></div>
+ <button data-a="vao" data-v="qua" style="width:100%;margin-top:16px;display:flex;align-items:center;gap:14px;text-align:left;background:#fff"><div style="width:180px;flex:none">${ghep(q,mo,true)}</div><div class="gian"><div style="font-size:24px">🧩 ${mo}/${q.m} mảnh</div><div class="cham5">${[0,1,2,3,4].map(i=>`<b class="${i<S.qua.dem?'co':''}"></b>`).join('')}</div></div></button>
+ <button class="o" data-a="khu" style="width:100%;margin-top:16px;min-height:120px;flex-direction:row;gap:18px"><span class="hinh">🎪</span>Khu vui chơi ${veNho()}${conGio()>0?`<span class="sao">⏱ ${dongHo()}</span>`:''}</button>
+ <div class="luoi" style="margin-top:16px;grid-template-columns:repeat(3,1fr)"><button class="o nho" data-a="vao" data-v="nhac"><span class="hinh">🎶</span>Nhạc</button><button class="o nho" data-a="vao" data-v="chonng"><span class="hinh">👨‍👩‍👧</span>Đổi người</button><button class="o nho" data-a="bome" aria-label="Dành cho bố mẹ, giữ 2 giây"><span class="hinh">⚙️</span>Bố mẹ</button></div>
+ <p class="ghi" style="text-align:center">Nút Bố mẹ: bấm rồi trả lời phép tính để mở.</p>`},
+tv:()=>`${dauTrang('Tiếng Việt',1)}<div class="chao" style="margin-bottom:14px"><div class="hinhsvg">${MEO}</div><div class="boi">Meomeo cùng ${esc(S.ten)} học chữ nhé!</div></div><div class="luoi"><button class="o" data-a="cvbang"><span class="hinh">📖</span>Học chữ</button><button class="o" data-a="choi" data-v="cvtim"><span class="hinh">🔍</span>Tìm chữ</button><button class="o" data-a="choi" data-v="cvdau"><span class="hinh">🧩</span>Chữ nào còn thiếu</button><button class="o" data-a="choi" data-v="cvam"><span class="hinh">👂</span>Nghe âm chọn hình</button><button class="o" data-a="cvnoi"><span class="hinh">🎤</span>Nói theo</button></div>`,
+cvbang:()=>`${dauTrang('Học chữ',1)}<div class="bang">${CV.map((c,i)=>`<button data-a="cvthe" data-v="${i}" class="${S.cv[c[0]]?'da':''}">${c[0]}</button>`).join('')}</div>`,
+cvthe:()=>{const c=CV[V.i];return`${dauTrang('Chữ '+c[0],1)}<button class="the moi" data-a="lap" style="width:100%;display:block"><p class="chu">${hoa(c[0])}<small>${c[0]}</small></p><div class="anh">${c[3]}</div><div class="tu">${daTo(c[2],c[0])}</div></button>
+ <div class="nut2"><button data-a="cvlui" ${V.i?'':'disabled'} aria-label="Chữ trước" style="font-size:40px">◀</button><button data-a="lap" style="font-size:40px" aria-label="Nghe lại">🔊</button><button data-a="cvtoi" ${V.i<CV.length-1?'':'disabled'} aria-label="Chữ sau" style="font-size:40px">▶</button></div>`},
+hoi:()=>{const q=V.q;return`${dauTrang(V.tieude,1)}<div class="thanh"><i style="width:${V.k/V.n*100}%"></i></div><div class="the moi">${q.de}</div>
+ <div class="chon">${q.pa.map((p,i)=>`<button data-a="tl" data-v="${i}" class="${V.da.includes(i)?(i==q.ok?'dung':'sai'):''}" ${V.xong?'disabled':''}>${p}</button>`).join('')}</div>`},
+het:()=>`${dauTrang(V.tieude,1)}<div class="chao"><div class="hinhsvg">${CHIBI(ngNay().hinh)}</div><div class="boi">${'⭐'.repeat(V.dung)}${'☆'.repeat(Math.max(0,V.n-V.dung))}<br>${V.ve?'🎟️ +1 vé chơi!':V.dat?`🌟 Thêm ${(S.baiVe||1)-(S.tich||0)} bài nữa là được vé 🎟️`:`Đúng ${S.can} câu là vượt thử thách 🌟`}</div></div><div class="nut2">${V.ve?`<button data-a="khu" style="font-size:30px">🎪 Đi chơi</button>`:''}<button data-a="lai" style="font-size:30px">🔁 Chơi lại</button><button data-a="${V.lui}" style="background:var(--d);color:#fff;font-size:30px">✔ Xong</button></div>`,
+noi:()=>{const x=V.ds[V.k];return`${dauTrang('Nói theo',1)}<div class="thanh"><i style="width:${V.k/V.ds.length*100}%"></i></div><div class="the moi">${x.de}</div>
+ <div class="nut2"><button class="mic ${V.nghe?'nghe':''}" data-a="mic" ${V.nghe?'disabled':''}>${V.nghe?'👂 Đang nghe…':'🎤 Con nói nhé'}</button></div>
+ ${V.kq?`<p class="boi" style="text-align:center;margin-top:14px">${V.kq}</p>`:''}
+ ${V.cham?`<div class="chamb"><span class="ghi" style="width:100%;text-align:center">${V.cham}</span><button data-a="chamd">👍 Bé nói đúng</button><button data-a="lap">🔁 Nghe lại</button></div>`:''}
+ <div class="nut2"><button data-a="noitoi" style="font-size:34px" aria-label="Tiếp">▶</button></div>`},
+qua:()=>{const q=quaNay(),mo=S.qua.mo[q.k]||0;return`${dauTrang('Mảnh ghép quà',1)}${ghep(q,mo)}<div class="cham5" style="margin-top:14px">${[0,1,2,3,4].map(i=>`<b class="${i<S.qua.dem?'co':''}"></b>`).join('')}</div>
+ <p class="ghi" style="text-align:center;margin:0">${mo}/${q.m} mảnh · đúng ngay 5 câu là mở 1 mảnh</p><div class="nut2"><button data-a="vao" data-v="chonqua" style="font-size:26px">🎁 Chọn quà khác</button></div>`},
+chonqua:()=>`${dauTrang('Con muốn quà gì?',1)}<div class="qua">${quaDung().map(q=>`<button data-a="lqua" data-v="${q.k}" aria-pressed="${quaNay().k==q.k}">${ghep(q,S.qua.mo[q.k]||0,true)}<div style="margin-top:6px">${q.m} mảnh</div></button>`).join('')}</div>`,
+nhanqua:()=>{const q=QUA.find(x=>x.k==V.q);return`<div class="the moi" style="margin-top:20px"><h1>🎉 Con được ${esc(q.ten)}!</h1><div style="margin:14px 0">${ghep(q,q.m)}</div><p class="boi">Đưa iPad cho bố mẹ xem để nhận quà nhé!</p></div><div class="nut2"><button data-a="nha" style="background:var(--d);color:#fff;font-size:32px">🏠</button></div>`},
+nhac:()=>`${dauTrang('Nhạc của Meomeo')}<div class="nut2" style="margin:0 0 14px"><button data-a="bnhac" style="background:var(--d);color:#fff">${S.nhac?'⏸ Tạm dừng':'▶ Phát nhạc'}</button></div>
+ <div>${BAI.map((b,i)=>`<button class="bai" data-a="bai" data-v="${i}" style="width:100%;display:flex;align-items:center;gap:12px;text-align:left;font-size:22px;margin:0 0 12px;${S.bai==i&&S.nhac?'background:var(--c)':''}"><span style="font-size:36px">${b[1]}</span><span class="gian">${b[0]}</span>${S.bai==i&&S.nhac?'🎵':''}</button>`).join('')}</div>`,
+bome:()=>{const ngay=Object.keys(S.nk).sort().reverse().slice(0,14),chua=S.kho.filter(x=>!x.trao).length;
+ const yeu=Object.entries(S.chu).filter(([c,[d,s]])=>s>0).sort((a,b)=>(b[1][1]-b[1][0]/2)-(a[1][1]-a[1][0]/2)).slice(0,6);
+ return`${dauTrang('Dành cho bố mẹ')}
+ <label>🎁 Sổ quà của ${esc(S.ten)} ${chua?`<span class="sao" style="font-size:18px">${chua} quà chưa trao</span>`:''}</label>
+ ${S.kho.length?`<table><tr><th>Ngày</th><th>Quà</th><th></th></tr>${S.kho.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<tr><td>${new Date(x.ngay).toLocaleDateString('vi-VN')}</td><td>${esc(x.ten)}</td><td>${x.trao?'✔ Đã trao':`<button data-a="trao" data-v="${i}" style="font-size:17px;padding:2px 12px;box-shadow:0 3px 0 var(--ink)">Đánh dấu đã trao</button>`}</td></tr>`).join('')}</table>`:'<p class="ghi" style="margin:0">Chưa có quà nào. Bé ghép xong một quà sẽ hiện ở đây.</p>'}
+ <p class="ghi">Quà đang ghép: <b>${esc(quaNay().ten)}</b>, ${S.qua.mo[quaNay().k]||0}/${quaNay().m} mảnh, thêm ${5-S.qua.dem} câu đúng nữa là mở mảnh tiếp theo.</p>
+ <label>📅 Kết quả học</label>
+ ${ngay.length?`<table><tr><th>Ngày</th><th>Đúng</th><th>Chưa đúng</th><th>Thời gian</th></tr>${ngay.map(d=>{const x=S.nk[d];return`<tr><td>${d.split('-').reverse().join('/')}</td><td>${x.d}</td><td>${x.s}</td><td>${Math.round((x.g||0)/60)} phút</td></tr>`}).join('')}</table>`:'<p class="ghi" style="margin:0">Chưa có dữ liệu.</p>'}
+ ${yeu.length?`<p class="ghi">Chữ bé hay nhầm: ${yeu.map(([c,[d,s]])=>`<b>${c}</b> (đúng ${d}, nhầm ${s})`).join(', ')}</p>`:''}
+ <div class="nut2" style="justify-content:flex-start"><button data-a="gui" style="font-size:20px">📤 Gửi kết quả</button></div>
+ <label>🎟️ Vé chơi</label><p style="margin:0;font-size:19px">Bé đang có <b>${S.ve||0}</b> vé${conGio()>0?`, đang chơi, còn ${dongHo()}`:''}. Đã vượt ${S.cap||0} thử thách.</p>
+ <p class="ghi" style="margin:6px 0">Số câu đúng ngay (trên 6) để được 1 vé:</p><div class="chonnho">${[3,4,5,6].map(v=>`<button data-a="can" data-v="${v}" aria-pressed="${S.can==v}">${v} câu</button>`).join('')}</div>
+ <p class="ghi" style="margin:6px 0">Số bài phải vượt để được 1 vé:</p><div class="chonnho">${[1,2,3,4].map(v=>`<button data-a="baive" data-v="${v}" aria-pressed="${(S.baiVe||1)==v}">${v} bài</button>`).join('')}</div>
+ <p class="ghi" style="margin:6px 0">Tối đa chơi mỗi ngày:</p><div class="chonnho">${[15,30,45,60,0].map(v=>`<button data-a="choimax" data-v="${v}" aria-pressed="${(S.choiMax||0)==v}">${v?v+' phút':'Không giới hạn'}</button>`).join('')}</div>
+ <p class="ghi" style="margin:6px 0">Tổng thời gian dùng app mỗi ngày (cả học và chơi):</p><div class="chonnho">${[20,30,45,60,0].map(v=>`<button data-a="tongmax" data-v="${v}" aria-pressed="${(S.tongMax||0)==v}">${v?v+' phút':'Không giới hạn'}</button>`).join('')}</div>
+ <p class="ghi" style="margin:6px 0">Hôm nay bé đã dùng app ${Math.round(dungHomNay()/60)} phút.${S.khoaApp?' <b>App đang bị dừng.</b>':phaiNghi()?' <b>Đã hết giờ hôm nay.</b>':''}</p>${S.khoaApp||phaiNghi()?`<div class="chonnho"><button data-a="chodung">▶ Cho bé dùng tiếp hôm nay</button></div>`:`<div class="chonnho"><button data-a="dungapp">⏸ Dừng app ngay</button></div>`}
+ <p class="ghi" style="margin:6px 0">Mỗi vé được chơi:</p><div class="chonnho">${[3,5,10,15].map(v=>`<button data-a="phut" data-v="${v}" aria-pressed="${S.phut==v}">${v} phút</button>`).join('')}<button data-a="tangve">🎁 Tặng bé 1 vé</button></div>
+ <label for="link">📲 Báo kết quả về máy bố mẹ (Google Sheet)</label><input type="text" id="link" value="${esc(S.link||'')}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" style="font-size:17px">
+ <div class="chonnho" style="margin-top:8px"><button data-a="danlink">📋 Dán link</button><button data-a="luulink">Lưu và gửi thử</button></div>
+ <p class="ghi" style="margin:6px 0 0">${S.link?`Lần gửi gần nhất: ${S.guiLuc?new Date(S.guiLuc).toLocaleString('vi-VN'):'chưa gửi'} · còn ${(S.hang||[]).length} dòng chờ gửi (tự gửi khi có mạng).`:'Chưa cài. Dữ liệu vẫn được lưu trên iPad và sẽ gửi khi bố mẹ dán link.'}</p>
+ <label for="ten">Tên của bé</label><input type="text" id="ten" maxlength="16" value="${esc(S.ten)}">
+ <label>Tên người hướng dẫn</label>${DSNG.map(k=>`<input type="text" id="ng-${k}" maxlength="20" value="${esc(tenNg(k))}" style="margin-bottom:8px">`).join('')}
+ <label>Màu</label><div class="mauchon">${Object.entries(MAU).map(([k,m])=>`<button data-a="mau" data-v="${k}" style="background:${m[0]}" aria-label="${m[2]}" aria-pressed="${S.mau==k}"></button>`).join('')}</div>
+ <label>Âm lượng giọng đọc</label><div class="chonnho">${[[0.4,'Nhỏ'],[0.7,'Vừa'],[1,'To nhất']].map(([v,t])=>`<button data-a="giong" data-v="${v}" aria-pressed="${S.giong==v}">${t}</button>`).join('')}</div>
+ <label>Âm lượng nhạc nền</label><div class="chonnho">${[[0,'Tắt'],[0.15,'Rất nhỏ'],[0.3,'Nhỏ'],[0.6,'Vừa']].map(([v,t])=>`<button data-a="am" data-v="${v}" aria-pressed="${S.am==v}">${t}</button>`).join('')}</div>
+ <label>Tốc độ đọc</label><div class="chonnho">${[[0.7,'Chậm'],[0.85,'Vừa'],[1,'Nhanh']].map(([v,t])=>`<button data-a="toc" data-v="${v}" aria-pressed="${S.toc==v}">${t}</button>`).join('')}</div>
+ <label>Quà được chọn</label><div class="chonnho">${QUA.map(q=>`<button data-a="batqua" data-v="${q.k}" aria-pressed="${!S.tat[q.k]}">${S.tat[q.k]?'✖':'✔'} ${esc(q.ten)} (${q.m} mảnh)</button>`).join('')}</div>
+ <label>Giọng đọc</label><div class="the" style="text-align:left;font-size:18px">
+  <p style="margin:0 0 6px">Tiếng Việt: <b>${GV.vi?esc(GV.vi.name):'chưa thấy giọng tiếng Việt'}</b> <button data-a="thuvi" style="font-size:17px;padding:3px 12px">Nghe thử</button></p>
+  <p class="ghi" style="margin:6px 0 0"><b>Không nghe tiếng?</b> 1) Tăng âm lượng iPad lên to. 2) Mở bằng Safari, không mở trong Zalo hay khung xem trước. 3) Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt → tải giọng Linh.</p>
+  <p class="ghi" style="margin:6px 0 0">Khi bé bấm 🎤, tiếng nói được gửi tới dịch vụ nhận giọng của Apple để chấm. App không lưu ghi âm. Mọi dữ liệu học và sổ quà chỉ lưu trên iPad này.</p></div>
+ <div class="nut2"><button data-a="luubm" style="background:var(--d);color:#fff">Lưu và quay lại</button><button data-a="xoa">Xóa dữ liệu</button></div>`},
+};
+
+/* ===== TẠO CÂU HỎI (3 lựa chọn) ===== */
+const lam={
+ cvtim:()=>{const c=mot(CV),pa=tron([c,...tron(CV.filter(x=>x!=c)).slice(0,2)]);return{de:`<div class="anh">🔍</div>`,pa:pa.map(x=>x[0]),ok:pa.indexOf(c),chu:c[0],noi:[[`Con tìm chữ ${c[1]}.`],[c[1],'vi','meo']],lai:[[c[1],'vi','meo']]}},
+ cvdau:()=>{const c=mot(CV),pa=tron([c,...tron(CV.filter(x=>x!=c)).slice(0,2)]);return{de:`<div class="anh">${c[3]}</div><div class="tu">${daTo(c[2],c[0]).replace(/<b>.*?<\/b>/,'<b>_</b>')}</div>`,pa:pa.map(x=>x[0]),ok:pa.indexOf(c),chu:c[0],noi:[[`Đây là ${c[2]}. Chữ nào còn thiếu?`]],lai:[[c[2],'vi','meo']]}},
+ cvam:()=>{const c=mot(CVDAU),pa=tron([c,...tron(CVDAU.filter(x=>x!=c&&bo(x[0])!=bo(c[0]))).slice(0,2)]);return{de:`<div class="anh">👂</div>`,pa:pa.map(x=>x[3]),ok:pa.indexOf(c),chu:c[0],noi:[[`Hình nào bắt đầu bằng chữ ${c[1]}?`],[c[1],'vi','meo']],sau:c[2]}},
+};
+const TEN={cvtim:'Tìm chữ',cvdau:'Chữ nào còn thiếu',cvam:'Nghe âm chọn hình'};
+function batDauHoi(loai,n=6){V={m:'hoi',loai,tieude:TEN[loai],lui:'tv',k:0,n,dung:0,hoi:0};cauMoi(true)}
+function cauMoi(dau){V.q=lam[V.loai]();V.da=[];V.xong=false;setTimeout(()=>docChuoi(V.q.noi),dau?350:200)}
+// Giải thích vì sao bé chọn sai: chữ bé chọn là chữ gì, khác chữ cần tìm ở chỗ nào
+const MEO_CHU={'b|d':'Chữ b có cái bụng ở bên phải cây gậy, còn chữ d có cái bụng ở bên trái.','d|đ':'Chữ đ có thêm một gạch ngang ở cây gậy, chữ d thì không có gạch.','p|q':'Chữ p có cái bụng ở bên phải, chữ q có cái bụng ở bên trái.','b|p':'Chữ b có cây gậy đứng ở trên, chữ p có cây gậy thòng xuống dưới.','d|q':'Chữ d có cây gậy cao lên trên, chữ q có cây gậy thòng xuống dưới.',
+ 'm|n':'Chữ m có hai cái cầu, chữ n chỉ có một cái cầu.','n|u':'Chữ n có cái cầu úp xuống, chữ u giống cái cốc ngửa lên.','h|n':'Chữ h có cây gậy cao ở bên trái, chữ n thì thấp thôi.','h|k':'Chữ h có cái cầu, chữ k có hai nét chéo như cái kéo.',
+ 'o|ô':'Chữ ô đội cái mũ nhọn, chữ o thì không đội mũ.','o|ơ':'Chữ ơ có cái râu ở bên phải, chữ o thì không có râu.','ô|ơ':'Chữ ô đội mũ nhọn ở trên đầu, chữ ơ có cái râu ở bên phải.',
+ 'a|ă':'Chữ ă đội cái mũ ngửa như cái bát, chữ a không đội mũ.','a|â':'Chữ â đội cái mũ nhọn, chữ a không đội mũ.','ă|â':'Chữ ă đội mũ ngửa như cái bát, chữ â đội mũ nhọn như mái nhà.',
+ 'u|ư':'Chữ ư có cái râu ở bên phải, chữ u thì không có râu.','e|ê':'Chữ ê đội mũ nhọn, chữ e thì không đội mũ.','i|l':'Chữ i thấp và có dấu chấm trên đầu, chữ l cao và không có chấm.','l|t':'Chữ t có một gạch ngang, chữ l thì không có.',
+ 'c|o':'Chữ c bị hở một bên, chữ o tròn khép kín.','c|e':'Chữ e có một gạch ngang ở giữa, chữ c thì không.','g|y':'Chữ g có cái vòng tròn ở trên, chữ y có hai nét chéo ở trên.','s|x':'Chữ s uốn cong như con rắn, chữ x là hai nét chéo nhau.','u|v':'Chữ u tròn ở dưới đáy, chữ v nhọn ở dưới.'};
+const docChu=c=>{const x=CV.find(v=>v[0]==c);return x?x[1]:c};
+function giaiThich(q,i){try{
+ if(V.loai=='cvtim'||V.loai=='cvdau'){const a=q.pa[i],b=q.chu,meo=MEO_CHU[a+'|'+b]||MEO_CHU[b+'|'+a]||'';
+  const g={chi:'Em',co:'Cháu',chu:'Cháu',cau:'Cháu',mo:'Cháu'}[S.nguoi]||'Con';return `${g} chọn chữ ${docChu(a)}. Chữ cần tìm là chữ ${docChu(b)}.${meo?' '+meo:''}`}
+ if(V.loai=='cvam'){const x=CVDAU.find(v=>v[3]==q.pa[i]),c=CVDAU.find(v=>v[0]==q.chu);if(x&&c)return `Đây là ${x[2]}, bắt đầu bằng chữ ${x[1]}. Mình cần hình bắt đầu bằng chữ ${c[1]}, như ${c[2]}.`}
+}catch(e){}return ''}
+function traLoi(i){const q=V.q;if(V.xong||V.da.includes(i))return;V.da.push(i);
+ if(i==q.ok){V.xong=true;const lanDau=V.da.length==1;if(lanDau)V.dung++;S.cv[q.chu]=1;
+  dung(lanDau,q.chu,()=>{if(V.m!='hoi')return;V.k++;
+   if(V.k>=V.n){ketThuc(V.dung,V.n,V.loai,V.tieude);return}
+   // bố hay hỏi "Con yêu ai nhất?"
+   if(S.nguoi=='bo'&&V.k==3){hoiYeu(()=>{cauMoi();ve()});return}
+   cauMoi();ve()})}
+ else sai(q.chu,giaiThich(q,i))}
+function ketThuc(d,n,loai,tieude){const ok=d>=S.can;let duoc=false;if(ok){S.cap=(S.cap||0)+1;S.tich=(S.tich||0)+1;if(S.tich>=(S.baiVe||1)){S.tich=0;S.ve=(S.ve||0)+1;duoc=true}}luu();ghi('luot',{tro:tieude,dung:d,tong:n,ve:duoc?1:0,dat:ok?1:0});
+ V={m:'het',tieude,lui:'tv',loai,n,dung:d,ve:duoc,dat:ok};ve();hieu('qua');bung(ok?70:30);
+ const conBai=(S.baiVe||1)-(S.tich||0);
+ docChuoi(ok&&!duoc?[[loi(mot(ngNay().xong))],[`Con đã vượt qua thử thách!`],[`Con vượt thêm ${conBai} bài nữa là được một vé chơi nhé!`]]:duoc?[[loi(mot(ngNay().xong))],[`Con đã vượt qua thử thách! Con được một vé chơi!`],[`Mỗi lần vượt thử thách, con còn được mở thêm đồ mới trong trò chơi nữa đấy!`]]:[[loi(mot(ngNay().xong))],[`Con đúng ${d} câu. Đúng ${S.can} câu là được vé chơi. Cố lên con nhé!`]])}
+function hoiYeu(tiep){const lop=$('#lop');const ai=[['bo',tenNg('bo')],['me',tenNg('me')],['chi',tenNg('chi')]];
+ lop.innerHTML=`<div class="the moi"><h2>💗 Con yêu ai nhất?</h2><div class="ng" style="grid-template-columns:repeat(2,1fr)">${ai.map(([k,t])=>`<button data-l="${k}"><div class="hinhsvg" style="width:60%">${CHIBI(k)}</div>${esc(t)}</button>`).join('')}<button data-l="ca"><div style="font-size:70px;line-height:1.3">👨‍👩‍👧‍👧</div>Cả nhà</button></div></div>`;lop.hidden=false;
+ doc('Bố hỏi con nhé: Con yêu ai nhất?');
+ lop.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;hieu('pop');const k=b.dataset.l;
+  const tl={bo:'Bố cũng yêu con nhất trên đời!',me:'Thế à! Bố ghen tị quá! Nhưng bố vẫn yêu con nhất.',chi:'Chị Linh Chi nghe được chắc vui lắm đấy!',ca:'Cả nhà cũng yêu con nhiều lắm!'}[k].replace('Chị Linh Chi',tenNg('chi'));
+  lop.innerHTML=`<div class="the moi"><div class="hinhsvg" style="width:40%;margin:0 auto">${CHIBI('bo')}</div><p class="boi">${esc(tl)}</p></div>`;bung(30);
+  doc(tl,'vi',()=>{lop.hidden=true;tiep()})}}
+function batDauNoi(){const ds=tron(CV).slice(0,6).map(c=>({tu:c[2],de:`<div class="anh">${c[3]}</div><div class="tu">${daTo(c[2],c[0])}</div>`,c:c[0]}));V={m:'noi',lui:'tv',ds,k:0};setTimeout(docNoi,300)}
+const docNoi=()=>{const x=V.ds[V.k];docChuoi([['Con nói theo nhé.'],[x.tu,'vi','meo']])};
+const LAP={
+ nha:()=>{const n=ngNay(),c=[[loi(mot(n.chao))]];if(Math.random()<0.6)c.push([loi(mot(n.hoi.concat(CHUNG.hoi)))]);c.push([loi(n.moi)]);docChuoi(c)},
+ chonng:()=>doc('Con muốn học với ai? Con chạm vào một người nhé.','vi',null,'meo'),
+ tv:()=>doc('Có năm trò chơi. Con chạm vào một hình để chơi nhé.'),
+ cvbang:()=>doc('Con chạm vào một chữ để nghe đọc nhé.'),
+ cvthe:()=>{const c=CV[V.i];docChuoi([[`Đây là chữ ${c[1]}.`],[c[1],'vi','meo'],[c[2],'vi','meo']])},
+ hoi:()=>docChuoi(V.q.noi),noi:docNoi,
+ qua:()=>{const q=quaNay(),mo=S.qua.mo[q.k]||0;doc(`Con đang ghép ${q.ten}. Con đã mở ${mo} mảnh, còn ${q.m-mo} mảnh nữa. Học đúng năm câu là mở được một mảnh nhé.`)},
+ chonqua:()=>doc('Con muốn ghép quà gì? Chạm vào quà con thích nhé.'),
+ nhanqua:()=>doc('Con đưa iPad cho bố mẹ xem để nhận quà nhé!'),
+};
+
+/* ===== HÀNH ĐỘNG ===== */
+const A={
+ mau:v=>{S.mau=v;ap();luu();document.querySelectorAll('[data-a=mau]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));return 1},
+ tiep:()=>{const t=($('#ten').value||'').trim();if(!t){$('#ten').focus();return 1}S.ten=t;luu();ac();V={m:'chonng'};if(S.nhac)batNhac();setTimeout(LAP.chonng,300)},
+ ng:v=>{V.chon=v;S.nguoi=v;luu();const n=NG[v];doc(loi(n.gioi))},
+ hocthoi:()=>{V={m:'nha'};setTimeout(LAP.nha,200)},
+ nha:()=>{V={m:'nha'};setTimeout(LAP.nha,200)},
+ vao:v=>{V={m:v,lui:v=='chonqua'?'qua':'nha'};if(v=='chonng')V.chon=S.nguoi;if(LAP[v])setTimeout(LAP[v],200)},
+ khoa:v=>{doc(`Môn ${v=='toan'?'Toán':'Tiếng Anh'} sắp có rồi. Hôm nay mình học Tiếng Việt nhé!`);return 1},
+ tv:()=>{V={m:'tv'};setTimeout(LAP.tv,200)},
+ cvbang:()=>{V={m:'cvbang',lui:'tv'};setTimeout(LAP.cvbang,200)},
+ cvthe:v=>{V={m:'cvthe',i:+v,lui:'cvbang'};S.cv[CV[V.i][0]]=1;luu();LAP.cvthe()},
+ cvlui:()=>{V.i--;S.cv[CV[V.i][0]]=1;luu();LAP.cvthe()},cvtoi:()=>{V.i++;S.cv[CV[V.i][0]]=1;luu();LAP.cvthe()},
+ choi:v=>batDauHoi(v),cvnoi:()=>batDauNoi(),
+ tl:v=>{traLoi(+v)},
+ lai:()=>{if(V.loai)batDauHoi(V.loai);else batDauNoi()},
+ lap:()=>{(LAP[V.m]||(()=>{}))();return 1},
+ qua:()=>{V={m:'qua'};setTimeout(LAP.qua,200)},
+ lqua:v=>{S.qua.dang=v;luu();const q=quaNay(),mo=S.qua.mo[q.k]||0;document.querySelectorAll('[data-a=lqua]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));doc(`Con chọn ${q.ten}. Cần ${q.m} mảnh ghép, con đã có ${mo} mảnh.`);return 1},
+ to:()=>{const ds=[0.4,0.7,1],i=ds.indexOf(S.giong);S.giong=ds[(i+1)%3];luu();doc(S.giong==1?'To nhất rồi đây!':S.giong==0.7?'Vừa vừa thế này nhé.':'Nhỏ thế này nhé.','vi',null,'meo')},
+ mic:()=>{const x=V.ds[V.k];V.nghe=true;V.kq='';V.cham='';ve();
+  nghe('vi',(ds,lo)=>{V.nghe=false;batLai();if(V.m!='noi')return;
+   if(ds===null){V.cham='Máy chưa nghe được. Bố mẹ nghe bé nói rồi chấm nhé:';ve();return}
+   const k=khop(ds,x.tu,'vi');if(k){V.kq=k==2?'Nghe rõ lắm!':'Gần đúng rồi, giỏi quá!';if(!V.xong){V.xong=1;V.dungN=(V.dungN||0)+1;dung(true,x.c)}}
+   else{V.kq=ds.length?`Máy nghe thành “${esc(ds[0])}”. Mình nói lại nhé!`:'Chưa nghe thấy. Con nói to hơn nhé!';V.cham='Nếu bé nói đúng mà máy chưa nghe ra, bố mẹ chấm giúp:';sai(x.c)}
+   ve()})},
+ chamd:()=>{V.cham='';V.kq='Bố mẹ khen con nói đúng!';if(!V.xong){V.xong=1;V.dungN=(V.dungN||0)+1;dung(true,V.ds[V.k].c)}},
+ noitoi:()=>{V.k++;V.kq='';V.cham='';V.xong=0;if(V.k>=V.ds.length){ketThuc(V.dungN||0,V.ds.length,null,'Nói theo');return 1}else setTimeout(docNoi,200)},
+ bnhac:()=>{S.nhac=!S.nhac;luu();S.nhac?batNhac():tatNhac()},
+ bai:v=>{S.nhac=true;doiBai(+v)},
+ bome:()=>{khoaBoMe();return 1},
+ danlink:()=>{const o=$('#link');if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(t=>{t=(t||'').trim();if(t){o.value=t;o.focus()}else alert('Bộ nhớ tạm đang trống. Hãy sao chép link trước.')}).catch(()=>{o.focus();alert('Máy chưa cho phép dán tự động. Hãy giữ tay vào ô link rồi chọn Dán.')})}else{o.focus()}return 1},
+ giong:v=>{S.giong=+v;luu();doc('Giọng đọc to như thế này nhé','vi',null,'meo')},
+ am:v=>{S.am=+v;luu();if(S.nhac){if(!choi)batNhac();nhacNho(false)}},
+ toc:v=>{S.toc=+v;luu();doc('Đọc nhanh chậm thế này nhé','vi',null,'meo')},
+ batqua:v=>{S.tat[v]=!S.tat[v];if(!quaDung().length)S.tat[v]=false;luu()},
+ thuvi:()=>{doc('Xin chào, mình là Meomeo','vi',null,'meo');return 1},
+ trao:v=>{const x=S.kho[+v];if(x){x.trao=1;x.ngayTrao=new Date().toISOString();luu();ghi('trao',{qua:x.ten})}},
+ gui:()=>{const ngay=Object.keys(S.nk).sort().reverse().slice(0,14);
+  const t=`Kết quả học Meomeo của ${S.ten}\n`+ngay.map(d=>{const x=S.nk[d];return`${d.split('-').reverse().join('/')}: đúng ${x.d}, chưa đúng ${x.s}, ${Math.round((x.g||0)/60)} phút`}).join('\n')+`\nQuà đã nhận: `+(S.kho.map(x=>`${x.ten} (${new Date(x.ngay).toLocaleDateString('vi-VN')}${x.trao?', đã trao':', chưa trao'})`).join('; ')||'chưa có');
+  if(navigator.share)navigator.share({title:'Kết quả học Meomeo',text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Đã chép kết quả, bố mẹ dán vào Zalo nhé.')).catch(()=>alert(t));else alert(t);return 1},
+ luubm:()=>{const t=($('#ten').value||'').trim();if(t)S.ten=t;DSNG.forEach(k=>{const v=($('#ng-'+k).value||'').trim();if(v)S.tenNg[k]=v});luu();V={m:'nha'}},
+ xoa:()=>{if(confirm('Xóa toàn bộ sao, mảnh ghép, sổ quà, vé chơi, đồ đã mở và kết quả học của bé?')){Object.assign(S,{sao:0,cv:{},chu:{},nk:{},kho:[],qua:{dang:S.qua.dang,dem:0,mo:{}},ve:0,cap:0,denGio:0,tt:{},nau:{},bay:{mo:1,de:0,vua:0,kho:0}});luu();V={m:'nha'}}},
+};
+/* ===================== KHU VUI CHƠI ===================== */
+// Vé chơi: học xong một bài, đúng ngay ít nhất S.can câu là vượt thử thách, được 1 vé. 1 vé = S.phut phút chơi.
+const conGio=()=>Math.max(0,(S.denGio||0)-Date.now());
+const dongHo=()=>{const g=Math.ceil(conGio()/1000);return`${Math.floor(g/60)}:${String(g%60).padStart(2,'0')}`};
+const CHOI=['thoitrang','nauan','bay','khu','nhakhoa'];
+const homNay=()=>new Date().toDateString(),daChoi=()=>S.choiNgay&&S.choiNgay.d==homNay()?S.choiNgay.p:0,conPhep=()=>S.choiMax?Math.max(0,S.choiMax-daChoi()):999;
+let hetGioT;
+function kiemGio(){clearInterval(hetGioT);hetGioT=setInterval(()=>{if(!CHOI.includes(V.m)){clearInterval(hetGioT);return}
+ const b=$('#dongho');if(b)b.textContent='⏱ '+dongHo();
+ if(conGio()<=0){clearInterval(hetGioT);dungBay();const lop=$('#lop');lop.innerHTML=`<div class="the moi"><div class="hinhsvg" style="width:40%;margin:0 auto">${CHIBI(ngNay().hinh)}</div><h2>⏰ Hết giờ chơi rồi!</h2><p class="boi">Con học thêm để có vé chơi tiếp nhé!</p><div class="nut2"><button data-l="ok" style="background:var(--d);color:#fff">🏠</button></div></div>`;lop.hidden=false;
+  doc('Hết giờ chơi rồi! Con học thêm để có vé chơi tiếp nhé!');lop.onclick=e=>{if(!e.target.closest('[data-l]'))return;lop.hidden=true;V={m:'nha'};ve()}}},1000)}
+const veNho=()=>`<span class="sao">🎟️ ${S.ve||0}</span>`;
+const dauChoi=(t)=>`<div class="hang" style="margin-bottom:12px"><button class="tron" data-a="${V.lui||'khu'}" aria-label="Quay lại">🏠</button><h2 class="gian" style="margin:0">${t}</h2><button class="tron" data-a="lap" aria-label="Nghe lại">🔊</button><span class="sao" id="dongho">⏱ ${dongHo()}</span></div>`;
+
+/* ---------- NỘI DUNG MỚI MỖI NGÀY (kho noidung.json) ---------- */
+const ND={"bat":"2026-12-27","ngay":[{"do":["mau","#A8E6CF","xanh bạc hà"],"mon":{"ten":"sinh tố xoài","e":"🥭","nl":["xoai","sua","da"],"lam":[["🌀","Xay thật nhuyễn nào! Con chạm vào máy xay nhé!"]]}},{"do":["mu","e:🌸","kẹp hoa đào"],"mon":{"ten":"bánh flan","e":"🍮","nl":["trung","sua","duong"],"lam":[["🥄","Khuấy đều nào! Con chạm vào bát nhiều lần nhé!"],["❄️","Cho vào tủ lạnh nhé! Con chạm vào tủ nhé!"]]}},{"do":["phu","e:🍭","kẹo mút"],"mon":{"ten":"chè chuối","e":"🍧","nl":["chuoi","duaxiem","duong"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["hoa","e:🌼","áo hoa cúc"],"mon":{"ten":"trứng rán","e":"🍳","nl":["trung","hanh"],"lam":[["🍳","Rán vàng nào! Con chạm vào chảo nhé!"]]}},{"do":["mau","#FFB38A","hồng đào"],"mon":{"ten":"khoai tây chiên","e":"🍟","nl":["khoaitay","muoi"],"lam":[["🔪","Cắt thật khéo nào! Con chạm nhiều lần nhé!"],["🍳","Rán vàng nào! Con chạm vào chảo nhé!"]]}},{"do":["mu","e:🦄","sừng kỳ lân"],"mon":{"ten":"ngô luộc","e":"🌽","nl":["ngo","bosua"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["phu","e:🌹","bông hồng"],"mon":{"ten":"sữa chua dâu","e":"🍓","nl":["suachua","dau","duong"],"lam":[["🥄","Khuấy đều nào! Con chạm vào bát nhiều lần nhé!"],["❄️","Cho vào tủ lạnh nhé! Con chạm vào tủ nhé!"]]}},{"do":["hoa","e:🦋","áo con bướm"],"mon":{"ten":"nước chanh","e":"🍋","nl":["chanh","duong","da"],"lam":[["🥄","Khuấy đều nào! Con chạm vào bát nhiều lần nhé!"]]}},{"do":["mau","#D4F06B","vàng chanh"],"mon":{"ten":"canh cà chua trứng","e":"🍲","nl":["cachua","trung","hanh"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["mu","e:🎩","mũ ảo thuật"],"mon":{"ten":"mì xào","e":"🍜","nl":["mi","carot","trung"],"lam":[["🍳","Xào thật thơm nào! Con chạm vào chảo nhiều lần nhé!"]]}},{"do":["phu","e:📚","quyển sách"],"mon":{"ten":"bánh quy","e":"🍪","nl":["bot","bosua","duong","socola"],"lam":[["✋","Nhào bột nào! Con chạm nhiều lần nhé!"],["🔥","Cho vào lò nướng! Con chạm vào lò nhé!"]]}},{"do":["hoa","e:🐾","áo bàn chân mèo"],"mon":{"ten":"cơm rang","e":"🍚","nl":["gao","trung","ngo","carot"],"lam":[["🍳","Xào thật thơm nào! Con chạm vào chảo nhiều lần nhé!"]]}},{"do":["mau","#7A4E2D","nâu sô cô la"],"mon":{"ten":"súp bí đỏ","e":"🥣","nl":["bido","sua"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"],["🌀","Xay thật nhuyễn nào! Con chạm vào máy xay nhé!"]]}},{"do":["mu","e:🧢","mũ lưỡi trai"],"mon":{"ten":"bánh kếp mật ong","e":"🥞","nl":["bot","trung","sua","mat"],"lam":[["🥄","Khuấy đều nào! Con chạm vào bát nhiều lần nhé!"],["🍳","Rán vàng nào! Con chạm vào chảo nhé!"]]}},{"do":["phu","e:🎁","hộp quà"],"mon":{"ten":"sinh tố bơ","e":"🥑","nl":["qbo","sua","duong"],"lam":[["🌀","Xay thật nhuyễn nào! Con chạm vào máy xay nhé!"]]}},{"do":["hoa","e:🍀","áo cỏ bốn lá"],"mon":{"ten":"cá nướng","e":"🐟","nl":["ca","chanh","hanh"],"lam":[["🔥","Cho vào lò nướng! Con chạm vào lò nhé!"]]}},{"do":["mau","#FF4FA3","hồng sen"],"mon":{"ten":"tôm hấp","e":"🍤","nl":["tom","chanh"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["mu","e:🌻","hoa hướng dương"],"mon":{"ten":"kem chuối","e":"🍦","nl":["chuoi","socola","sua"],"lam":[["🥄","Khuấy đều nào! Con chạm vào bát nhiều lần nhé!"],["❄️","Cho vào tủ lạnh nhé! Con chạm vào tủ nhé!"]]}},{"do":["phu","e:🐶","cún bông"],"mon":{"ten":"salad rau","e":"🥗","nl":["xalach","dualeo","cachua","ngo"],"lam":[["🥄","Trộn đều nào! Con chạm vào bát nhiều lần nhé!"]]}},{"do":["hoa","e:🌈","áo cầu vồng"],"mon":{"ten":"bánh mì trứng","e":"🥪","nl":["banhmi","trung","dualeo"],"lam":[["🍳","Rán vàng nào! Con chạm vào chảo nhé!"]]}},{"do":["mau","#5ED3F3","xanh nước biển"],"mon":{"ten":"xúc xích nướng","e":"🌭","nl":["xucxich","banhmi","cachua"],"lam":[["🔥","Cho vào lò nướng! Con chạm vào lò nhé!"]]}},{"do":["mu","e:🦋","kẹp con bướm"],"mon":{"ten":"nước ép táo","e":"🧃","nl":["tao","da"],"lam":[["🌀","Xay thật nhuyễn nào! Con chạm vào máy xay nhé!"]]}},{"do":["phu","e:🐰","thỏ bông"],"mon":{"ten":"chè đậu xanh","e":"🍧","nl":["dauxanh","duong","duaxiem"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["hoa","e:🎵","áo nốt nhạc"],"mon":{"ten":"bánh bao","e":"🥟","nl":["bot","thit","nam"],"lam":[["✋","Nhào bột nào! Con chạm nhiều lần nhé!"],["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["mau","#FF7F50","san hô"],"mon":{"ten":"rau củ luộc","e":"🥦","nl":["bongcai","carot","khoaitay"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["mu","e:⭐","kẹp ngôi sao"],"mon":{"ten":"trà sữa","e":"🧋","nl":["tra","sua","duong","da"],"lam":[["🥄","Khuấy đều nào! Con chạm vào bát nhiều lần nhé!"]]}},{"do":["phu","e:🎨","bảng màu vẽ"],"mon":{"ten":"cháo gà","e":"🥣","nl":["gao","ga","hanh"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["hoa","e:🍉","áo dưa hấu"],"mon":{"ten":"bánh cupcake","e":"🧁","nl":["bot","trung","sua","dau"],"lam":[["🥄","Khuấy đều nào! Con chạm vào bát nhiều lần nhé!"],["🔥","Cho vào lò nướng! Con chạm vào lò nhé!"]]}},{"do":["mau","#C0C0C0","bạc"],"mon":{"ten":"cơm cuộn","e":"🍙","nl":["gao","dualeo","carot","trung"],"lam":[["🔪","Cắt thật khéo nào! Con chạm nhiều lần nhé!"]]}},{"do":["mu","e:🍓","kẹp dâu tây"],"mon":{"ten":"bánh hamburger","e":"🍔","nl":["banhmi","thit","phomai","xalach"],"lam":[["🔥","Cho vào lò nướng! Con chạm vào lò nhé!"]]}},{"do":["phu","e:☂️","chiếc ô"],"mon":{"ten":"bánh donut","e":"🍩","nl":["bot","trung","duong","socola"],"lam":[["✋","Nhào bột nào! Con chạm nhiều lần nhé!"],["🍳","Rán vàng nào! Con chạm vào chảo nhé!"]]}},{"do":["hoa","e:❄️","áo bông tuyết"],"mon":{"ten":"nước dưa hấu","e":"🥤","nl":["dua","da"],"lam":[["🌀","Xay thật nhuyễn nào! Con chạm vào máy xay nhé!"]]}},{"do":["mau","#FFD700","vàng kim"],"mon":{"ten":"bỏng ngô","e":"🍿","nl":["ngo","bosua","duong"],"lam":[["🍿","Bỏng ngô nổ lách tách! Con chạm vào nồi nhé!"]]}},{"do":["mu","e:🌈","cầu vồng nhỏ"],"mon":{"ten":"sinh tố dâu chuối","e":"🥤","nl":["dau","chuoi","sua"],"lam":[["🌀","Xay thật nhuyễn nào! Con chạm vào máy xay nhé!"]]}},{"do":["phu","e:🍦","cây kem"],"mon":{"ten":"bò xào rau","e":"🥘","nl":["thit","bongcai","toi"],"lam":[["🍳","Xào thật thơm nào! Con chạm vào chảo nhiều lần nhé!"]]}},{"do":["hoa","e:🌙","áo mặt trăng"],"mon":{"ten":"mứt dừa","e":"🥥","nl":["duaxiem","duong"],"lam":[["🍳","Xào thật thơm nào! Con chạm vào chảo nhiều lần nhé!"]]}},{"do":["mau","#E0B0FF","tím hoa cà"],"mon":{"ten":"phở bò","e":"🍜","nl":["mi","thit","hanh"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["mu","e:🎓","mũ tốt nghiệp"],"mon":{"ten":"bánh mì nướng mật ong","e":"🍞","nl":["banhmi","bosua","mat"],"lam":[["🔥","Cho vào lò nướng! Con chạm vào lò nhé!"]]}},{"do":["mau","#8B0000","đỏ đô"],"mon":{"ten":"bánh chưng","e":"🟩","nl":["gao","dauxanh","thit"],"lam":[["✋","Gói bánh thật chặt nào! Con chạm nhiều lần nhé!"],["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["phu","e:🪁","con diều"],"mon":{"ten":"kem dừa","e":"🍨","nl":["duaxiem","sua","duong"],"lam":[["🌀","Xay thật nhuyễn nào! Con chạm vào máy xay nhé!"],["❄️","Cho vào tủ lạnh nhé! Con chạm vào tủ nhé!"]]}},{"do":["phu","e:🧧","bao lì xì"],"mon":{"ten":"xôi gấc","e":"🍙","nl":["gao","gac","duaxiem"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["hoa","e:🌸","áo hoa đào"],"mon":{"ten":"nước cam cà rốt","e":"🧃","nl":["cam","carot","da"],"lam":[["🌀","Xay thật nhuyễn nào! Con chạm vào máy xay nhé!"]]}},{"do":["hoa","e:🐟","áo chú cá"],"mon":{"ten":"trứng cuộn","e":"🍳","nl":["trung","carot","hanh"],"lam":[["🍳","Rán vàng nào! Con chạm vào chảo nhé!"]]}},{"do":["mau","#40E0D0","xanh ngọc"],"mon":{"ten":"thạch hoa quả","e":"🍮","nl":["dau","nho","duong"],"lam":[["🥄","Khuấy đều nào! Con chạm vào bát nhiều lần nhé!"],["❄️","Cho vào tủ lạnh nhé! Con chạm vào tủ nhé!"]]}},{"do":["mu","e:🌺","hoa dâm bụt"],"mon":{"ten":"xôi xoài","e":"🥭","nl":["gao","xoai","duaxiem"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["hoa","e:🍓","áo dâu tây"],"mon":{"ten":"mì Ý sốt cà chua","e":"🍝","nl":["mi","cachua","phomai"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"],["🍳","Xào thật thơm nào! Con chạm vào chảo nhiều lần nhé!"]]}},{"do":["mu","e:🐣","gà con trên đầu"],"mon":{"ten":"bánh táo","e":"🥧","nl":["bot","tao","duong","bosua"],"lam":[["✋","Nhào bột nào! Con chạm nhiều lần nhé!"],["🔥","Cho vào lò nướng! Con chạm vào lò nhé!"]]}},{"do":["phu","e:🐱","mèo bông"],"mon":{"ten":"chè khoai lang","e":"🍠","nl":["khoailang","duaxiem","duong"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["hoa","e:⚡","áo tia chớp"],"mon":{"ten":"khoai lang nướng","e":"🍠","nl":["khoailang","mat"],"lam":[["🔥","Cho vào lò nướng! Con chạm vào lò nhé!"]]}},{"do":["mau","#F5F5DC","kem sữa"],"mon":{"ten":"trứng luộc","e":"🥚","nl":["trung","muoi"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["mu","e:🍒","kẹp quả anh đào"],"mon":{"ten":"súp ngô","e":"🥣","nl":["ngo","trung","ga"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}},{"do":["phu","e:💐","bó hoa"],"mon":{"ten":"bánh kếp chuối","e":"🥞","nl":["bot","chuoi","trung","sua"],"lam":[["🥄","Khuấy đều nào! Con chạm vào bát nhiều lần nhé!"],["🍳","Rán vàng nào! Con chạm vào chảo nhé!"]]}},{"do":["mau","#2E8B57","xanh rêu"],"mon":{"ten":"sinh tố kiwi","e":"🥝","nl":["kiwi","chuoi","sua"],"lam":[["🌀","Xay thật nhuyễn nào! Con chạm vào máy xay nhé!"]]}},{"do":["mu","e:🌙","kẹp mặt trăng"],"mon":{"ten":"cá chiên giòn","e":"🐟","nl":["ca","bot","trung"],"lam":[["🍳","Rán vàng nào! Con chạm vào chảo nhé!"]]}},{"do":["phu","e:🏀","quả bóng"],"mon":{"ten":"dâu nhúng sô cô la","e":"🍓","nl":["dau","socola"],"lam":[["🥄","Khuấy đều nào! Con chạm vào bát nhiều lần nhé!"],["❄️","Cho vào tủ lạnh nhé! Con chạm vào tủ nhé!"]]}},{"do":["hoa","e:🎈","áo bóng bay"],"mon":{"ten":"nước dừa","e":"🥥","nl":["duaxiem","da"],"lam":[["🔪","Cắt thật khéo nào! Con chạm nhiều lần nhé!"]]}},{"do":["mau","#FFC0CB","hồng phấn"],"mon":{"ten":"bánh mochi","e":"🍡","nl":["gao","duong","dau"],"lam":[["✋","Nhào bột nào! Con chạm nhiều lần nhé!"]]}},{"do":["mu","e:🏵️","hoa cài tóc"],"mon":{"ten":"salad trái cây sữa chua","e":"🥗","nl":["xoai","dau","kiwi","suachua"],"lam":[["🥄","Trộn đều nào! Con chạm vào bát nhiều lần nhé!"]]}},{"do":["phu","e:🧺","giỏ hoa quả"],"mon":{"ten":"bánh pizza rau củ","e":"🍕","nl":["bot","cachua","phomai","bongcai"],"lam":[["✋","Nhào bột nào! Con chạm nhiều lần nhé!"],["🔥","Cho vào lò nướng! Con chạm vào lò nhé!"]]}},{"do":["hoa","e:🐞","áo bọ rùa"],"mon":{"ten":"canh bí đỏ","e":"🍲","nl":["bido","thit","hanh"],"lam":[["♨️","Nấu chín nào! Con chạm vào nồi nhé!"]]}}],"canh":[{"ten":"Vườn kẹo","troi":["#BFE3F7","#FFD6E5"],"cot":"#FF8FB1","soc":"#FFFFFF","vat":"🍬","vten":"viên kẹo","kieu":"may","chu":"#3B2A20"},{"ten":"Bầu trời đêm","troi":["#1E2A5A","#5B4B8A"],"cot":"#8E7CC3","soc":"#C9B8F5","vat":"🌙","vten":"mặt trăng","kieu":"sao","chu":"#FFFFFF"},{"ten":"Biển xanh","troi":["#B8F0FA","#3FB6D8"],"cot":"#E9B872","soc":"#C98E4E","vat":"🐚","vten":"vỏ sò","kieu":"bong","chu":"#16405A"},{"ten":"Rừng xanh","troi":["#D8F7CF","#86CE86"],"cot":"#8B5A2B","soc":"#A97142","vat":"🍃","vten":"chiếc lá","kieu":"may","chu":"#2B3A20"},{"ten":"Hoàng hôn","troi":["#FFE0A8","#FF8C69"],"cot":"#C56CF0","soc":"#E6B3FF","vat":"🍊","vten":"quả cam","kieu":"may","chu":"#4A2010"},{"ten":"Xứ tuyết","troi":["#EEF7FF","#B9D7F0"],"cot":"#7FB3E6","soc":"#FFFFFF","vat":"❄️","vten":"bông tuyết","kieu":"tuyet","chu":"#1E3A5A"},{"ten":"Vũ trụ","troi":["#0B0F2E","#3B1E5A"],"cot":"#5ED3F3","soc":"#B8F1FF","vat":"🪐","vten":"hành tinh","kieu":"sao","chu":"#FFFFFF"},{"ten":"Vườn hoa","troi":["#FFF6CC","#FFC1E3"],"cot":"#7BC86C","soc":"#B5E8A8","vat":"🌸","vten":"bông hoa","kieu":"may","chu":"#3B2A20"}],"nl":{"xoai":["🥭","quả xoài"],"duaxiem":["🥥","quả dừa"],"hanh":["🧅","củ hành"],"khoaitay":["🥔","củ khoai tây"],"muoi":["🧂","muối"],"ngo":["🌽","bắp ngô"],"bosua":["🧈","bơ"],"suachua":["🍶","sữa chua"],"chanh":["🍋","quả chanh"],"mi":["🍝","sợi mì"],"bido":["🎃","quả bí đỏ"],"qbo":["🥑","quả bơ"],"tom":["🦐","con tôm"],"dualeo":["🥒","quả dưa chuột"],"xucxich":["🌭","xúc xích"],"dauxanh":["🫘","đậu xanh"],"thit":["🥩","thịt"],"bongcai":["🥦","bông cải xanh"],"tra":["🍵","trà"],"toi":["🧄","tỏi"],"gac":["🍒","quả gấc"],"khoailang":["🍠","củ khoai lang"],"kiwi":["🥝","quả kiwi"]}};
+const ngayThu=()=>{const[y,m,d]=ND.bat.split('-').map(Number),a=new Date(y,m-1,d),b=new Date();b.setHours(0,0,0,0);return Math.round((b-a)/864e5)};
+const soNgayMo=()=>Math.min(ND.ngay.length,Math.max(0,ngayThu()+1));
+const homNayND=()=>{const i=ngayThu();return i>=0&&i<ND.ngay.length?ND.ngay[i]:null};
+const canhNay=()=>ND.canh[((ngayThu()%ND.canh.length)+ND.canh.length)%ND.canh.length];
+const DOMOI={};
+/* ---------- THỜI TRANG ---------- */
+const MAUAO=[['#FFC9D6','hồng nhạt'],['#FF6F91','hồng đậm'],['#E8414A','đỏ'],['#FF9F1C','cam'],['#FFD23F','vàng'],['#3DBB5C','xanh lá'],['#9BD0F5','xanh da trời'],['#3B82F6','xanh dương'],['#C9A7F0','tím'],['#FFFFFF','trắng'],['#2B2B3A','đen'],['#E6D8C3','màu be']];
+const LOAI=[['ao','👕','Áo'],['hoa','🎨','Hoa văn áo'],['duoi','👗','Quần váy'],['mauduoi','🖍️','Màu quần váy'],['mu','👒','Mũ'],['kinh','👓','Kính'],['giay','👟','Giày'],['phu','🎀','Đồ cầm tay']];
+const DO={
+ ao:MAUAO.map(([v,t])=>[v,'',`áo màu ${t}`]),
+ hoa:[['tron','⬜','áo trơn'],['cham','⚪','áo chấm bi'],['soc','〰️','áo kẻ sọc'],['sao','⭐','áo ngôi sao'],['tim','💖','áo trái tim']],
+ duoi:[['quan','👖','quần dài'],['vay','👗','váy ngắn'],['short','🩳','quần soóc'],['vayxoe','💃','váy xòe'],['vaydai','👘','váy dài']],
+ mauduoi:MAUAO.map(([v,t])=>[v,'',`màu ${t}`]),
+ mu:[['','🚫','không đội mũ'],['no','🎀','nơ xinh'],['tai','🐱','tai mèo'],['vuong','👑','vương miện'],['len','🧶','mũ len'],['noel','🎅','mũ Noel'],['coi','👒','mũ cói']],
+ kinh:[['','🚫','không đeo kính'],['tron','👓','kính tròn'],['tim','💗','kính trái tim'],['ram','🕶️','kính râm']],
+ giay:MAUAO.map(([v,t])=>[v,'',`giày màu ${t}`]),
+ phu:[['','🚫','không cầm gì'],['bong','🎈','bóng bay'],['tui','👜','túi xách'],['gau','🧸','gấu bông'],['dua','🪄','đũa phép']],
+};
+ND.ngay.forEach((n,i)=>{const[l,v,t]=n.do;if(l=='mau'){DO.ao.push([v,'',`áo màu ${t}`]);DO.mauduoi.push([v,'',`màu ${t}`]);DO.giay.push([v,'',`giày màu ${t}`]);['ao','mauduoi','giay'].forEach(k=>DOMOI[k+':'+v]=i)}
+ else{DO[l=='hoa'?'hoa':l].push([v,v.slice(2),t]);DOMOI[(l=='hoa'?'hoa':l)+':'+v]=i}});
+const loaiMoi=l=>l=='mau'?'ao':l;
+// thứ tự mở khóa: lúc đầu có sẵn một ít, mỗi lần vượt thử thách mở thêm 2 món
+const MO_DO=(()=>{const goc=['ao:#FFC9D6','ao:#E8414A','ao:#9BD0F5','ao:#FFD23F','hoa:tron','hoa:cham','duoi:quan','duoi:vay','mauduoi:#FFC9D6','mauduoi:#3B82F6','mauduoi:#2B2B3A','mu:','mu:no','kinh:','phu:','giay:#2B2B3A','giay:#E8414A'];
+ const tat=[];for(const[k,ds]of Object.entries(DO))for(const[v]of ds)tat.push(k+':'+v);
+ const xen=['mu:vuong','duoi:vayxoe','kinh:tim','phu:bong','hoa:sao','mu:tai','ao:#C9A7F0','giay:#FFC9D6','phu:gau','mu:noel','duoi:short','kinh:tron','hoa:soc','ao:#3DBB5C','phu:dua','mu:len','duoi:vaydai','kinh:ram','hoa:tim','mu:coi','phu:tui'];
+ const ds=[...goc,...xen.filter(x=>!goc.includes(x))];for(const x of tat)if(!ds.includes(x))ds.push(x);return ds})();
+const soMo=()=>17+2*(S.cap||0);
+const daMoDo=(k,v)=>{const j=DOMOI[k+':'+v];return j!=null?j<soNgayMo():MO_DO.indexOf(k+':'+v)<soMo()};
+const doChuaToi=(k,v)=>{const j=DOMOI[k+':'+v];return j!=null&&j>=soNgayMo()};const doMoiNay=(k,v)=>DOMOI[k+':'+v]===ngayThu();
+const ttCua=k=>{S.tt=S.tt||{};return S.tt[k]||(S.tt[k]={})};
+const ttVe=k=>{const t=ttCua(k);const o={full:1};if(t.ao)o.ao=t.ao;if(t.hoa&&t.hoa!='tron')o.hoa=t.hoa;if(t.duoi||t.mauduoi){const mac={be:['vayxoe','#FFC9D6'],chi:['quan','#C8CBD2'],me:['vaydai','#2B2B3A'],bo:['quan','#4A5568'],co:['vay','#8E6CCF'],chu:['quan','#1F1B3A'],cau:['quan','#2B3A55'],mo:['vay','#7FB3E8']}[k];o.duoi={kieu:t.duoi||mac[0],mau:t.mauduoi||mac[1]}}if(t.mu)o.mu=t.mu;if(t.kinh)o.kinh=t.kinh;if(t.giay)o.giay=t.giay;if(t.phu)o.phu=t.phu;return CHIBI(k,o)};
+const tenAi=k=>GT?(k=='chi'?S.ten:k=='be'?'Em Tuệ Minh':tenNg(k)):(k=='be'?S.ten:tenNg(k));
+const DS_TT=()=>GT?['chi','be','bo','me','co','chu','cau','mo']:['be','bo','me','chi','co','chu','cau','mo'];
+Object.assign(M,{
+ khu:()=>`${dauTrang('Khu vui chơi')}<div class="chao" style="margin-bottom:14px"><div class="hinhsvg">${MEO}</div><div class="boi">${conGio()>0?`Con còn <b id="dongho">⏱ ${dongHo()}</b> để chơi!`:`Con có ${S.ve||0} vé chơi 🎟️`}</div></div>
+ ${conGio()>0?`<div class="luoi"><button class="o" data-a="vaochoi" data-v="thoitrang"><span class="hinh">👗</span>Thời trang</button><button class="o" data-a="vaochoi" data-v="nauan"><span class="hinh">🍳</span>Nấu ăn</button><button class="o" data-a="vaochoi" data-v="bay"><span class="hinh">🐱</span>Mèo bay</button><button class="o" data-a="vaochoi" data-v="nhakhoa"><span class="hinh">🦷</span>Nha khoa</button></div>`
+ :S.khoaChoi?`<p class="boi" style="text-align:center;font-size:24px">🔒 Bố mẹ đang tạm khóa khu vui chơi.</p>`:conPhep()<=0?`<p class="boi" style="text-align:center;font-size:24px">🌙 Hôm nay con chơi đủ rồi. Mai chơi tiếp nhé!</p>`:`<div class="nut2"><button data-a="dungve" ${S.ve?'':'disabled'} style="font-size:34px;padding:16px 40px;background:var(--d);color:#fff">🎟️ ▶</button></div><p class="ghi" style="text-align:center">1 vé = ${S.phut} phút chơi. ${GT?`Học bài trong Gấu Tuyết đúng từ ${Math.round(((docGT().luat||{}).ty||0.7)*100)}% số câu là vượt thử thách.`:`Mỗi bài đúng ngay ${S.can}/6 câu là vượt thử thách.`} Vượt ${S.baiVe||1} bài được 1 vé.${S.choiMax?` Mỗi ngày chơi tối đa ${S.choiMax} phút.`:''}</p>`}`,
+ thoitrang:()=>{const k=V.ai||(GT?'chi':'be'),l=V.loai||'ao',t=ttCua(k);return`${dauChoi('Thời trang')}
+ <div class="ng" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">${DS_TT().map(a=>`<button data-a="ttai" data-v="${a}" aria-pressed="${a==k}" style="padding:4px"><div class="hinhsvg" style="width:70%">${CHIBI(a)}</div><span style="font-size:17px">${esc(tenAi(a))}</span></button>`).join('')}</div>
+ <div style="display:grid;grid-template-columns:minmax(150px,1fr) 1.4fr;gap:12px;align-items:start">
+  <div class="the" style="padding:6px"><div class="hinhsvg moi" style="max-width:260px;margin:0 auto">${ttVe(k)}</div><button data-a="khoe" style="font-size:24px;margin-top:6px">📸 Khoe</button></div>
+  <div><div class="chonnho" style="margin-bottom:10px">${LOAI.map(([v,h,n])=>`<button data-a="ttloai" data-v="${v}" aria-pressed="${v==l}" aria-label="${n}" style="font-size:30px;padding:4px 10px">${h}</button>`).join('')}</div>
+  <div class="bang" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))">${DO[l].map(([v,h,n],i)=>{if(doChuaToi(l,v))return'';const mo=daMoDo(l,v),chon=(t[l]||'')==v,moi=doMoiNay(l,v);return`<button data-a="ttdo" data-v="${i}" aria-label="${n}" style="${h?'':`background:${v}`};${chon?'outline:6px solid var(--d);outline-offset:2px;':''}${mo?'':'opacity:.45'};position:relative">${mo?h:'🔒'}${moi?'<span style="position:absolute;top:-10px;right:-8px;font-size:24px">✨</span>':''}</button>`}).join('')}</div></div>
+ </div>`},
+});
+const LAP2={
+ khu:()=>conGio()>0?doc(`Con chọn trò chơi nhé: Thời trang, Nấu ăn, Mèo bay, hay Phòng khám nha khoa của Mợ Dịu.`):S.khoaChoi?doc(`Bố mẹ đang tạm khóa khu vui chơi. Con học bài nhé!`):conPhep()<=0?doc(`Hôm nay con chơi đủ rồi. Mai con chơi tiếp nhé! Bây giờ con học thêm để dành vé nhé!`):S.ve?doc(`Con có ${S.ve} vé chơi. Chạm vào nút vé để chơi ${S.phut} phút nhé!`):doc(`Con chưa có vé chơi. Con vượt qua ${S.baiVe||1} bài học là được một vé nhé!`),
+ thoitrang:()=>{const n=homNayND();doc(n?`Hôm nay có ${n.do[0]=='mau'?'màu '+n.do[2]:n.do[2]} mới đấy! Con tìm món có ngôi sao lấp lánh nhé!`:`Con chọn người để thay đồ, rồi chọn áo, váy, mũ thật đẹp nhé!`)},
+};
+Object.assign(LAP,LAP2);
+Object.assign(A,{
+ khu:()=>{V={m:'khu'};kiemGio();setTimeout(LAP.khu,200)},
+ dungve:()=>{if(!S.ve||S.khoaChoi||conPhep()<=0){LAP.khu();return 1}const p=Math.min(S.phut,conPhep());S.ve--;S.denGio=Date.now()+p*60000;S.choiNgay={d:homNay(),p:daChoi()+p};luu();ghi('choi',{phut:p,veCon:S.ve});hieu('qua');bung(30);V={m:'khu'};kiemGio();setTimeout(()=>doc(`Hoan hô! Con được chơi ${p} phút. Con chọn trò chơi nhé!`),200)},
+ vaochoi:v=>{if(conGio()<=0){V={m:'khu'};LAP.khu();return}V={m:v,lui:'khu'};if(v=='thoitrang'&&homNayND()&&S.xemMoi!=ngayThu()){V.loai=loaiMoi(homNayND().do[0]);S.xemMoi=ngayThu();luu()}kiemGio();if(v=='nhakhoa'){nkMoi();setTimeout(()=>LAP.nhakhoa(),200)}else if(v=='bay'){V.chang=V.chang||'de';setTimeout(()=>{batDauBayMenu()},50)}else setTimeout(()=>LAP[v]&&LAP[v](),200)},
+ ttai:v=>{V.ai=v;doc(`Thay đồ cho ${tenAi(v)} nào!`)},
+ ttloai:v=>{V.loai=v;const n=LOAI.find(x=>x[0]==v)[2];doc(`Chọn ${n.toLowerCase()}`,'vi',null,'meo')},
+ ttdo:i=>{const l=V.loai||'ao',[v,,n]=DO[l][+i];if(!daMoDo(l,v)){doc('Món này còn khóa. Con học thêm để mở nhé!');return 1}const t=ttCua(V.ai||(GT?'chi':'be'));t[l]=v;luu();hieu('dung');doc(n,'vi',null,'meo')},
+ khoe:()=>{const k=V.ai||(GT?'chi':'be');bung(30);hieu('qua');const t=mot([`Ôi, ${tenAi(k)} mặc đẹp quá!`,`Xinh quá đi! ${S.ten} là nhà thiết kế giỏi nhất!`,`Bộ đồ tuyệt vời! Cả nhà thích lắm!`]);bong(t);doc(t);ghi('thoitrang',{ai:k});return 1},
+});
+
+/* ---------- NẤU ĂN ---------- */
+const NL0={bot:['🌾','bột mì'],trung:['🥚','quả trứng'],sua:['🥛','sữa'],dau:['🍓','quả dâu tây'],chuoi:['🍌','quả chuối'],tao:['🍎','quả táo'],nho:['🍇','chùm nho'],dua:['🍉','miếng dưa hấu'],cam:['🍊','quả cam'],da:['🧊','đá lạnh'],mat:['🍯','mật ong'],cachua:['🍅','quả cà chua'],phomai:['🧀','phô mai'],nam:['🍄','cây nấm'],banhmi:['🍞','bánh mì'],xalach:['🥬','rau xà lách'],duong:['🍬','đường'],socola:['🍫','sô cô la'],ca:['🐟','con cá'],ga:['🍗','thịt gà'],gao:['🍚','cơm'],carot:['🥕','cà rốt']};
+const NL=Object.assign(NL0,ND.nl);
+const MONAN=[
+ {k:'banh',ten:'bánh kem',e:'🎂',nl:['bot','trung','sua','dau'],lam:[['🥄','Khuấy đều nào! Con chạm vào bát thật nhiều lần nhé!'],['🔥','Cho bánh vào lò nướng! Con chạm vào lò nhé!']]},
+ {k:'salad',ten:'salad hoa quả',e:'🥗',nl:['chuoi','tao','nho','dua'],lam:[['🥄','Trộn đều nào! Con chạm vào bát nhiều lần nhé!']]},
+ {k:'nuoccam',ten:'nước cam',e:'🧃',nl:['cam','mat','da'],lam:[['🌀','Xay thật nhuyễn nào! Con chạm vào máy xay nhé!']]},
+ {k:'pizza',ten:'bánh pizza',e:'🍕',nl:['bot','cachua','phomai','nam'],lam:[['✋','Nhào bột nào! Con chạm nhiều lần nhé!'],['🔥','Nướng bánh thôi! Con chạm vào lò nhé!']]},
+ {k:'banhmi',ten:'bánh mì kẹp',e:'🥪',nl:['banhmi','trung','xalach','cachua'],lam:[['🔪','Cắt và kẹp bánh nào! Con chạm nhiều lần nhé!']]},
+ {k:'kem',ten:'kem dâu',e:'🍨',nl:['sua','duong','dau'],lam:[['🥄','Khuấy đều nào!'],['❄️','Cho vào tủ lạnh làm đông nhé! Con chạm vào tủ nhé!']]},
+ {k:'com',ten:'cơm gà',e:'🍛',nl:['gao','ga','carot'],lam:[['🍳','Xào thật thơm nào! Con chạm vào chảo nhiều lần nhé!']]},
+ {k:'socola',ten:'bánh sô cô la',e:'🍰',nl:['bot','trung','socola','sua'],lam:[['🥄','Khuấy đều nào!'],['🔥','Nướng bánh thôi!']]},
+];
+const SOMON_GOC=MONAN.length;
+ND.ngay.forEach((n,i)=>MONAN.push({k:'nd'+i,ten:n.mon.ten,e:n.mon.e,nl:n.mon.nl,lam:n.mon.lam,ngay:i}));
+const soMon=()=>Math.min(SOMON_GOC,2+Math.floor((S.cap||0)/2));
+const monMo=i=>MONAN[i].ngay!=null?MONAN[i].ngay<soNgayMo():i<soMon();
+const thuTuMon=()=>{const nay=MONAN.findIndex(m=>m.ngay===ngayThu()),ds=[];if(nay>=0)ds.push(nay);for(let i=MONAN.length-1;i>=SOMON_GOC;i--)if(i!=nay&&monMo(i))ds.push(i);for(let i=0;i<SOMON_GOC;i++)ds.push(i);return ds};
+Object.assign(M,{
+ nauan:()=>{if(V.mon==null)return`${dauChoi('Nấu ăn')}<div class="luoi" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${thuTuMon().map(i=>{const m=MONAN[i];return`<button class="o ${monMo(i)?'':'khoa'}" data-a="chonmon" data-v="${i}" style="position:relative${m.ngay===ngayThu()?';outline:6px solid #FFD23F;outline-offset:2px':''}">${m.ngay===ngayThu()?'<span style="position:absolute;top:6px;left:10px;font-size:16px;font-weight:800;background:#FFD23F;border-radius:10px;padding:0 8px">✨ Món hôm nay</span>':''}<span class="hinh">${m.e}</span><span style="font-size:21px">${m.ten}</span>${(S.nau||{})[m.k]?`<span class="ghi">đã nấu ${S.nau[m.k]} lần</span>`:''}</button>`}).join('')}</div>`;
+  const m=MONAN[V.mon],b=V.buoc;let giua='';
+  if(b<m.nl.length){giua=`<div class="chon" style="grid-template-columns:repeat(4,1fr)">${V.pa.map((x,i)=>`<button data-a="lay" data-v="${i}" class="${V.saiLay.includes(i)?'sai':''}">${NL[x][0]}</button>`).join('')}</div>`}
+  else if(b<m.nl.length+m.lam.length){const[l]=m.lam[b-m.nl.length];giua=`<div class="nut2"><button data-a="lamviec" style="font-size:110px;padding:10px 40px;border-radius:40px">${l}</button></div><div class="thanh" style="max-width:420px;margin:14px auto"><i style="width:${(V.cham||0)/8*100}%"></i></div>`}
+  else giua=`<div class="nut2"><button data-a="nauxong" style="background:var(--d);color:#fff;font-size:30px">🍽️ Mời cả nhà!</button></div>`;
+  return`${dauChoi('Nấu '+m.ten)}<div class="the moi" style="min-height:220px"><div style="font-size:${b>=m.nl.length+m.lam.length?150:40}px;line-height:1.1">${b>=m.nl.length+m.lam.length?m.e:''}</div>
+  <div style="font-size:70px;line-height:1">🥣</div><div style="font-size:44px;min-height:54px">${V.trongBat.map(x=>NL[x][0]).join(' ')}</div></div>${giua}`},
+});
+Object.assign(LAP,{nauan:()=>{if(V.mon==null){const n=homNayND();return doc(n?`Món của hôm nay là ${n.mon.ten}! Con có muốn nấu không? Chạm vào một món nhé!`:'Hôm nay con nấu món gì? Chạm vào một món nhé!')}const m=MONAN[V.mon],b=V.buoc;
+ if(b<m.nl.length)doc(`Con lấy ${NL[m.nl[b]][1]} cho vào bát nhé!`);else if(b<m.nl.length+m.lam.length)doc(m.lam[b-m.nl.length][1]);else doc(`Xong rồi! Món ${m.ten} thơm ngon quá! Con chạm vào để mời cả nhà nhé!`)}});
+function buocNau(){const m=MONAN[V.mon],b=V.buoc;V.saiLay=[];V.cham=0;if(b<m.nl.length){const dung=m.nl[b],khac=tron(Object.keys(NL).filter(x=>x!=dung&&!m.nl.slice(0,b).includes(x))).slice(0,3);V.pa=tron([dung,...khac])}const mo=V.mon,bb=V.buoc;setTimeout(()=>{if(V.m=='nauan'&&V.mon===mo&&V.buoc===bb)LAP.nauan()},250)}
+Object.assign(A,{
+ chonmon:i=>{if(!monMo(+i)){doc('Món này còn khóa. Con học thêm để mở nhé!');return 1}V.mon=+i;V.buoc=0;V.trongBat=[];buocNau()},
+ lay:i=>{const m=MONAN[V.mon],x=V.pa[+i];if(V.saiLay.includes(+i))return 1;
+  if(x==m.nl[V.buoc]){V.trongBat.push(x);V.buoc++;hieu('dung');bung(8);buocNau()}
+  else{V.saiLay.push(+i);hieu('sai');doc(`Đây là ${NL[x][1]}. Con tìm ${NL[m.nl[V.buoc]][1]} nhé!`)}},
+ lamviec:()=>{V.cham=(V.cham||0)+1;tieng(400+V.cham*60,ac()?AC.currentTime:0,0.15,'triangle',0.2);if(V.cham>=8){V.buoc++;hieu('qua');buocNau()}else{const t=$('.thanh i');if(t)t.style.width=V.cham/8*100+'%';return 1}},
+ nauxong:()=>{const m=MONAN[V.mon];S.nau=S.nau||{};S.nau[m.k]=(S.nau[m.k]||0)+1;luu();ghi('nauan',{mon:m.ten});bung(50);hieu('qua');const t=loi(mot(['Ngon quá! {t} nấu giỏi quá!',`Cả nhà thích món ${m.ten} lắm!`,'Đầu bếp nhí giỏi nhất nhà!']));bong(t);doc(t);V.mon=null},
+});
+
+/* ---------- MÈO BAY ---------- */
+const CHANG={de:{ten:'Dễ',gap:.46,toc:130,trong:900,vo:-330,cach:270},vua:{ten:'Vừa',gap:.38,toc:170,trong:1050,vo:-350,cach:245},kho:{ten:'Khó',gap:.31,toc:215,trong:1200,vo:-370,cach:225}};
+const QUA_CHANG=10;
+let B=null;
+Object.assign(M,{
+ bay:()=>{const by=S.bay||(S.bay={mo:1,de:0,vua:0,kho:0});const ks=['de','vua','kho'];
+  return`${dauChoi('Mèo bay')}<div class="chonnho" style="justify-content:center;margin-bottom:10px">${ks.map((k,i)=>`<button data-a="chang" data-v="${k}" aria-pressed="${V.chang==k}" style="font-size:22px">${i<by.mo?'':'🔒 '}${CHANG[k].ten} ${'⭐'.repeat(i+1)} · ${by[k]||0}</button>`).join('')}</div>
+  <p class="ghi" style="text-align:center;margin:0 0 8px;font-size:20px">${canhNay().vat} Hôm nay: <b>${canhNay().ten}</b> · Huy hiệu: ${Object.values(S.huy||{}).join('')||'chưa có'}</p><div style="position:relative"><canvas id="bay" style="width:100%;height:min(62vh,560px);display:block;border:4px solid var(--ink);border-radius:24px;background:#BFE3F7;touch-action:none"></canvas>
+  <div id="baychu" style="position:absolute;left:0;right:0;top:40%;text-align:center;font-size:30px;font-weight:800;pointer-events:none"></div></div>`},
+});
+Object.assign(LAP,{bay:()=>{const th=canhNay(),co=(S.huy||{})[ngayThu()];doc(`Hôm nay mèo bay ở ${th.ten}! Chặng ${CHANG[V.chang||'de'].ten}. Con chạm vào màn hình để mèo bay lên. Bay qua ${QUA_CHANG} cột là qua chặng${co?'':`, và được huy hiệu ${th.vten} của hôm nay`} nhé!`)}});
+Object.assign(A,{chang:v=>{const by=S.bay||(S.bay={mo:1,de:0,vua:0,kho:0});if(['de','vua','kho'].indexOf(v)>=by.mo){doc('Chặng này còn khóa. Con qua chặng trước nhé!');return 1}V.chang=v;setTimeout(batDauBayMenu,50)}});
+function dungBay(){if(B){cancelAnimationFrame(B.raf);B.dung=1;B=null}}
+function batDauBayMenu(){dungBay();const cv=$('#bay');if(!cv)return;LAP.bay();khoiBay(cv,V.chang||'de')}
+function khoiBay(cv,k){const C=CHANG[k],dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+ const st={raf:0,k,y:H*0.45,v:0,cot:[],diem:0,choi:0,chet:0,t:0,canh:0};B=st;const chu=$('#baychu');chu.style.color=canhNay().chu;chu.textContent='👆 Chạm để bay';
+ const r=Math.max(16,H*0.045),x0=W*0.28,gap=Math.max(r*4.2,H*C.gap),cw=Math.max(54,W*0.09);
+ const them=()=>{const lo=H*0.12+gap/2,hi=H*0.88-gap/2;st.cot.push({x:W+cw,y:lo+Math.random()*(hi-lo),qua:0})};
+ const TH=canhNay(),chamTr=Array.from({length:40},()=>[Math.random(),Math.random(),Math.random()]);
+ const ve2=()=>{g.clearRect(0,0,W,H);const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,TH.troi[0]);sky.addColorStop(1,TH.troi[1]);g.fillStyle=sky;g.fillRect(0,0,W,H);
+  if(TH.kieu=='sao'){g.fillStyle='rgba(255,255,240,.9)';for(const[a,b,c]of chamTr){g.beginPath();g.arc(((a*W-st.t*6)%W+W)%W,b*H*0.9,1+c*2*(0.6+0.4*Math.sin(st.t*3+c*9)),0,7);g.fill()}}
+  else if(TH.kieu=='tuyet'){g.fillStyle='rgba(255,255,255,.95)';for(const[a,b,c]of chamTr){g.beginPath();g.arc(((a*W+Math.sin(st.t+c*6)*20)%W+W)%W,((b*H+st.t*(30+c*40))%H),2+c*3,0,7);g.fill()}}
+  else if(TH.kieu=='bong'){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;for(const[a,b,c]of chamTr.slice(0,22)){g.beginPath();g.arc(a*W,H-((b*H+st.t*(25+c*30))%H),3+c*6,0,7);g.stroke()}}
+  g.fillStyle='rgba(255,255,255,.8)';if(TH.kieu=='may')for(let i=0;i<4;i++){const cx=((i*W/3.2)-(st.t*20)%(W*1.25)+W*1.25)%(W*1.25)-60,cy=H*(0.15+0.12*(i%2));g.beginPath();g.arc(cx,cy,26,0,7);g.arc(cx+28,cy-10,30,0,7);g.arc(cx+58,cy,24,0,7);g.fill()}
+  for(const c of st.cot){for(const[y0,y1]of[[0,c.y-gap/2],[c.y+gap/2,H]]){g.fillStyle=TH.cot;g.strokeStyle='#3B2A20';g.lineWidth=4;const rr=14;g.beginPath();g.roundRect?g.roundRect(c.x,y0-4,cw,y1-y0+8,rr):g.rect(c.x,y0,cw,y1-y0);g.fill();g.stroke();
+   g.save();g.beginPath();g.rect(c.x+3,y0,cw-6,y1-y0);g.clip();g.strokeStyle=TH.soc;g.lineWidth=7;for(let s=y0-cw;s<y1;s+=22){g.beginPath();g.moveTo(c.x,s);g.lineTo(c.x+cw,s+cw*0.6);g.stroke()}g.restore()}
+   if(!c.qua){g.font=`${r*1.2}px system-ui`;g.textAlign='center';g.fillText(TH.vat,c.x+cw/2,c.y+r*0.4)}}
+  // mèo
+  g.save();g.translate(x0,st.y);g.rotate(Math.max(-0.5,Math.min(0.9,st.v/600)));g.lineWidth=3.5;g.strokeStyle='#3B2A20';
+  const vc=Math.sin(st.canh)*0.6;g.fillStyle='#fff';g.beginPath();g.ellipse(-r*0.7,-r*0.2,r*0.7,r*0.35,-0.6+vc,0,7);g.fill();g.stroke();
+  g.fillStyle='#FFD9A8';g.beginPath();g.moveTo(-r*0.8,-r*0.5);g.lineTo(-r*0.6,-r*1.35);g.lineTo(-r*0.1,-r*0.85);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(r*0.8,-r*0.5);g.lineTo(r*0.6,-r*1.35);g.lineTo(r*0.1,-r*0.85);g.closePath();g.fill();g.stroke();
+  g.beginPath();g.arc(0,0,r,0,7);g.fill();g.stroke();g.fillStyle='#3B2A20';g.beginPath();g.arc(-r*0.35,-r*0.1,r*0.14,0,7);g.arc(r*0.35,-r*0.1,r*0.14,0,7);g.fill();
+  g.fillStyle='#FF8FA8';g.beginPath();g.arc(0,r*0.18,r*0.1,0,7);g.fill();g.fillStyle='rgba(255,140,170,.6)';g.beginPath();g.arc(-r*0.6,r*0.25,r*0.16,0,7);g.arc(r*0.6,r*0.25,r*0.16,0,7);g.fill();g.restore();
+  g.fillStyle=TH.chu;g.font=`800 ${Math.round(H*0.08)}px 'Baloo 2',system-ui`;g.textAlign='center';g.fillText(`${st.diem}/${QUA_CHANG}`,W/2,H*0.12)};
+ let truoc=performance.now();
+ const buoc=(n)=>{if(st.dung)return;const dt=Math.min(0.04,(n-truoc)/1000);truoc=n;st.t+=dt;st.canh+=dt*(st.choi?18:6);
+  if(st.choi&&!st.chet){st.v+=C.trong*dt;st.y+=st.v*dt;for(const c of st.cot)c.x-=C.toc*dt;if(!st.cot.length||st.cot[st.cot.length-1].x<W-C.cach)them();st.cot=st.cot.filter(c=>c.x>-cw-10);
+   for(const c of st.cot){if(!c.qua&&c.x+cw<x0-r){c.qua=1;st.diem++;tieng(880,AC?AC.currentTime:0,0.15,'triangle',0.2);if(st.diem==5)doc('Giỏi quá! Năm cột rồi!','vi',null,'meo');if(st.diem>=QUA_CHANG){thang();return}}
+    if(x0+r*0.8>c.x&&x0-r*0.8<c.x+cw&&(st.y-r*0.8<c.y-gap/2||st.y+r*0.8>c.y+gap/2)){thua();break}}
+   if(st.y>H-r||st.y<r){thua()}}
+  else if(!st.choi){st.y=H*0.45+Math.sin(st.t*3)*10}
+  ve2();if(!st.dung)st.raf=requestAnimationFrame(buoc)};
+ const thua=()=>{if(st.chet)return;st.chet=1;hieu('sai');luuDiem();chu.textContent='Ối! Chạm để chơi lại';doc(loi(mot(['Ối! Cố lên, thử lại nào!','Suýt nữa thôi! Con thử lại nhé!','Không sao, bay lại nào!'])))};
+ const thang=()=>{st.chet=1;luuDiem();S.huy=S.huy||{};const moiHuy=!S.huy[ngayThu()];if(moiHuy)S.huy[ngayThu()]=TH.vat;const by=S.bay,ks=['de','vua','kho'],i=ks.indexOf(k);if(by.mo<i+2&&i<2){by.mo=i+2}luu();ghi('bay',{chang:CHANG[k].ten,diem:st.diem,qua:1});hieu('qua');bung(50);
+  chu.textContent='🎉 Qua chặng!'+(moiHuy?' +'+TH.vat:'');doc((moiHuy?`Con được huy hiệu ${TH.vten}! `:'')+(i<2?`Hoan hô! Con qua chặng ${C.ten}! Chặng ${CHANG[ks[i+1]].ten} đã mở rồi!`:'Hoan hô! Con qua chặng khó nhất! Con siêu quá!'));setTimeout(()=>{if(V.m=='bay'){if(i<2)V.chang=ks[i+1];ve();batDauBayMenu()}},3500)};
+ const luuDiem=()=>{const by=S.bay;if(st.diem>(by[k]||0)){by[k]=st.diem;luu()}if(!st.daGhi){st.daGhi=1;ghi('bay',{chang:CHANG[k].ten,diem:st.diem})}};
+ const cham=e=>{e.preventDefault();ac();if(st.chet){if(st.diem>=QUA_CHANG)return;dungBay();khoiBay(cv,k);B.choi=1;B.v=C.vo;$('#baychu').textContent='';return}if(!st.choi){st.choi=1;chu.textContent=''}st.v=C.vo;tieng(620,AC?AC.currentTime:0,0.08,'sine',0.12,900)};
+ cv.onpointerdown=cham;st.raf=requestAnimationFrame(buoc)}
+
+/* ===================== BÁO KẾT QUẢ VỀ GOOGLE SHEET ===================== */
+function ghi(loai,o={}){S.hang=S.hang||[];S.hang.push({t:new Date().toISOString(),loai,...o});if(S.hang.length>3000)S.hang.splice(0,S.hang.length-3000);luu()}
+let dangGui=false;
+async function guiDi(){if(dangGui||!S.link||!(S.hang||[]).length||navigator.onLine===false)return;dangGui=true;const lo=S.hang.slice(0,200);
+ try{await fetch(S.link,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({be:S.ten,ds:lo})});S.hang.splice(0,lo.length);S.guiLuc=new Date().toISOString();luu()}catch(e){}
+ dangGui=false}
+setInterval(guiDi,30000);setTimeout(guiDi,5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.link&&(S.hang||[]).length&&navigator.sendBeacon){const lo=S.hang.slice(0,200);if(navigator.sendBeacon(S.link,new Blob([JSON.stringify({be:S.ten,ds:lo})],{type:'text/plain'}))){S.hang.splice(0,lo.length);S.guiLuc=new Date().toISOString();luu()}}if(document.hidden)dungBay()});
+Object.assign(A,{
+ luulink:()=>{const v=($('#link').value||'').trim();if(v&&!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)){alert('Link chưa đúng. Link phải có dạng https://script.google.com/macros/s/…/exec');return 1}S.link=v;luu();if(v){ghi('thu',{ghichu:'Gửi thử từ iPad'});guiDi().then(()=>{alert('Đã gửi thử. Bố mẹ mở Google Sheet xem có dòng "thu" chưa nhé.');ve()})}return 1},
+ tangve:()=>{S.ve=(S.ve||0)+1;luu();ghi('tangve',{veCon:S.ve})},
+ can:v=>{S.can=+v;luu()},baive:v=>{S.baiVe=+v;luu()},tongmax:v=>{S.tongMax=+v;luu()},chodung:()=>{S.khoaApp=false;S.boQua=homNay();luu()},dungapp:()=>{S.khoaApp=true;luu();V={m:'nha'};ve();kiemNghi();return 1},choimax:v=>{S.choiMax=+v;luu()},phut:v=>{S.phut=+v;luu()},
+});
+
+// Đếm thời gian dùng app: mỗi 15 giây màn hình đang mở thì cộng vào "học" hoặc "chơi"; 5 phút hoặc khi thoát app thì ghi một dòng
+let tgHoc=0,tgChoi=0;
+function ghiTG(){const h=Math.round(tgHoc/60*10)/10,c=Math.round(tgChoi/60*10)/10;if(h+c>0){ghi('tg',{hoc:h,choi:c});tgHoc=tgChoi=0}}
+setInterval(()=>{if(document.hidden||typeof V=='undefined')return;const m=V.m||'';if(/khu|bay|nau|thoi|tt|nhakhoa/.test(m))tgChoi+=15;else if(!/^(nha|dau|bome|chonng)$/.test(m))tgHoc+=15;if(tgHoc+tgChoi>=300)ghiTG()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ghiTG()},true);
+
+// Nhận cài đặt bố mẹ đổi từ app "Meomeo Bố mẹ" (qua cùng link Google Sheet)
+function apCD(c){if(!c||typeof c!='object')return;let doi=false,tang=0;const so=(v,a,b)=>{v=+v;return isFinite(v)&&v>=a&&v<=b};
+ if(c.sua&&c.sua>(S.cdSua||0)){if(so(c.can,1,6))S.can=+c.can;if(so(c.phut,1,60))S.phut=+c.phut;if(so(c.baiVe,1,5))S.baiVe=+c.baiVe;if(so(c.choiMax,0,240))S.choiMax=+c.choiMax;if(so(c.tongMax,0,300))S.tongMax=+c.tongMax;if(c.khoaApp!=null)S.khoaApp=!!c.khoaApp;if(c.choTiep){const n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');if(c.choTiep==k)S.boQua=homNay()}
+  if(c.khoaChoi!=null){S.khoaChoi=!!c.khoaChoi;if(S.khoaChoi)S.denGio=0}S.cdSua=c.sua;doi=true}
+ S.daTang=S.daTang||[];(Array.isArray(c.tang)?c.tang:[]).forEach(t=>{if(t&&t.id&&!S.daTang.includes(t.id)&&Date.now()-t.id<3*86400000){S.daTang.push(t.id);const n=Math.min(Math.max(+t.n||1,1),5);S.ve=(S.ve||0)+n;tang+=n;doi=true}});
+ if(!doi)return;S.daTang=S.daTang.slice(-40);luu();ghi('nhancd',{sua:c.sua||0,veCon:S.ve});
+ kiemNghi();if(V.m=='nha'||V.m=='khu')ve();if(tang&&S.ten)setTimeout(()=>{hieu('qua');doc(`Bố mẹ vừa tặng con ${tang} vé chơi!`)},600)}
+async function layCD(){if(!S.link||navigator.onLine===false||document.hidden)return;try{const r=await fetch(S.link+'?cd=1&t='+Date.now(),{cache:'no-store'});apCD(await r.json())}catch(e){}}
+setInterval(layCD,60000);setTimeout(layCD,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(layCD,1500)});
+
+// Giới hạn dùng app: đếm thời gian mở app mỗi ngày; quá giới hạn hoặc bố mẹ bấm "Dừng app" thì hiện màn nghỉ
+const dungHomNay=()=>S.dung&&S.dung.d==homNay()?S.dung.s:0;
+const phaiNghi=()=>S.khoaApp?'khoa':(S.tongMax&&S.boQua!=homNay()&&dungHomNay()>=S.tongMax*60)?'het':'';
+let daNoiNghi='';
+function kiemNghi(){const ly=phaiNghi(),o=document.getElementById('nghi');
+ if(!ly||V.m=='bome'){if(o){o.remove();daNoiNghi=''}return}
+ if(o&&o.dataset.ly==ly)return;if(o)o.remove();
+ S.denGio=0;clearInterval(hetGioT);const lp=document.getElementById('lop');if(lp)lp.hidden=true;try{dungBay()}catch(e){}try{tatNhac()}catch(e){}luu();
+ const d=document.createElement('div');d.id='nghi';d.dataset.ly=ly;d.style.cssText='position:fixed;inset:0;z-index:998;background:#EAF2FF;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center';
+ const loi=ly=='khoa'?'Bố mẹ cho Meomeo nghỉ một lát rồi. Con đi chơi với bố mẹ nhé!':'Hôm nay con dùng Meomeo đủ rồi. Mắt con cần nghỉ ngơi. Mai mình học tiếp nhé!';
+ d.innerHTML=`<div style="width:min(60vw,320px)">${MEO}</div><p style="font-size:28px;font-weight:700;margin:16px 0 6px">😴 Meomeo đi ngủ rồi</p><p style="font-size:21px;max-width:560px;margin:0 0 20px">${loi}</p><button data-nghi="nghe" style="font-size:30px;border-radius:999px;border:3px solid #333;background:#fff;width:70px;height:70px">🔊</button><button data-nghi="bome" style="margin-top:28px;font-size:16px;border:2px solid #999;border-radius:14px;background:#fff;padding:8px 18px">⚙️ Bố mẹ</button>`;
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-nghi]');if(!b)return;if(b.dataset.nghi=='nghe')doc(loi);else khoaBoMeNgoai()});
+ document.body.appendChild(d);if(daNoiNghi!=ly){daNoiNghi=ly;setTimeout(()=>doc(loi),400)}}
+setInterval(()=>{if(document.hidden)return;S.dung=S.dung&&S.dung.d==homNay()?S.dung:{d:homNay(),s:0};S.dung.s+=15;if(S.dung.s%60==0)luu();kiemNghi()},15000);
+setTimeout(kiemNghi,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(kiemNghi,300)});
+
+/* ---------- PHÒNG KHÁM NHA KHOA (Mợ Dịu làm chủ, Cậu Trưởng làm bảo vệ) ---------- */
+const BN=[['bạn Gấu','🐻'],['bạn Thỏ','🐰'],['bạn Cá Sấu','🐊'],['bạn Sư Tử','🦁'],['bạn Khỉ','🐵'],['bạn Cún','🐶'],['bạn Hà Mã','🦛'],['bạn Hổ','🐯'],['bạn Cáo','🦊'],['bạn Gấu Trúc','🐼'],['bạn Heo','🐷'],['bạn Ếch','🐸']];
+const DC={guong:['🪞','cái gương nha khoa','dùng để soi xem răng có bị sâu, bị bẩn không'],banchai:['🪥','bàn chải đánh răng','dùng để chải cho răng sạch'],kem:['🧴','tuýp kem đánh răng','dùng để bôi lên bàn chải cho răng sạch và thơm'],
+ nuoc:['🥤','cốc nước súc miệng','dùng để súc miệng cho sạch bọt kem'],chi:['🧵','chỉ nha khoa','dùng để lấy thức ăn mắc ở kẽ răng'],den:['🔦','cái đèn soi','dùng để chiếu sáng vào trong miệng'],khau:['😷','khẩu trang','bác sĩ đeo để giữ vệ sinh khi khám']};
+const NK_BUOC=[['guong','Cháu đưa mợ cái gương nha khoa để mợ soi răng nhé!'],['banchai','Răng có vết bẩn rồi! Cháu đưa mợ cái bàn chải nhé!'],['lam'],['nuoc','Sạch rồi! Cháu đưa mợ cốc nước để bạn súc miệng nhé!'],['hoi'],['hoi'],['xong']];
+const D_S=[['👍','Đúng'],['👎','Sai']];
+const NK_HOI=[
+ {h:'Ăn kẹo xong rồi đi ngủ luôn, không đánh răng. Như thế đúng hay sai?',pa:D_S,ok:1,vi:'Kẹo dính lại trên răng. Vi khuẩn ăn đường rồi làm răng bị sâu. Ăn kẹo xong phải đánh răng hoặc súc miệng nhé.'},
+ {h:'Mỗi ngày mình nên đánh răng mấy lần?',pa:[['1️⃣','Một lần'],['2️⃣','Hai lần'],['0️⃣','Không cần']],ok:1,vi:'Mình đánh răng hai lần mỗi ngày: buổi sáng khi ngủ dậy và buổi tối trước khi đi ngủ.'},
+ {h:'Món nào tốt cho răng hơn?',pa:[['🥕','Cà rốt'],['🍭','Kẹo mút']],ok:0,vi:'Kẹo mút có nhiều đường, ngậm lâu làm sâu răng. Cà rốt giòn, nhai cà rốt giúp răng sạch và chắc khỏe.'},
+ {h:'Uống sữa giúp răng chắc khỏe. Đúng hay sai?',pa:D_S,ok:0,vi:'Sữa có can xi, giúp răng và xương chắc khỏe đấy.'},
+ {h:'Đánh răng xong mình dùng bàn chải của bạn khác được không?',pa:[['✅','Được'],['❌','Không được']],ok:1,vi:'Bàn chải là đồ dùng riêng. Dùng chung sẽ lây vi khuẩn từ miệng bạn này sang bạn khác.'},
+ {h:'Bao lâu thì mình đi khám răng ở chỗ bác sĩ?',pa:[['📅','Sáu tháng một lần'],['🚫','Không bao giờ']],ok:0,vi:'Đi khám răng sáu tháng một lần để bác sĩ phát hiện sâu răng sớm và chữa kịp.'},
+ {h:'Mình nên chải răng thật mạnh cho nhanh sạch. Đúng hay sai?',pa:D_S,ok:1,vi:'Chải quá mạnh làm đau lợi và mòn răng. Mình chải nhẹ nhàng, xoay tròn từng chiếc răng.'},
+ {h:'Đồ uống nào tốt cho răng nhất?',pa:[['💧','Nước lọc'],['🥤','Nước ngọt có ga']],ok:0,vi:'Nước ngọt có nhiều đường và chất chua làm hại men răng. Nước lọc thì không hại răng chút nào.'},
+ {h:'Lấy móng tay cậy thức ăn mắc ở răng. Đúng hay sai?',pa:D_S,ok:1,vi:'Móng tay có vi khuẩn và có thể làm đau lợi. Mình súc miệng hoặc nhờ bố mẹ dùng chỉ nha khoa nhé.'},
+ {h:'Chiếc bàn chải này lông đã xòe hết rồi. Mình làm gì?',pa:[['🆕','Thay bàn chải mới'],['♻️','Dùng tiếp']],ok:0,vi:'Bàn chải lông xòe không chải sạch được nữa. Khoảng ba tháng mình thay bàn chải mới một lần.'},
+ {h:'Kem đánh răng có nuốt được không?',pa:[['😋','Nuốt được'],['💦','Nhổ ra']],ok:1,vi:'Kem đánh răng không phải để ăn. Chải xong mình nhổ bọt ra và súc miệng nhé. Các bạn nhỏ chỉ cần một chút kem bằng hạt đậu thôi.'},
+ {h:'Răng sữa bị lung lay là vì sao?',pa:[['🦷','Răng mới sắp mọc'],['😱','Răng bị hỏng']],ok:0,vi:'Răng lung lay là chuyện bình thường. Răng sữa sắp rụng để nhường chỗ cho chiếc răng mới mọc lên.'},
+ {h:'Món nào ăn nhiều sẽ dễ bị sâu răng?',pa:[['🍬','Bánh kẹo ngọt'],['🍎','Quả táo']],ok:0,vi:'Bánh kẹo ngọt dính vào răng, vi khuẩn thích đường lắm. Táo thì giòn, nhai giúp răng sạch hơn.'},
+ {h:'Mình đánh răng trong bao lâu?',pa:[['⏱️','Khoảng hai phút'],['⚡','Một giây thôi']],ok:0,vi:'Phải chải khoảng hai phút, đủ lâu thì mới sạch hết các mặt răng, cả mặt trong lẫn mặt ngoài.'},
+ {h:'Dùng răng để cắn mở nắp chai. Đúng hay sai?',pa:D_S,ok:1,vi:'Răng không phải cái kéo hay cái mở nắp. Cắn đồ cứng có thể làm mẻ, gãy răng đấy.'},
+ {h:'Răng bị đau thì mình làm gì?',pa:[['👨‍👩‍👧','Nói với bố mẹ'],['🤐','Giấu đi']],ok:0,vi:'Răng đau là răng đang cần giúp. Mình nói ngay với bố mẹ để đưa đi khám bác sĩ.'},
+ {h:'Ngủ dậy mình làm gì trước khi ăn sáng?',pa:[['🪥','Đánh răng, rửa mặt'],['📺','Xem ti vi']],ok:0,vi:'Ngủ dậy mình đánh răng rửa mặt cho sạch sẽ, thơm tho rồi mới ăn sáng.'},
+ {h:'Ngậm bình sữa trong lúc ngủ có tốt cho răng không?',pa:[['👍','Tốt'],['👎','Không tốt']],ok:1,vi:'Sữa đọng lại trên răng cả đêm làm răng dễ bị sâu. Uống sữa xong mình súc miệng rồi mới đi ngủ.'},
+ {h:'Hai bạn này ai đang chải răng đúng cách?',pa:[['🔄','Chải xoay tròn nhẹ nhàng'],['↔️','Chà thật mạnh qua lại']],ok:0,vi:'Chà mạnh qua lại dễ làm đau lợi. Chải nhẹ, xoay tròn từng nhóm răng là đúng nhất.'},
+ {h:'Bác sĩ nha khoa chữa cho phần nào của cơ thể?',pa:[['🦷','Răng miệng'],['👁️','Đôi mắt']],ok:0,vi:'Bác sĩ nha khoa như Mợ Dịu chữa răng miệng. Chữa mắt là bác sĩ nhãn khoa.'},
+ {h:'Ăn xong mà không có bàn chải thì mình làm gì?',pa:[['💧','Súc miệng bằng nước'],['🙈','Kệ thôi']],ok:0,vi:'Súc miệng bằng nước giúp trôi bớt thức ăn còn trên răng. Về nhà mình đánh răng sau nhé.'},
+ {h:'Một chiếc răng đen, có lỗ nhỏ là răng gì?',pa:[['🕳️','Răng bị sâu'],['✨','Răng khỏe']],ok:0,vi:'Răng có lỗ đen là răng bị sâu. Phải đi bác sĩ để hàn lại, không thì sẽ đau.'},
+ {h:'Rau xanh và hoa quả có tốt cho răng không?',pa:[['👍','Có'],['👎','Không']],ok:0,vi:'Rau và hoa quả có nhiều vitamin, giúp lợi khỏe và răng chắc.'},
+ {h:'Cười thật tươi khoe răng trắng có vui không?',pa:[['😁','Vui lắm'],['😢','Không vui']],ok:0,vi:'Răng sạch thì cười thật tươi, ai cũng thích. Chăm đánh răng để luôn cười xinh nhé!'},
+ {h:'Bàn chải đánh răng của em bé nên có lông thế nào?',pa:[['🪶','Lông mềm'],['🪨','Lông thật cứng']],ok:0,vi:'Lợi của các bạn nhỏ còn non. Lông bàn chải mềm sẽ chải sạch mà không làm đau lợi.'},
+ {h:'Đánh răng xong rồi lại ăn bánh trước khi ngủ. Đúng hay sai?',pa:D_S,ok:1,vi:'Đánh răng xong là răng đã sạch để đi ngủ. Ăn tiếp thì thức ăn lại dính vào răng suốt đêm.'},
+];
+const NK_TIEP=[['Hôm nay Cậu Trưởng đứng gác cửa giúp Mợ Dịu đây! Có {b} đến khám răng. Cháu vào giúp mợ nhé!','Xin chào! Hôm nay cậu làm bảo vệ phòng khám một lúc. {b} đang chờ cháu ở trong kia!','Ô la la! {b} bị đau răng, chạy đến phòng khám rồi! Cháu vào làm trợ lý cho Mợ Dịu nhé!']];
+function nkMoi(){const bn=mot(BN),sau=tron([0,1,2,3,4,5,6,7,8,9,10,11]).slice(0,4);V={m:'nhakhoa',lui:'khu',bn,b:-1,ban:Object.fromEntries(sau.map(x=>[x,3])),hoi:tron(NK_HOI.slice()).slice(0,2),dung:0,tong:0,da:[],noi:''}}
+const nkNoi=(t,ai='mo',cb)=>{V.noi=t;V.ai=ai;const b=$('#nkboi');if(b)b.textContent=t;doc(t,'vi',cb,ai)};
+function nkMieng(){const tr=[0,1,2,3,4,5],du=[6,7,8,9,10,11],w=34,g=4,x0=200-(6*w+5*g)/2;
+ const rang=(i,x,y)=>{const b=V.ban[i]||0;return`<g data-a="nkrang" data-v="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="44" rx="12" fill="#fff" stroke="#3B2A20" stroke-width="3"/>${b?`<circle cx="${x+w/2}" cy="${y+22}" r="${6+b*2.5}" fill="#8B5A2B" opacity="${0.25+b*0.22}" stroke="none"/>`:(V.b>=2?`<text x="${x+w/2}" y="${y+28}" font-size="16" text-anchor="middle">✨</text>`:'')}</g>`};
+ return`<svg viewBox="0 0 400 220" style="width:100%;max-width:520px;display:block;margin:0 auto"><ellipse cx="200" cy="112" rx="190" ry="104" fill="#E8505B" stroke="#3B2A20" stroke-width="5"/><ellipse cx="200" cy="150" rx="110" ry="40" fill="#FF8FA3" stroke="none"/>
+  ${tr.map((i,j)=>rang(i,x0+j*(w+g),22)).join('')}${du.map((i,j)=>rang(i,x0+j*(w+g),150)).join('')}</svg>`}
+Object.assign(M,{nhakhoa:()=>{const st=NK_BUOC[V.b]||['cua'],ai=V.b<0?'caubv':'mo';let giua='';
+ if(V.b<0)giua=`<div class="nut2"><button data-a="nkvao" style="font-size:30px">🚪 Vào phòng khám</button></div>`;
+ else if(st[0]=='lam')giua=`<p class="boi" style="text-align:center;margin:0 0 6px">🪥 Chạm vào chiếc răng bẩn để chải sạch!</p>`;
+ else if(st[0]=='hoi'){const q=V.cau;giua=`<div class="chon" style="grid-template-columns:repeat(${q.pa.length},1fr)">${q.pa.map(([e,t],i)=>`<button data-a="nktl" data-v="${i}" class="${V.da.includes(i)?(i==q.ok?'dung':'sai'):''}" style="font-size:22px;min-height:140px"><span style="font-size:60px;display:block">${e}</span>${esc(t)}</button>`).join('')}</div>`}
+ else if(st[0]=='xong')giua=`<div class="nut2"><button data-a="nkmoi" style="font-size:26px">🐾 Bệnh nhân tiếp theo</button><button data-a="khu" style="font-size:26px">🏠 Về khu vui chơi</button></div>`;
+ else giua=`<div class="chon" style="grid-template-columns:repeat(4,1fr)">${V.pa.map((k,i)=>`<button data-a="nkdc" data-v="${i}" class="${V.da.includes(i)?(k==st[0]?'dung':'sai'):''}" style="font-size:70px;min-height:120px">${DC[k][0]}</button>`).join('')}</div>`;
+ return`${dauChoi('Phòng khám Nha khoa')}
+ <div class="chao" style="margin-bottom:8px"><div class="hinhsvg">${CHIBI(ai)}</div><div class="boi" id="nkboi" style="font-size:22px">${esc(V.noi||'')}</div></div>
+ <div class="the" style="padding:8px;text-align:center"><div style="font-size:64px;line-height:1">${V.bn[1]}${st[0]=='xong'?'😁':''}</div><div style="font-weight:800;font-size:20px">${esc(V.bn[0][0].toUpperCase()+V.bn[0].slice(1))}${V.b<0?' đang chờ ở cửa':''}</div>${V.b>=1&&st[0]!='xong'||st[0]=='xong'?nkMieng():''}</div>${giua}`}});
+function nkBuoc(){V.da=[];const st=NK_BUOC[V.b];
+ if(!st){return}
+ if(st[0]=='lam'){ve();nkNoi(`Cháu cầm bàn chải, chạm vào từng chiếc răng có vết bẩn để chải sạch cho ${V.bn[0]} nhé!`);return}
+ if(st[0]=='hoi'){V.cau=V.hoi.shift();ve();nkNoi('Mợ hỏi cháu nhé: '+V.cau.h);return}
+ if(st[0]=='xong'){V.tong=V.tong||1;S.nhakhoa=(S.nhakhoa||0)+1;luu();ghi('nhakhoa',{bn:V.bn[0],dung:V.dung,tong:V.tong});hieu('qua');bung(60);V.noi=`Xong rồi! Răng ${V.bn[0]} trắng sáng rồi! Cảm ơn trợ lý nhí của mợ!`;ve();
+  docChuoi([[`Xong rồi! Răng ${V.bn[0]} trắng sáng rồi! Cảm ơn trợ lý nhí của mợ!`,'vi','mo'],[`${V.bn[0][0].toUpperCase()+V.bn[0].slice(1)} cười tươi chưa kìa! Cháu đã khám cho ${S.nhakhoa} bệnh nhân rồi đấy. Giỏi quá!`,'vi','mo']]);return}
+ const khac=tron(Object.keys(DC).filter(k=>k!=st[0])).slice(0,3);V.pa=tron([st[0],...khac]);ve();nkNoi(st[1])}
+Object.assign(LAP,{nhakhoa:()=>{if(V.b<0){const t=mot(NK_TIEP[0]).replace(/(^|[.!?] )\{b\}/,(m,a)=>a+V.bn[0][0].toUpperCase()+V.bn[0].slice(1)).replace('{b}',V.bn[0]);nkNoi(t,'cau')}else if(V.noi)nkNoi(V.noi,V.ai)}});
+Object.assign(A,{
+ nkvao:()=>{V.b=0;hieu('pop');nkBuoc()},
+ nkmoi:()=>{if(conGio()<=0){V={m:'khu'};LAP.khu();return}nkMoi();setTimeout(LAP.nhakhoa,200)},
+ nkdc:i=>{const st=NK_BUOC[V.b],k=V.pa[+i];if(V.da.includes(+i))return 1;V.da.push(+i);V.tong++;
+  if(k==st[0]){if(V.da.length==1)V.dung++;hieu('dung');bung(10);const t=loi(mot(NG.mo.khen));nkNoi(t,'mo',()=>{V.b++;nkBuoc()});ve();return 1}
+  hieu('sai');ve();nkNoi(`Đây là ${DC[k][1]}, ${DC[k][2]}. Mợ cần ${DC[st[0]][1]}, ${DC[st[0]][2]}. Cháu tìm lại nhé!`);return 1},
+ nkrang:i=>{if(NK_BUOC[V.b][0]!='lam')return 1;const b=V.ban[+i];if(!b){nkNoi('Răng này sạch rồi! Cháu tìm răng còn vết bẩn nhé!');return 1}
+  V.ban[+i]=b-1;tieng(500+b*80,ac()?AC.currentTime:0,0.12,'triangle',0.2);if(!V.ban[+i]){hieu('dung');bung(6)}
+  const con=Object.values(V.ban).filter(x=>x>0).length;ve();if(!con){nkNoi('Sạch bong kin kít rồi! Giỏi quá!','mo',()=>{V.b++;nkBuoc()})}return 1},
+ nktl:i=>{const q=V.cau;if(V.da.includes(+i)||V.da.includes(q.ok))return 1;V.da.push(+i);V.tong++;
+  if(+i==q.ok){if(V.da.length==1)V.dung++;hieu('dung');bung(12);ve();nkNoi(loi(mot(NG.mo.khen))+' '+(V.da.length==1?'':q.vi),'mo',()=>{V.b++;nkBuoc()});return 1}
+  hieu('sai');ve();nkNoi(`Chưa đúng rồi. ${q.vi} Cháu chọn lại nhé!`);return 1},
+});
+
+function ve(){if(V.m!='bay'&&typeof dungBay=='function')dungBay();app.innerHTML=M[V.m]();if(typeof kiemNghi=='function')kiemNghi();}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(!A[a]&&!M[a])return;ac();demGio();if(a!='tl'&&a!='bome')hieu('pop');
+ const r=A[a]?A[a](b.dataset.v):(V={m:a});if(r!==1){ve();if(a!='tl'&&a!='mic'&&a!='chamd')scrollTo(0,0)}});
+// Android/Chrome: giữ tay sẽ hiện menu trình duyệt, chặn đi để nút Bố mẹ giữ 2 giây hoạt động
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+// Giữ màn hình sáng khi đang mở app (máy tính bảng hay tự tắt màn hình)
+let thucKhoa=null;async function giuSang(){try{if(document.hidden||!('wakeLock'in navigator)||thucKhoa)return;thucKhoa=await navigator.wakeLock.request('screen');thucKhoa.addEventListener('release',()=>{thucKhoa=null})}catch(e){thucKhoa=null}}
+giuSang();document.addEventListener('visibilitychange',()=>{if(!document.hidden)giuSang()});['pointerdown','click'].forEach(k=>document.addEventListener(k,giuSang));
+window.khoaBoMeNgoai=()=>khoaBoMe();
+if(GT){const veGT=()=>{luu();location.href=GT.ve};A.nha=()=>{veGT();return 1};M.nha=()=>{setTimeout(veGT,10);return''};M.dau=M.nha;M.chonng=M.nha}window.__meo={dangO:()=>V.m,S:()=>S,luu:()=>luu(),ve:()=>ve(),datV:v=>{V=v},layCD:()=>layCD(),ketThuc:(...a)=>ketThuc(...a)};
+function khoaBoMe(){if(document.getElementById('khoa'))return;const x=6+Math.floor(Math.random()*4),y=6+Math.floor(Math.random()*4),dap=x*y;
+let ds=[dap,dap+x,dap-y].sort(()=>Math.random()-.5);
+const d=document.createElement('div');d.id='khoa';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:999';
+d.innerHTML=`<div style="background:#fff;border-radius:24px;padding:24px;max-width:420px;width:90%;text-align:center;font-family:inherit"><p style="font-size:20px;margin:0 0 6px">Dành cho bố mẹ</p><p style="font-size:34px;font-weight:700;margin:6px 0 16px">${x} × ${y} = ?</p><div style="display:flex;gap:10px;justify-content:center">${ds.map(n=>`<button data-n="${n}" style="font-size:26px;padding:12px 18px;border-radius:16px;border:3px solid #333;background:#fdf0f5">${n}</button>`).join('')}</div><button data-n="huy" style="margin-top:16px;font-size:18px;padding:8px 20px;border-radius:14px;border:2px solid #999;background:#fff">Đóng</button></div>`;
+d.addEventListener('click',e=>{const n=e.target.dataset&&e.target.dataset.n;if(e.target===d||n==='huy'){d.remove();return}if(!n)return;d.remove();if(+n===dap){hieu('dung');V={m:'bome',lui:'nha'};ve();scrollTo(0,0)}});
+document.body.appendChild(d)}
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){tatNhac();clearTimeout(hen1);clearTimeout(hen2);TTS&&TTS.cancel()}else if(S.nhac&&V.m!='dau')batNhac()});
+const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.createBufferSource();x.buffer=b;x.connect(a.destination);x.start(0)}catch(e){}}if(TTS&&!moKhoa.xong){moKhoa.xong=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='vi-VN';TTS.speak(u)}catch(e){}}};
+['touchend','pointerdown','click'].forEach(k=>document.addEventListener(k,()=>{moKhoa();if(S.nhac&&S.ten&&!choi)batNhac();if(V.m=='nha'&&!moKhoa.chao){moKhoa.chao=1;setTimeout(LAP.nha,300)}},{once:true,capture:true}));
+ap();ve();
+}
+navigator.storage?.persist?.();
+(()=>{const BAN='810d09bc';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+</script>
+</body></html>
