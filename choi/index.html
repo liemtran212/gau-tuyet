@@ -889,7 +889,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)ghiTG()},tr
 
 // Nhận cài đặt bố mẹ đổi từ app "Meomeo Bố mẹ" (qua cùng link Google Sheet)
 function apCD(c){if(!c||typeof c!='object')return;let doi=false,tang=0;const so=(v,a,b)=>{v=+v;return isFinite(v)&&v>=a&&v<=b};
- if(c.sua&&c.sua>(S.cdSua||0)){if(so(c.can,1,6))S.can=+c.can;if(so(c.phut,1,60))S.phut=+c.phut;if(so(c.baiVe,1,5))S.baiVe=+c.baiVe;if(so(c.choiMax,0,240))S.choiMax=+c.choiMax;if(so(c.tongMax,0,300))S.tongMax=+c.tongMax;if(c.khoaApp!=null)S.khoaApp=!!c.khoaApp;if(c.choTiep){const n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');if(c.choTiep==k)S.boQua=homNay()}
+ if(c.sua&&c.sua>(S.cdSua||0)){if(so(c.can,1,6))S.can=+c.can;if(so(c.phut,1,60))S.phut=+c.phut;if(so(c.baiVe,1,5))S.baiVe=+c.baiVe;if(so(c.choiMax,0,240))S.choiMax=+c.choiMax;if(so(c.tongMax,0,300))S.tongMax=+c.tongMax;if(so(c.ltMoi,0,20))S.ltMoi=+c.ltMoi;if(c.ltCong!=null)S.ltCong=!!+c.ltCong;if(c.khoaApp!=null)S.khoaApp=!!c.khoaApp;if(c.choTiep){const n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');if(c.choTiep==k)S.boQua=homNay()}
   if(c.khoaChoi!=null){S.khoaChoi=!!c.khoaChoi;if(S.khoaChoi)S.denGio=0}S.cdSua=c.sua;doi=true}
  S.daTang=S.daTang||[];(Array.isArray(c.tang)?c.tang:[]).forEach(t=>{if(t&&t.id&&!S.daTang.includes(t.id)&&Date.now()-t.id<3*86400000){S.daTang.push(t.id);const n=Math.min(Math.max(+t.n||1,1),5);S.ve=(S.ve||0)+n;tang+=n;doi=true}});
  if(!doi)return;S.daTang=S.daTang.slice(-40);luu();ghi('nhancd',{sua:c.sua||0,veCon:S.ve});
@@ -1140,9 +1140,10 @@ const tenBai=b=>b.c==4?'📖 '+LTD.TR[+b.u[0].slice(6)][0]:b.u.map(u=>DAU[u]?DAU
 const chuoiDV=w=>{const p=tach(w),r=[];if(p.d){r.push([amCua(p.d)]);r.push([p.v.length==1?amCua(p.v):p.v]);r.push([p.g])}else r.push([p.g]);if(p.t)r.push([p.g+' '+DAU[p.t][1].replace('dấu ','')+' '+w.toLowerCase()]);return r};
 function ghiBiet(u){const t=ngN(),a=LT().bt[u]||(LT().bt[u]=[]);if(!a.includes(t)){a.push(t);if(a.length>5)a.shift()}}
 // mở bài: theo thứ tự; mỗi ngày 1 bài mới; sang chặng mới cần biết ≥ 80% đơn vị của chặng trước
+function moiHomNay(){const m=LT().moi;return m&&m.d==ngN()?m.n:(LT().ngayMoi==ngN()?1:0)}
 function moDen(){const x=LT().xong;let i=0;while(i<LTD.B.length&&x[i]!=null)i++;return i}
-function khoaBai(i){const k=moDen();if(i<k)return'';if(i>k)return'Học xong bài trước đã nhé';if(LT().ngayMoi==ngN()&&!S.ltNhieu)return'Mai mới mở bài mới, hôm nay con ôn bài cũ nhé';
- const b=LTD.B[i],tr=LTD.B[i-1];if(tr&&tr.c!=b.c&&b.c<4){const us=LTD.B.filter(x=>x.c==tr.c).flatMap(x=>x.u),bt=us.filter(daBiet).length;if(bt<us.length*0.8)return`Con cần ôn thêm chặng ${tr.c} (đã biết ${bt}/${us.length})`}return''}
+function khoaBai(i){const k=moDen();if(i<k)return'';if(i>k)return'Học xong bài trước đã nhé';const lm=S.ltMoi==null?3:S.ltMoi;if(lm&&moiHomNay()>=lm)return lm==1?'Mai mới mở bài mới, hôm nay con ôn bài cũ nhé':`Hôm nay con học đủ ${lm} bài mới rồi, mai học tiếp nhé`;
+ const b=LTD.B[i],tr=LTD.B[i-1];if(S.ltCong!==false&&tr&&tr.c!=b.c&&b.c<4){const us=LTD.B.filter(x=>x.c==tr.c).flatMap(x=>x.u),bt=us.filter(daBiet).length;if(bt<us.length*0.8)return`Con cần ôn thêm chặng ${tr.c} (đã biết ${bt}/${us.length})`}return''}
 const KHOT=(K,u,n)=>{const ok=LTD.WB.filter(([w])=>docDuoc(w,K)&&coDV(w,u)&&tiengL(w).length==1),kh=LTD.WB.filter(([w])=>docDuoc(w,K)&&!coDV(w,u)&&tiengL(w).length==1);return{ok:tron(ok).slice(0,n),kh:tron(kh)}};
 function cauTim(u,K){const{ok,kh}=KHOT(K,u,1);if(!ok.length||kh.length<2)return null;const pa=tron([ok[0],kh[0],kh[1]]);return{u,pa,ok:pa.indexOf(ok[0])}}
 // tạo các bước của một bài
@@ -1162,7 +1163,7 @@ A.ltmap=()=>{V={m:'ltmap',lui:'tv'};setTimeout(LAP.ltmap,200)};
 A.ltvao=v=>{const i=+v,kh=khoaBai(i);if(kh){doc(kh);return 1}V={m:'lt',lui:'ltmap',b:i,ds:lamBai(i),k:0,dung:0,tong:0,sai:0};setTimeout(LAP.lt,250)};
 const buocNay=()=>V.ds&&V.ds[V.k];
 function ltTiep(){V.k++;V.sai=0;V.chon=null;V.ghep=null;if(V.k>=V.ds.length){ltXong();return}ve();setTimeout(LAP.lt,200)}
-function ltXong(){if(V.b<0){luu();ketThuc(Math.min(6,Math.round(V.dung/Math.max(1,V.tong)*6)),6,'lton','Ôn bài cũ');return}const i=V.b,b=LTD.B[i],x=LT().xong,moi=x[i]==null;x[i]=ngN();if(moi&&i>0)LT().ngayMoi=ngN();if(moi&&i==0)LT().ngayMoi=ngN();
+function ltXong(){if(V.b<0){luu();ketThuc(Math.min(6,Math.round(V.dung/Math.max(1,V.tong)*6)),6,'lton','Ôn bài cũ');return}const i=V.b,b=LTD.B[i],x=LT().xong,moi=x[i]==null;x[i]=ngN();if(moi){const n=moiHomNay()+1;LT().moi={d:ngN(),n};LT().ngayMoi=ngN()}
  const tong=Math.max(1,V.tong),d=V.tong?Math.round(V.dung/tong*6):6;luu();
  ghi('lt',{bai:tenBai(b),chang:b.c,biet:Object.keys(LT().bt).filter(daBiet).length,daHoc:Object.keys(x).length});ketThuc(Math.min(6,d),6,'lt','Bài '+tenBai(b))}
 {const l0=A.lai;A.lai=()=>{if(V.loai=='lton')return A.ltonc();if(V.loai=='lt'){const i=LTD.B.findIndex(b=>'Bài '+tenBai(b)==V.tieude);if(i>=0){V={m:'lt',lui:'ltmap',b:i,ds:lamBai(i),k:0,dung:0,tong:0,sai:0};ve();setTimeout(LAP.lt,250);return 1}}return l0()}}
@@ -1236,6 +1237,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 navigator.storage?.persist?.();
-(()=>{const BAN='d50c2be3';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='e9f4362b';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
