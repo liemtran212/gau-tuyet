@@ -250,12 +250,15 @@ moi:()=>`<h1 style="text-align:center">${esc(GOI.tenApp)}</h1><p style="text-ali
  <div class="the"><label for="ten"><b>Tớ là gấu tuyết ${GOI.linhVat}, béo ú nè. Cậu tên là gì?</b></label><input id="ten" maxlength="20" autocomplete="off" value="${esc(S.ten)}" placeholder="Gõ tên của cậu"></div>
  <div class="the"><b>Cậu thích màu nào?</b><div class="mau" style="margin-top:8px">${Object.entries(MAU).map(([k,v])=>`<button data-a="mau" data-v="${k}" aria-pressed="${S.mau==k}" aria-label="${v[2]}" style="background:${v[0]}"></button>`).join('')}</div></div>
  <button class="to" data-a="batdau">Bắt đầu thôi!</button>`,
-nha:()=>{const n=dem();return`<div class="hang"><h1 class="gian">Chào ${esc(S.ten)}!</h1><button class="ic" data-a="nhac" aria-label="${S.nhac?'Tắt nhạc':'Bật nhạc'}" aria-pressed="${S.nhac}">${sv(S.nhac?'<path d="M36 70V24l40-8v46" fill="none" stroke-width="7"/><circle cx="28" cy="72" r="10" fill="var(--c)" stroke-width="6"/><circle cx="68" cy="64" r="10" fill="var(--c)" stroke-width="6"/>':'<path d="M36 70V24l40-8v46" fill="none" stroke-width="7"/><circle cx="28" cy="72" r="10" fill="#fff" stroke-width="6"/><circle cx="68" cy="64" r="10" fill="#fff" stroke-width="6"/><path d="M14 14l72 72" stroke="#E8505B" stroke-width="8"/>')}</button><button class="ic" data-a="caidat" aria-label="Màu và cài đặt">${sv('<circle cx="50" cy="50" r="30" fill="var(--c)" stroke-width="8"/><circle cx="50" cy="50" r="10" fill="#fff" stroke-width="6"/>')}</button></div>
- <div class="the hang"><div style="width:120px;flex:none">${CAY(n)}</div><div class="gian"><b>Cây thông của ${esc(S.ten)}</b><p style="margin:4px 0">Mỗi câu đúng được treo một quả châu. Đã có <b>${Math.min(n,22)}/22</b> quả.</p>${n>=22?'<b>Cây sáng ngôi sao rồi!</b>':`<small class="nho">Còn ${22-n} quả nữa là sáng ngôi sao.</small>`}</div></div>
-
-${coKhu()?`<button class="to" data-a="khuchoi" style="margin-top:12px;background:#FFF3C4;color:var(--ink)">🎪 Khu vui chơi · 🎟️ ${S.ve||0} vé${(S.denGio||0)>Date.now()?' · đang chơi':''}</button><small class="nho" style="display:block;text-align:center">Học bài đúng từ ${Math.round(luat().ty*100)}% là được vé. Mỗi vé chơi ${luat().phut} phút.</small>`:''}
+nha:()=>{const n=dem(),g=goiY();return`<div class="hang"><h1 class="gian">Chào ${esc(S.ten)}!</h1><button class="ic" data-a="nhac" aria-label="${S.nhac?'Tắt nhạc':'Bật nhạc'}" aria-pressed="${S.nhac}">${sv(S.nhac?'<path d="M36 70V24l40-8v46" fill="none" stroke-width="7"/><circle cx="28" cy="72" r="10" fill="var(--c)" stroke-width="6"/><circle cx="68" cy="64" r="10" fill="var(--c)" stroke-width="6"/>':'<path d="M36 70V24l40-8v46" fill="none" stroke-width="7"/><circle cx="28" cy="72" r="10" fill="#fff" stroke-width="6"/><circle cx="68" cy="64" r="10" fill="#fff" stroke-width="6"/><path d="M14 14l72 72" stroke="#E8505B" stroke-width="8"/>')}</button><button class="ic" data-a="caidat" aria-label="Màu và cài đặt">${sv('<circle cx="50" cy="50" r="30" fill="var(--c)" stroke-width="8"/><circle cx="50" cy="50" r="10" fill="#fff" stroke-width="6"/>')}</button></div>
+ ${window.nvThe?nvThe():''}
+ ${g?`<button class="to" data-a="hoctiep" style="margin:6px 0 2px">▶ Học tiếp: ${esc(g.ten)}</button><small class="nho" style="display:block;text-align:center">${esc(g.ly)}</small>`:''}
  <h2 style="margin-top:14px">Hôm nay học môn gì nào?</h2>
- <div class="luoi mon">${MON.map(([k,t,c])=>`<button data-a="mon" data-v="${k}" style="background:${c}" class="${V.nay==k?'bung':''}">${HMON[k]}<span>${t}</span>${k=='tin'||MONND[k]?'':'<small>Sắp có</small>'}</button>`).join('')}</div>`},
+ <div class="luoi mon">${MON.map(([k,t,c])=>{const td=tienDo(k);return`<button data-a="mon" data-v="${k}" style="background:${c}" class="${V.nay==k?'bung':''}">${HMON[k]}<span>${t}</span><small>${td}</small></button>`}).join('')}</div>
+ <div class="luoi mon" style="margin-top:10px">${coKhu()?`<button data-a="khuchoi" style="background:#FFF3C4"><span style="font-size:58px;line-height:1.1">🎪</span><span>Khu vui chơi</span><small>🎟️ ${S.ve||0} vé${(S.denGio||0)>Date.now()?' · đang chơi':` · mỗi vé ${luat().phut} phút`}</small></button>`:''}
+  <div class="the" style="margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;font-size:18px;font-weight:700;text-align:center"><div style="width:76px">${CAY(n)}</div>Cây thông<small class="nho" style="font-weight:600">${Math.min(n,22)}/22 quả châu${n>=22?' · sáng sao!':''}</small></div></div>
+ ${coKhu()?`<small class="nho" style="display:block;text-align:center;margin-top:8px">Học bài đúng từ ${Math.round(luat().ty*100)}% là được vé vào khu vui chơi.</small>`:''}
+ <div class="luoi" style="margin-top:14px"><button data-a="caidat" style="font-size:19px">⚙️ Cài đặt<br><small class="nho">màu, nhạc, tên</small></button>${coKhu()?`<button data-a="bome" style="font-size:19px">🔒 Bố mẹ<br><small class="nho">luật chơi, vé, báo kết quả</small></button>`:''}</div>`},
 tin:()=>{const n=dem();return`${dau('Môn Tin học')}<p style="margin:4px 0 0"><span class="nhan">${GOI.nhanMon}</span></p>
  ${DC.length||TL.length||TH.length?`<div class="the" style="background:#FFF7E0"><h2>${GOI.dcTen}</h2><p style="margin:0 0 8px">${GOI.dcMoTa}</p><div class="chon">${DC.length?`<button data-a="dcmo">Trắc nghiệm (${DC.length} câu)</button>`:''}${TL.length?`<button data-a="tlmo0">Tự luận (${TL.length} câu)</button>`:''}${TH.length?`<button data-a="thmo">Thực hành (${TH.length} bài)</button>`:''}</div></div>`:''}
  <button class="to do" data-a="thithu">${GOI.tenThi}</button>
@@ -330,6 +333,14 @@ const daDoc=k=>!!(S.daDoc||{})[k];
 const ghiDoc=k=>{S.daDoc=Object.assign({},S.daDoc||{},{[k]:1});luu()};
 let baoT;function bao(t){let k=document.getElementById('khen');if(!k){k=document.createElement('div');k.id='khen';k.setAttribute('role','status');document.body.append(k)}k.innerHTML=`<div>${CANHCUT()}</div><b>${esc(t)}</b>`;k.className='';void k.offsetWidth;k.className='hien';clearTimeout(khenT);khenT=setTimeout(()=>k.className='',4000)}
 const baiChuaDoc=()=>BAIS.filter(b=>!b.them&&!daDoc('b'+b.so)).map(b=>b.so);
+// ===== Tiến độ từng môn và gợi ý học tiếp =====
+const saoCD=(m,i)=>{const d=MONND[m].cd[i],n=d.hoi.filter((_,k)=>S.dung[m+i+'-'+k]).length,t=d.hoi.length;return n>=t?3:n>=t/2?2:n>0?1:0};
+function tienDo(k){if(k=='tin'){const t=BAIS.filter(b=>!b.them),x=t.filter(b=>S.xong[b.so]).length;return`★ ${x}/${t.length} bài`}const M=MONND[k];if(!M)return'Sắp có';const x=M.cd.filter((_,i)=>saoCD(k,i)>=2).length;return`★ ${x}/${M.cd.length} chủ đề`}
+function goiY(){const ds=MON.map(x=>x[0]).filter(k=>k=='tin'||MONND[k]);if(!ds.length)return null;const ngay=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+ for(let j=0;j<ds.length;j++){const k=ds[(ngay+j)%ds.length];
+  if(k=='tin'){const b=BAIS.find(b=>!b.them&&!S.xong[b.so]);if(b)return{ten:`Tin học – Bài ${b.so}`,a:'hoc',v:b.so,ly:'Đọc lý thuyết bài mới rồi làm trò chơi, câu hỏi.'};continue}
+  const M=MONND[k],i=M.cd.findIndex((_,i)=>saoCD(k,i)<2);if(i>=0){const t=MON.find(x=>x[0]==k)[1];return{ten:`${t} – ${M.cd[i].ten}`,a:'cdnho',v:k+'|'+i,ly:daDoc(k+i)?'Đã đọc Ghi nhớ rồi, luyện tiếp cho đủ sao nhé.':'Đọc Ghi nhớ trước, rồi luyện câu hỏi.'}}}
+ return{ten:'Thi thử cho chắc kiến thức',a:'mon',v:'tin',ly:'Cậu đã học hết rồi! Thi thử để ôn lại nhé.'}}
 const ketTC=b=>{if(!V.ghi){V.ghi=1;if(!S.xong[b.so]){S.xong[b.so]=1;luu()}hieu('qua')}return`${dau('Bài '+b.so)}${loi(`Hoàn thành trò chơi! ${V.ok!=null?`Đúng ${V.ok} lần.`:''} Được thêm 2 quả châu.`)}<div style="width:150px;margin:10px auto">${CAY(dem())}</div><button class="to" data-a="hoibai">Trả lời câu hỏi</button>`};
 const ketHoi=()=>{const n=V.ds.filter(q=>q.dung).length;if(V.thi){const d=Math.round(n/V.ds.length*100)/10;if(!V.ghi){V.ghi=1;S.thi.push({d:new Date().toLocaleDateString('vi-VN'),d10:String(d).replace('.',','),...(V.monThi?{mon:V.monThi}:{})});luu();hieu('qua')}
  const sai=V.ds.filter(q=>!q.dung);return`${dau('Kết quả thi thử')}${datVe(n,V.ds.length)}${loi(d>=9?'Xuất sắc! Đi thi chắc chắn được điểm cao.':d>=7?'Giỏi lắm! Ôn thêm mấy câu sai là ổn.':'Cố lên! Học lại các bài có câu sai rồi thi lại nhé.')}<div class="the" style="text-align:center"><div class="chu" style="font-size:72px">${String(d).replace('.',',')}</div><b>điểm, đúng ${n}/${V.ds.length} câu</b></div>
@@ -339,6 +350,8 @@ const dh=()=>{const s=Math.max(0,V.het-Math.floor((Date.now())/1000));return Mat
 const lamDs=qs=>qs.map(q=>({...q,pa:tron([q.ok,...q.sai])}));
 const A={
  khuchoi:()=>{luu();location.href='choi/';return 2},
+ hoctiep:()=>{const g=goiY();if(g)return A[g.a](g.v)},
+ bome:()=>{V={m:'caidat'};const r=A.luatmo();if(r===1)V={m:'nha'}},
  tongmax:v=>{S.tongMax=+v},
  chodunggt:()=>{S.khoaApp=false;S.boQua=new Date().toDateString();S.nghi=false},
  luubaolink:()=>{const u=($('#baolink').value||'').trim();if(!u){S.baoLink='';return}if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){alert('Link chưa đúng. Link phải bắt đầu bằng https://script.google.com/macros/s/ và kết thúc bằng /exec');return 1}S.baoLink=u;ghiGT('thu',{ghichu:'Gửi thử từ Gấu Tuyết'});guiGT();alert('Đã lưu và gửi thử.')},
@@ -547,11 +560,9 @@ const NVDS=['bo','me','co','chu','cau','mo','em'];
 const nvMot=a=>a[Math.random()*a.length|0].replace(/\{t\}/g,S.ten||'con');
 const nvHinh=k=>CHIBI((NV[k]||{}).hinh||k);
 const nvNay=()=>{if(S.nvChon&&NV[S.nvChon])return S.nvChon;const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);return NVDS[d%NVDS.length]};
-// Thẻ người đồng hành trên màn hình chính
-const nhaGoc=M.nha;
-M.nha=()=>{const h=nhaGoc(),k=nvNay(),n=NV[k];if(V.nvLoi==null)V.nvLoi=nvMot(n.chao);
- const the=`<div class="the hang" style="gap:12px;align-items:center;margin-top:12px"><div style="width:96px;flex:none">${nvHinh(k)}</div><div class="gian"><b>${esc(n.ten)}</b> <small class="nho">đồng hành hôm nay</small><p style="margin:4px 0">${esc(V.nvLoi)}</p><button data-a="nvthem" style="padding:6px 12px">💬 Nói thêm</button> <button data-a="nvdoi" style="padding:6px 12px">🔄 Đổi người</button></div></div>`;
- const mk='<h2 style="margin-top:14px">Hôm nay học môn gì nào?</h2>';return h.includes(mk)?h.replace(mk,the+mk):h+the};
+// Người đồng hành trên màn hình chính: gọn như Meomeo (hình + bóng nói)
+window.nvThe=()=>{const k=nvNay(),n=NV[k];if(V.nvLoi==null)V.nvLoi=nvMot(n.chao);
+ return`<div class="hang" style="gap:10px;align-items:center;margin:6px 0"><button data-a="nvdoi" aria-label="Đổi người đồng hành" style="width:96px;flex:none;padding:4px;border-radius:50%">${nvHinh(k)}</button><div class="the gian" style="margin:0;padding:10px 12px"><b>${esc(n.ten)}:</b> ${esc(V.nvLoi)} <button data-a="nvthem" aria-label="Nói thêm" style="min-height:0;padding:2px 10px;font-size:15px;margin-left:4px">💬</button></div></div>`};
 A.nvthem=()=>{const n=NV[nvNay()];V.nvLoi=nvMot(Math.random()<0.5?n.meo:n.chao)};
 A.nvdoi=()=>{const i=NVDS.indexOf(nvNay());S.nvChon=NVDS[(i+1)%NVDS.length];V.nvLoi=null};
 // Khi trả lời đúng: thỉnh thoảng một người trong nhà khen thay cho Tuyết
@@ -565,6 +576,6 @@ window.__dangO=()=>V.m;
 if(!S.ten)V={m:'moi'};S.nhac=false;ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='4c983618';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='67c7d01b';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
