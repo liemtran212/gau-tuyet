@@ -235,6 +235,7 @@ try{const c=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,c);S.qua
 S.v=3;
 // Chế độ Gấu Tuyết: vé, giờ chơi và luật lấy chung từ dữ liệu của app Gấu Tuyết
 const docGT=()=>{try{return JSON.parse(localStorage.getItem(GT.khoa)||'{}')}catch(e){return{}}};
+if(!GT){try{const h=new URLSearchParams(location.hash.slice(1)),u=h.get('bao');if(u&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){S.link=u;history.replaceState(null,'',location.pathname);setTimeout(()=>{try{luu();ghi('thu',{ghichu:'Kết nối Meomeo'});guiDi()}catch(e){}},1500)}}catch(e){}}
 if(GT){const g=docGT(),l=Object.assign({ty:0.7,baiVe:1,phut:10,choiMax:30},g.luat||{});S.ten=g.ten||S.ten||'con';S.cap=g.cap||0;S.ve=g.ve||0;S.denGio=g.denGio||0;S.choiNgay=g.choiNgay;S.baiVe=l.baiVe;S.phut=l.phut;S.choiMax=l.choiMax;S.nguoi=S.nguoi||'bo';S.link=g.baoLink||'';S.khoaApp=false;S.tongMax=0;if(g.khoaApp||g.nghi){setTimeout(()=>{location.href=GT.ve},50)}}
 const luu=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));if(GT){const g=docGT();g.ve=S.ve;g.denGio=S.denGio;g.choiNgay=S.choiNgay;localStorage.setItem(GT.khoa,JSON.stringify(g))}}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -931,6 +932,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 navigator.storage?.persist?.();
-(()=>{const BAN='e7caa7c0';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='7a0518b1';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
