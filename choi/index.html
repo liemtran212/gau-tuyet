@@ -143,7 +143,7 @@ const MEO=`<svg viewBox="0 0 240 220" stroke="#3B2A20" stroke-width="3.5" stroke
  <ellipse cx="84" cy="170" rx="11" ry="9" fill="#FFD9A8"/><ellipse cx="156" cy="170" rx="11" ry="9" fill="#FFD9A8"/>
 </svg>`;
 // Nhân vật chibi cả nhà (vẽ bằng SVG, không dùng ảnh thật). o.full = vẽ toàn thân để thay đồ
-const CHIBI=(k,o={})=>{
+let CHIBI=(k,o={})=>{
  const da='#FFE1CC',vien='#3B2A20',toc='#2A1E1A';
  const mat=(kieu)=>{
   const m=(x)=>`<ellipse cx="${x}" cy="112" rx="10" ry="12" fill="${vien}" stroke="none"/><circle cx="${x+3.5}" cy="107" r="4" fill="#fff" stroke="none"/><circle cx="${x-3}" cy="117" r="1.8" fill="#fff" stroke="none"/>`;
@@ -204,8 +204,9 @@ const CHIBI=(k,o={})=>{
  const okinh=o.kinh||P.kinh;const kinh={tron:`<g fill="#fff" fill-opacity=".2"><circle cx="76" cy="112" r="17"/><circle cx="124" cy="112" r="17"/></g><path d="M93 110 Q100 104 107 110" fill="none"/>`,
   tim:`<g fill="#FF6FA3" fill-opacity=".55"><path d="M76 128 L60 112 Q56 98 68 98 Q74 98 76 104 Q78 98 84 98 Q96 98 92 112 Z"/><path d="M124 128 L108 112 Q104 98 116 98 Q122 98 124 104 Q126 98 132 98 Q144 98 140 112 Z"/></g><path d="M92 108 H108" />`,
   ram:`<g fill="#2A2A3A"><rect x="56" y="100" width="40" height="26" rx="10"/><rect x="104" y="100" width="40" height="26" rx="10"/></g><path d="M96 108 H104"/>`}[okinh]||'';
- const dau=`${P.sau}`, mat2=`<rect x="88" y="150" width="24" height="20" fill="${da}" stroke="none"/><ellipse cx="100" cy="104" rx="68" ry="64" fill="${da}"/><ellipse cx="33" cy="112" rx="8" ry="11" fill="${da}"/><ellipse cx="167" cy="112" rx="8" ry="11" fill="${da}"/>${P.truoc}${mat(P.mat)}${ma}${mieng[P.mieng]}${kinh}${mu}`;
- if(!o.full) return `<svg viewBox="0 0 200 220" stroke="${vien}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${dau}${P.beo?`<path d="M22 220 Q20 158 100 156 Q180 158 178 220 Z" fill="${ao}"/>`:`<path d="M40 220 Q40 168 100 164 Q160 168 160 220 Z" fill="${ao}"/>`}${coDo?hoa:P.them}${mat2}</svg>`;
+ const ban=o.ban?`<g class="c-ban"><text x="182" y="${o.full?226:206}" font-size="40" text-anchor="middle" stroke="none">${o.ban}</text></g>`:'',lap=o.lap?`<g class="c-lap" stroke="none" font-size="22"><text x="18" y="40">✨</text><text x="166" y="30">✨</text><text x="10" y="150">⭐</text></g>`:'',cd=`--cd:-${(Math.random()*5).toFixed(2)}s`;
+ const dau=`${P.sau}`, mat2=`<rect x="88" y="150" width="24" height="20" fill="${da}" stroke="none"/><ellipse cx="100" cy="104" rx="68" ry="64" fill="${da}"/><ellipse cx="33" cy="112" rx="8" ry="11" fill="${da}"/><ellipse cx="167" cy="112" rx="8" ry="11" fill="${da}"/>${P.truoc}<g class="c-mat">${mat(P.mat)}</g>${ma}<g class="c-mieng">${mieng[P.mieng]}</g>${kinh}${mu}${ban}`;
+ if(!o.full) return `<svg class="chibi" style="${cd}" viewBox="0 0 200 220" stroke="${vien}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${lap}<g class="c-dau">${dau}</g>${P.beo?`<path d="M22 220 Q20 158 100 156 Q180 158 178 220 Z" fill="${ao}"/>`:`<path d="M40 220 Q40 168 100 164 Q160 168 160 220 Z" fill="${ao}"/>`}${coDo?hoa:P.them}<g class="c-dau">${mat2}</g></svg>`;
  // toàn thân
  const d=o.duoi||P.duoi, md=d.mau, giay=o.giay||'#3B2A20';
  const duoi={quan:`<path d="M60 232 H140 L138 296 H106 L100 252 L94 296 H62 Z" fill="${md}"/>`,
@@ -218,13 +219,50 @@ const CHIBI=(k,o={})=>{
   bong:`<path d="M166 236 Q176 180 178 120" fill="none" stroke-width="2"/><ellipse cx="178" cy="104" rx="18" ry="22" fill="#FF6F6F"/>`,
   gau:`<text x="172" y="258" font-size="44" text-anchor="middle" stroke="none">🧸</text>`,
   dua:`<path d="M164 240 L186 168" stroke-width="5"/><text x="188" y="172" font-size="30" text-anchor="middle" stroke="none">⭐</text>`}[o.phu]||(String(o.phu||'').startsWith('e:')?`<text x="174" y="262" font-size="42" text-anchor="middle" stroke="none">${o.phu.slice(2)}</text>`:'');
- return `<svg viewBox="0 0 200 320" stroke="${vien}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${dau}
+ return `<svg class="chibi" style="${cd}" viewBox="0 0 200 320" stroke="${vien}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${lap}<g class="c-dau">${dau}</g>
  ${chan}${duoi}
  <path d="M40 200 Q30 220 36 244" stroke="${ao}" stroke-width="16" fill="none"/><path d="M160 200 Q170 220 164 244" stroke="${ao}" stroke-width="16" fill="none"/>
  <circle cx="36" cy="248" r="8" fill="${da}"/><circle cx="164" cy="248" r="8" fill="${da}"/>
  ${P.beo?`<path d="M36 244 Q22 166 100 158 Q178 166 164 244 Z" fill="${ao}"/>`:`<path d="M52 236 Q44 172 100 164 Q156 172 148 236 Z" fill="${ao}"/>`}${coDo?hoa:P.them}
  <ellipse cx="80" cy="304" rx="17" ry="9" fill="${giay}"/><ellipse cx="120" cy="304" rx="17" ry="9" fill="${giay}"/>
- ${mat2}${phu}</svg>`};
+ <g class="c-dau">${mat2}</g>${phu}</svg>`};
+
+/* ===== Nhân vật động và lớn lên cùng con ===== */
+(()=>{if(document.getElementById('ch-css'))return;const st=document.createElement('style');st.id='ch-css';st.textContent=`
+.chibi{animation:ch-tho 3.4s ease-in-out infinite;animation-delay:var(--cd);transform-origin:50% 100%;overflow:visible}
+@keyframes ch-tho{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.5%) scale(1.012,.99)}}
+.chibi .c-dau{animation:ch-lac 6.5s ease-in-out infinite;animation-delay:var(--cd);transform-box:view-box;transform-origin:100px 165px}
+@keyframes ch-lac{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.2deg)}75%{transform:rotate(2.2deg)}}
+.chibi .c-mat{animation:ch-chop 4.8s infinite;animation-delay:var(--cd);transform-box:view-box;transform-origin:100px 112px}
+@keyframes ch-chop{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.chibi .c-ban{animation:ch-nhun 1.6s ease-in-out infinite;animation-delay:var(--cd)}
+@keyframes ch-nhun{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.chibi .c-lap{animation:ch-lap 2s ease-in-out infinite}
+@keyframes ch-lap{0%,100%{opacity:.35}50%{opacity:1}}
+body.c-noi .chibi .c-mieng{animation:ch-noi .22s infinite alternate;transform-box:view-box;transform-origin:100px 136px}
+@keyframes ch-noi{from{transform:scaleY(1)}to{transform:scaleY(1.9)}}
+.chibi.c-vui{animation:ch-nhay .55s ease-out 2!important}
+@keyframes ch-nhay{0%,100%{transform:translateY(0)}40%{transform:translateY(-12%) scale(1.05)}}
+.ll-tim{display:inline-flex;gap:2px;font-size:.85em;vertical-align:middle}.ll-thanh{height:10px;border-radius:6px;background:#eee;overflow:hidden;border:2px solid #3B2A20}.ll-thanh i{display:block;height:100%;background:linear-gradient(90deg,#FF8FB1,#FFB86B)}
+@media (prefers-reduced-motion:reduce){.chibi,.chibi *{animation:none!important}}`;document.head.appendChild(st)})();
+const LL=(()=>{const K=(window.CHE||/gau-tuyet/.test(location.pathname))?'gt-than':'meomeo-than';let D={};try{D=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ const luuD=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+ const MOC=[0,10,30,60,100,150],TEN=['Mới quen','Bạn học','Bạn thân','Thân lắm','Rất thân','Thân nhất'];
+ const DO={bo:['🐶','e:🧢'],me:['🐱','e:👒'],chi:['🐰','no'],co:['🐹','e:🌸'],chu:['🦜',null],cau:['🐼','e:🎓'],mo:['🐻','e:🎀'],em:['🐥','tai'],be:['🐥','tai']};
+ const n=k=>(D[k]||{}).n||0,lv=k=>{let l=0;MOC.forEach((m,i)=>{if(n(k)>=m)l=i});return l};
+ const mua=()=>{const d=new Date(),m=d.getMonth()+1,g=d.getDate();if((m==12&&g>=18)||(m==1&&g<=2))return'noel';if(m==6&&g<=3)return'e:🎈';if(m>=6&&m<=8)return'coi';return''};
+ const doCua=k=>{const l=lv(k),x=DO[k]||['🐥','e:⭐'],o={};if(l>=2)o.ban=x[0];if(l>=3&&x[1])o.mu=x[1];if(l>=4)o.lap=1;if(l>=5)o.mu='vuong';if(!o.mu){const m=mua();if(m)o.mu=m}return o};
+ const moTa=l=>['','⭐ Huy hiệu bạn học','🐾 Thú cưng đi cùng','🎩 Mũ riêng','✨ Ánh sao lấp lánh','👑 Vương miện bạn thân nhất'][l]||'';
+ function the(k){const l=lv(k),a=MOC[l],b=MOC[l+1];return{l,ten:TEN[l],n:n(k),pt:b?Math.round((n(k)-a)/(b-a)*100):100,con:b?b-n(k):0,tiep:b?moTa(l+1):''}}
+ function vui(){document.querySelectorAll('.chibi').forEach(s=>{s.classList.remove('c-vui');void s.getBoundingClientRect();s.classList.add('c-vui');setTimeout(()=>s.classList.remove('c-vui'),1200)})}
+ function mung(k,ten,l,noi){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:998;background:rgba(35,48,74,.55);display:grid;place-items:center;padding:16px';
+  const t=`${ten} thân với ${window.LL_ten?LL_ten():'con'} hơn rồi! Lên cấp ${l}: ${TEN[l]}. Con được mở ${moTa(l).slice(2)}.`;
+  o.innerHTML=`<div style="background:#fff;border:4px solid #3B2A20;border-radius:28px;padding:18px;max-width:420px;width:100%;text-align:center;font-weight:700"><div style="font-size:26px">💗 Thân hơn rồi!</div><div style="width:170px;margin:6px auto">${window.LL_hinh?LL_hinh(k):CHIBI(k)}</div><div style="font-size:20px">${t}</div><button style="margin-top:12px;font-size:22px;padding:10px 26px;border-radius:20px;border:3px solid #3B2A20;background:#FFD86B;font-weight:800">Hoan hô!</button></div>`;
+  document.body.appendChild(o);o.querySelector('button').onclick=()=>o.remove();setTimeout(vui,100);if(noi)noi(t)}
+ function cong(k,ten,noi){if(!k)return;const l0=lv(k);D[k]=D[k]||{n:0};D[k].n++;luuD();const l=lv(k);if(l>l0)setTimeout(()=>mung(k,ten,l,noi),1800)}
+ function nho(k,ten,goi){const c=n(k);if(c<5)return'';const L=[`Hai ${goi} mình đã cùng giải ${c} câu rồi đấy!`,`Nhớ hôm trước ${goi} mình học cùng nhau không? Con giỏi lên nhiều lắm!`,`${ten} thích học với con nhất! Mình đã cùng làm ${c} câu rồi.`];return L[c%L.length]}
+ return{n,lv,the,doCua,cong,vui,nho,TEN,moTa}})();
+{const C0=CHIBI;window.CHIBI0=C0;CHIBI=(k,o={})=>{if(!o||Object.keys(o).length==0){try{o=LL.doCua(k)}catch(e){o={}}}return C0(k,o)}}
 
 const MAU={hong:['#FFD6E5','#E86A92','Hồng'],xanh:['#BFE3F7','#3F8FC0','Xanh dương'],tim:['#E0D7FF','#8A6FD6','Tím'],vang:['#FFF1B8','#D99A00','Vàng'],bac:['#C7EFE3','#2E9C7A','Bạc hà'],dao:['#FFE0CC','#E8794A','Cam đào']};
 /* ===== TRẠNG THÁI (lưu trên máy) ===== */
@@ -966,6 +1004,13 @@ const VIECM=['Bố mẹ cùng con tìm 3 đồ vật trong nhà bắt đầu b�
 {const h0=M.het;M.het=()=>h0()+`<p class="ghi" style="margin-top:14px">👨‍👩‍👧 <b>Gợi ý cho bố mẹ:</b> ${VIECM[ngN()%VIECM.length]}</p>`}
 window.__meo2={chuDen,chuoiM,chamTo,canOnM,batDauOn,A,get S(){return S},get V(){return V}};
 
+/* ===== Nhân vật động, lớn lên cùng bé ===== */
+{const d1=dung;dung=function(lanDau){const r=d1.apply(this,arguments);try{LL.vui();if(lanDau&&!GT&&S.nguoi)LL.cong(S.nguoi,tenNg(S.nguoi),t=>setTimeout(()=>doc(t),400))}catch(e){}return r}}
+{const n0=nhacNho;nhacNho=function(b){try{document.body.classList.toggle('c-noi',!!b)}catch(e){}return n0.apply(this,arguments)}}
+{const l1=LAP.nha;LAP.nha=()=>{const k=S.nguoi,t=k&&LL.nho(k,tenNg(k),{bo:'bố con',me:'mẹ con',chi:'chị em',co:'cô cháu',chu:'chú cháu',cau:'cậu cháu',mo:'mợ cháu'}[k]||'bạn');if(t&&!canOnM()&&Math.random()<0.4){docChuoi([[loi(mot(ngNay().chao))],[t],[loi(ngNay().moi)]]);return}l1()}}
+{const n1=M.nha;M.nha=()=>{const h=n1();if(GT||!S.nguoi)return h;const l=LL.lv(S.nguoi);return h.replace('<div class="boi">',`<div class="boi"><span class="ll-tim" aria-label="Độ thân cấp ${l}">${'💗'.repeat(Math.max(1,l))}</span> `)}}
+{const c1=M.chonng;M.chonng=()=>c1()+`<div class="the" style="margin-top:14px;text-align:left"><b>💗 Con thân với mọi người thế nào</b>${DSNG.map(k=>{const t=LL.the(k);return`<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><div style="width:54px;flex:none">${CHIBI(k)}</div><div style="flex:1"><b>${esc(tenNg(k))}</b> · ${t.ten} ${'💗'.repeat(t.l)}<div class="ll-thanh"><i style="width:${t.pt}%"></i></div><small>${t.tiep?`Còn ${t.con} câu đúng nữa: ${t.tiep}`:'Đã thân nhất rồi!'}</small></div></div>`}).join('')}<p class="ghi" style="margin:8px 0 0">Học với ai thì người đó thân với con hơn, mở thêm thú cưng, mũ và vương miện.</p></div>`}
+
 function ve(){if(V.m!='bay'&&typeof dungBay=='function')dungBay();app.innerHTML=M[V.m]();if(typeof kiemNghi=='function')kiemNghi();}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(!A[a]&&!M[a])return;ac();demGio();if(a!='tl'&&a!='bome')hieu('pop');
  const r=A[a]?A[a](b.dataset.v):(V={m:a});if(r!==1){ve();if(a!='tl'&&a!='mic'&&a!='chamd')scrollTo(0,0)}});
@@ -989,6 +1034,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 navigator.storage?.persist?.();
-(()=>{const BAN='0b325ca8';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='c931ae50';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>

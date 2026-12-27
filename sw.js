@@ -1,4 +1,4 @@
-const K='be-nha-47d6f8fa',F=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
+const K='be-nha-42b2470f',F=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
 const DAU=K.slice(0,K.lastIndexOf('-')+1);
 self.addEventListener('install',e=>e.waitUntil(caches.open(K).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=K&&x.startsWith(DAU)).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
