@@ -514,8 +514,10 @@ khen=function(){if(Math.random()<0.5){const k=Math.random()<0.6?nvNay():NVDS[Mat
 // Lời nhận xét cuối bài
 window.nvKet=(d,t)=>{const k=nvNay(),n=NV[k];return`<div class="the hang" style="gap:10px;align-items:center"><div style="width:70px;flex:none">${nvHinh(k)}</div><p style="margin:0"><b>${esc(n.ten)}:</b> ${esc(d/t>=0.7?nvMot(n.ket):nvMot(n.vien))}</p></div>`};
 
+window.__dangO=()=>V.m;
 if(!S.ten)V={m:'moi'};S.nhac=false;ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.();
+(()=>{const BAN='5c8318ea';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
