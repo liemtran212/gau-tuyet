@@ -1429,6 +1429,38 @@ CE.bat({ai:'em',link:()=>S.link,doi:()=>{try{CE.thuDu(S);ceThuongChung();if(V.m=
 setInterval(()=>{try{CE.thuDu(S);ceThuongChung()}catch(e){}},30000);
 }
 
+/* ===== Sao lưu – khôi phục tiến độ học (dùng chung Gấu Tuyết và Meomeo) =====
+   Tự gửi bản sao lên trang tính "Sao lưu" trong Google Sheet của bố mẹ mỗi ngày một lần (và khi đóng app nếu đã quá 6 giờ).
+   Có thêm cách thủ công: tải file .json về máy và khôi phục từ file. */
+const SL=(()=>{let c=null;
+ const lay=()=>{const o={};c.keys.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)o[k]=v}catch(e){}});return o};
+ const lucK=()=>'sl-luc-'+c.ai,luc=()=>+(localStorage.getItem(lucK())||0);
+ async function gui(){const u=c.link();if(!u||navigator.onLine===false)return false;const du=JSON.stringify(lay());if(du.length>440000)return false;
+  try{await fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({sl:{ai:c.ai,ten:c.ten(),t:Date.now(),du}})});localStorage.setItem(lucK(),Date.now());return true}catch(e){return false}}
+ const tuDong=gio=>{if(Date.now()-luc()>gio*3600e3)gui()};
+ async function tai(){const u=c.link();if(!u)throw new Error('chưa kết nối');const r=await fetch(u+'?sl='+c.ai+'&_='+Date.now());const j=await r.json();if(!j||!j.du)throw new Error('chưa có bản sao lưu');return j}
+ function apDung(du){const o=typeof du=='string'?JSON.parse(du):du;const goc=Storage.prototype.setItem;Object.keys(o).forEach(k=>{if(c.keys.includes(k))goc.call(localStorage,k,o[k])});
+  // chặn app ghi đè dữ liệu cũ trong lúc tải lại trang
+  Storage.prototype.setItem=function(k,v){if(c.keys.includes(k))return;return goc.call(this,k,v)};setTimeout(()=>location.reload(),300)}
+ function xuat(){const b=new Blob([JSON.stringify({ai:c.ai,ten:c.ten(),t:Date.now(),du:JSON.stringify(lay())})],{type:'application/json'}),a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(b);a.download=`${c.tenFile}-sao-luu-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+ function nhapFile(){return new Promise((ok,loi)=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.ai!=c.ai)throw new Error('File này không phải của app này');ok(j)}catch(e){loi(e)}};r.readAsText(f)};i.click()})}
+ const ngayGio=t=>t?new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):'chưa có';
+ function bat(cfg){c=cfg;setTimeout(()=>tuDong(20),8000);setInterval(()=>tuDong(20),3600e3);document.addEventListener('visibilitychange',()=>{if(document.hidden)tuDong(6)})}
+ return{bat,gui,tai,apDung,xuat,nhapFile,luc,ngayGio}})();
+// khung nút dùng chung: trả về HTML, các nút gọi window.SLUI(hành động)
+const slThe=()=>`<div class="the" style="margin-top:12px"><b>💾 Sao lưu tiến độ học</b><p style="margin:6px 0">Lần sao lưu lên Google Sheet gần nhất: <b>${SL.ngayGio(SL.luc())}</b>. App tự sao lưu mỗi ngày khi có mạng.</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button data-a="slgui">☁️ Sao lưu ngay</button><button data-a="sltai">♻️ Khôi phục từ Sheet</button><button data-a="slxuat">📤 Tải file sao lưu</button><button data-a="slnhap">📥 Khôi phục từ file</button></div>
+ <small style="display:block;margin-top:6px;opacity:.75">Dùng khi đổi máy, cài lại app hoặc lỡ xóa dữ liệu. Khôi phục sẽ thay toàn bộ tiến độ trên máy này.</small></div>`;
+const slHanh=(bao)=>({
+ slgui:()=>{SL.gui().then(x=>bao(x?'☁️ Đã gửi bản sao lưu lên Sheet':'Chưa sao lưu được: cần kết nối app Bố mẹ và có mạng'));return 1},
+ sltai:()=>{SL.tai().then(j=>{if(confirm(`Khôi phục bản sao lưu lúc ${SL.ngayGio(j.t)}?\nTiến độ hiện tại trên máy này sẽ bị thay thế.`))SL.apDung(j.du)}).catch(e=>bao('Chưa khôi phục được: '+e.message));return 1},
+ slxuat:()=>{SL.xuat();bao('📤 Đang tải file sao lưu về máy');return 1},
+ slnhap:()=>{SL.nhapFile().then(j=>{if(confirm(`Khôi phục bản sao lưu trong file (lúc ${SL.ngayGio(j.t)})?\nTiến độ hiện tại trên máy này sẽ bị thay thế.`))SL.apDung(j.du)}).catch(e=>bao('File không dùng được: '+e.message));return 1}
+});
+
+if(!GT){SL.bat({ai:'meo',keys:['meomeo-v1','meomeo-than'],link:()=>S.link,ten:()=>S.ten,tenFile:'Meomeo'});Object.assign(A,slHanh(t=>alert(t)));
+ {const b0=M.bome;M.bome=()=>{const h=b0(),k='<label for="ten">Tên của bé</label>',i=h.indexOf(k);return i<0?h+slThe():h.slice(0,i)+slThe()+h.slice(i)}}}
+
 function ve(){if(V.m!='bay'&&typeof dungBay=='function')dungBay();app.innerHTML=M[V.m]();if(typeof kiemNghi=='function')kiemNghi();}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(!A[a]&&!M[a])return;ac();demGio();if(a!='tl'&&a!='bome')hieu('pop');
  const r=A[a]?A[a](b.dataset.v):(V={m:a});if(r!==1){ve();if(a!='tl'&&a!='mic'&&a!='chamd')scrollTo(0,0)}});
@@ -1452,6 +1484,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 navigator.storage?.persist?.();
-(()=>{const BAN='b622975d';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='1fcb51ec';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
