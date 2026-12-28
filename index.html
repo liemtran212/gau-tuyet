@@ -761,10 +761,71 @@ Object.assign(A,{tcds:()=>{V={m:'tcds'}},tcmo:v=>{V={m:'tc',i:+v,b:'doc',k:0,dun
  tctiep:()=>{V.k++;V.chon=null}});
 document.addEventListener('input',e=>{if(e.target&&e.target.id=='tcviet'&&typeof V!='undefined')V.viet=e.target.value});
 
+/* ===== Kênh chị em (dùng chung Gấu Tuyết và Meomeo) =====
+   Trao đổi qua trang tính "Chị em" trong Google Sheet của bố mẹ (link /exec của app Bố mẹ).
+   Hai app mở trên cùng một trình duyệt thì đọc thẳng của nhau (localStorage chung). */
+const CE=(()=>{const LK='chiem-v1',CK=a=>'chiem-cho-'+a;let cfg=null,dang=0;
+ const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const hop=a=>{const m=new Map(rd(LK).map(x=>[x.id,x]));(a||[]).forEach(x=>{if(x&&x.id&&!m.has(x.id))m.set(x.id,x)});const l=[...m.values()].sort((x,y)=>x.t-y.t).slice(-150);if(a&&a.length)wr(LK,l);return l};
+ const ngay=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+ async function day(){const u=cfg&&cfg.link();const c=rd(CK(cfg.ai));if(!u||!c.length)return;try{await fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ce:c})});const ids=new Set(c.map(x=>x.id));wr(CK(cfg.ai),rd(CK(cfg.ai)).filter(x=>!ids.has(x.id)))}catch(e){}}
+ async function tai(){const u=cfg&&cfg.link();if(u&&!dang){dang=1;try{const r=await fetch(u+'?ce=1&_='+Date.now());const j=await r.json();if(j&&j.ds)hop(j.ds)}catch(e){}dang=0}return ds()}
+ const ds=()=>hop();
+ function gui(o){o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);o.tu=cfg.ai;o.t=Date.now();hop([o]);const c=rd(CK(cfg.ai));c.push(o);wr(CK(cfg.ai),c.slice(-40));day();return o}
+ const cho=()=>rd(CK(cfg.ai)).length;
+ // nhiệm vụ chung: mỗi bạn học xong đủ MUC bài trong ngày
+ const MUC=2;
+ const da=(ai,d=ngay())=>ds().some(x=>x.k=='du'&&x.tu==ai&&x.d==d);
+ const thuDu=S=>{const d=ngay();if(!S.ceNgay||S.ceNgay.d!=d)S.ceNgay={d,cap0:S.cap||0};const n=(S.cap||0)-S.ceNgay.cap0;if(n>=MUC&&!da(cfg.ai))gui({k:'du',d,n});return n};
+ function bat(c){cfg=c;day();const lam=()=>tai().then(()=>c.doi&&c.doi());lam();setInterval(()=>{day();lam()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){day();lam()}});addEventListener('storage',e=>{if(e.key==LK&&c.doi)c.doi()})}
+ return{gui,tai,ds,bat,day,cho,ngay,da,thuDu,MUC,co:()=>!!(cfg&&cfg.link())}})();
+
+/* ===== Kênh chị em – phía chị Linh Chi (Gấu Tuyết) ===== */
+const CE_LOI=['Em giỏi quá! Chị thương em!','Cố lên em ơi, chị tin em!','Học xong hai chị em mình chơi nhé!','Em làm bài chị giao nhé!','Chị nhớ em! Ôm em một cái!','Hôm nay em học chăm lắm!'];
+const CE_E=['❤️','⭐','🌸','🐱','🎈','🧸','🌈','🍓'];
+const CE_CV=['a','ă','â','b','c','d','đ','e','ê','g','h','i','k','l','m','n','o','ô','ơ','p','q','r','s','t','u','ư','v','x','y'];
+const ceDs=()=>CE.ds();
+const emMoi=()=>ceDs().filter(x=>x.tu=='em'&&x.t>(S.ceDoc||0)&&(x.k=='loi'||x.k=='xong'));
+const giaoCuoi=()=>ceDs().filter(x=>x.tu=='chi'&&x.k=='giao').pop();
+const xongCua=g=>g&&ceDs().find(x=>x.tu=='em'&&x.k=='xong'&&x.gid==g.id);
+function ceThuong(){const d=CE.ngay();S.ceTh=S.ceTh||{};
+ if(CE.da('chi',d)&&CE.da('em',d)&&S.ceTh.chung!=d){S.ceTh.chung=d;for(let i=0;i<5;i++)congManh();ghiGT('cechung',{d});luu();bao('👭 Hôm nay cả chị và em Tuệ Minh đều học đủ! Chị được thêm 1 mảnh ghép.');bung()}
+ ceDs().filter(x=>x.tu=='em'&&x.k=='xong').forEach(x=>{const g=ceDs().find(y=>y.id==x.gid&&y.tu=='chi');if(!g)return;S.ceTh.gv=S.ceTh.gv||[];if(S.ceTh.gv.includes(x.gid))return;S.ceTh.gv.push(x.gid);S.ceTh.gv=S.ceTh.gv.slice(-30);for(let i=0;i<5;i++)congManh();ghiGT('cegv',{dung:x.dung,tong:x.tong});luu();bao(`👩‍🏫 Em Tuệ Minh làm xong bài chị giao: đúng ${x.dung}/${x.tong}. Cô giáo nhỏ được thêm 1 mảnh ghép!`);bung()})}
+function ceNut(){const n=emMoi().length;return`<button data-a="cevao" style="background:#FFE3EE"><span class="e">👭</span>Em Tuệ Minh${n?` <b style="background:#E8505B;color:#fff;border-radius:12px;padding:0 8px">${n} mới</b>`:''}<small>gửi lời, giao bài cho em</small></button>`}
+M.chiem=()=>{const d=CE.ngay(),c0=(S.ceNgay&&S.ceNgay.d==d)?S.ceNgay.cap0:(S.cap||0),chi=Math.max(0,(S.cap||0)-c0),chiDu=CE.da('chi'),emDu=CE.da('em'),g=giaoCuoi(),xg=xongCua(g),V2=V.ce||(V.ce={tab:'loi',e:'❤️',chu:[],pt:[],a:3,o:'+',b:2});
+ const hop=ceDs().filter(x=>x.k=='loi'||x.k=='xong'||x.k=='giao').slice(-12).reverse();
+ return`${dau('👭 Chị em mình')}
+ ${!CE.co()?`<div class="the" style="background:#FFF3C4">⚠️ App chưa kết nối app Bố mẹ nên lời nhắn chỉ đến được em khi hai app dùng chung một trình duyệt. Nhờ bố mẹ kết nối ở ⚙️ Cài đặt nhé.</div>`:''}
+ <div class="the"><b>🎯 Nhiệm vụ chung hôm nay</b><p style="margin:6px 0">Mỗi bạn học xong ${CE.MUC} bài. Cả hai cùng xong thì mỗi bạn được thêm <b>1 mảnh ghép</b>.</p><p style="margin:0;font-size:18px">Chị: ${chiDu?'✅ xong':`${Math.min(chi,CE.MUC)}/${CE.MUC} bài`} · Em Tuệ Minh: ${emDu?'✅ xong':'chưa xong'}${chiDu&&emDu?' · 🎉':''}</p></div>
+ <div class="luoi" style="grid-template-columns:1fr 1fr;margin:10px 0"><button data-a="cetab" data-v="loi" aria-pressed="${V2.tab=='loi'}">💌 Gửi lời cho em</button><button data-a="cetab" data-v="giao" aria-pressed="${V2.tab=='giao'}">👩‍🏫 Giao bài cho em</button></div>
+ ${V2.tab=='loi'?`<div class="the"><p style="margin:0 0 6px">Chọn hình:</p><div style="display:flex;flex-wrap:wrap;gap:6px">${CE_E.map(e=>`<button data-a="cee" data-v="${e}" aria-pressed="${V2.e==e}" style="font-size:30px;min-width:56px;padding:4px">${e}</button>`).join('')}</div>
+  <p style="margin:10px 0 6px">Chọn câu có sẵn hoặc tự viết (app đọc to cho em nghe vì em chưa biết đọc):</p><div style="display:flex;flex-direction:column;gap:6px">${CE_LOI.map((t,i)=>`<button data-a="ceguisan" data-v="${i}" style="text-align:left">${V2.e} ${esc(t)}</button>`).join('')}</div>
+  <textarea id="celoi" maxlength="120" rows="2" placeholder="Chị tự viết lời cho em…" style="width:100%;font-size:18px;margin-top:8px;padding:8px;border:3px solid var(--ink);border-radius:12px;-webkit-user-select:text;user-select:text"></textarea><button class="to" data-a="ceguiviet" style="width:100%;margin-top:6px">Gửi cho em</button></div>`
+ :`<div class="the">${g&&!xg?`<p style="margin:0 0 8px;background:#FFF3C4;padding:6px 10px;border-radius:10px">Bài đang giao: ${g.loai=='chu'?'chữ '+(g.ds||[]).join(', '):(g.ds||[]).map(p=>p.a+p.o+p.b).join(', ')} – em chưa làm. Giao bài mới sẽ thay bài này.</p>`:''}
+  <div class="luoi" style="grid-template-columns:1fr 1fr;margin-bottom:8px"><button data-a="celoai" data-v="chu" aria-pressed="${V2.loai!='toan'}">🔤 Chữ cái</button><button data-a="celoai" data-v="toan" aria-pressed="${V2.loai=='toan'}">🔢 Phép tính</button></div>
+  ${V2.loai!='toan'?`<p style="margin:0 0 6px">Chọn tối đa 6 chữ em cần ôn (${V2.chu.length}/6):</p><div style="display:flex;flex-wrap:wrap;gap:6px">${CE_CV.map(c=>`<button data-a="cechu" data-v="${c}" aria-pressed="${V2.chu.includes(c)}" style="font-size:26px;min-width:52px;padding:4px">${c}</button>`).join('')}</div>`
+  :`<p style="margin:0 0 6px">Tạo tối đa 5 phép tính, kết quả từ 0 đến 10 (${V2.pt.length}/5):</p><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:26px"><button data-a="cebd" data-v="a-">−</button><b>${V2.a}</b><button data-a="cebd" data-v="a+">+</button><button data-a="cebd" data-v="o">${V2.o}</button><button data-a="cebd" data-v="b-">−</button><b>${V2.b}</b><button data-a="cebd" data-v="b+">+</button><span>= ${V2.o=='+'?V2.a+V2.b:V2.a-V2.b}</span><button data-a="cethem">Thêm</button></div><p style="font-size:22px">${V2.pt.map((p,i)=>`<button data-a="cebo" data-v="${i}" style="font-size:20px">${p.a} ${p.o} ${p.b} ✕</button>`).join(' ')||'<i>chưa có phép tính</i>'}</p>`}
+  <input id="cedan" maxlength="80" placeholder="Lời dặn em (không bắt buộc)" style="width:100%;font-size:18px;margin-top:8px;padding:8px;border:3px solid var(--ink);border-radius:12px;-webkit-user-select:text;user-select:text"><button class="to" data-a="cegiaobai" style="width:100%;margin-top:6px">Giao bài cho em</button></div>`}
+ <div class="the"><b>📬 Thư hai chị em</b>${hop.length?hop.map(x=>`<p style="margin:6px 0">${x.tu=='chi'?'Chị':'Em'} · ${new Date(x.t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}: ${x.k=='loi'?esc((x.e||'')+' '+(x.x||'')):x.k=='giao'?'giao bài '+(x.loai=='chu'?'chữ '+(x.ds||[]).join(', '):(x.ds||[]).map(p=>p.a+p.o+p.b).join(', ')):`✅ làm xong bài chị giao, đúng ${x.dung}/${x.tong}`}</p>`).join(''):'<p>Chưa có thư nào.</p>'}${CE.cho()?`<small class="nho">Còn ${CE.cho()} thư đang chờ gửi.</small>`:''}</div>`};
+Object.assign(A,{
+ cevao:()=>{V={m:'chiem'};const m=emMoi();if(m.length){S.ceDoc=Math.max(...m.map(x=>x.t));luu()}},
+ cetab:v=>{V.ce.tab=v},cee:v=>{V.ce.e=v},celoai:v=>{V.ce.loai=v},
+ ceguisan:v=>{CE.gui({k:'loi',e:V.ce.e,x:CE_LOI[+v]});bao('💌 Đã gửi cho em!')},
+ ceguiviet:()=>{const t=(($('#celoi')||{}).value||'').trim();if(t.length<2){bao('Chị viết lời nhắn trước nhé');return 1}CE.gui({k:'loi',e:V.ce.e,x:t});bao('💌 Đã gửi cho em!')},
+ cechu:v=>{const c=V.ce.chu,i=c.indexOf(v);if(i>=0)c.splice(i,1);else if(c.length<6)c.push(v);else bao('Tối đa 6 chữ thôi nhé')},
+ cebd:v=>{const c=V.ce;if(v=='o')c.o=c.o=='+'?'−':'+';else{const k=v[0],d=v[1]=='+'?1:-1;c[k]=Math.max(0,Math.min(10,c[k]+d))}},
+ cethem:()=>{const c=V.ce,r=c.o=='+'?c.a+c.b:c.a-c.b;if(r<0||r>10){bao('Kết quả phải từ 0 đến 10 nhé');return 1}if(c.pt.length>=5){bao('Tối đa 5 phép tính thôi');return 1}c.pt.push({a:c.a,o:c.o=='+'?'+':'−',b:c.b})},
+ cebo:v=>{V.ce.pt.splice(+v,1)},
+ cegiaobai:()=>{const c=V.ce,toan=c.loai=='toan',ds=toan?c.pt.map(p=>({a:p.a,o:p.o=='−'?'-':'+',b:p.b})):c.chu.slice();if(!ds.length){bao(toan?'Chị thêm phép tính trước nhé':'Chị chọn chữ trước nhé');return 1}const x=(($('#cedan')||{}).value||'').trim();CE.gui({k:'giao',loai:toan?'toan':'chu',ds,x});ghiGT('cegiao',{loai:toan?'toan':'chu',so:ds.length});if(toan)c.pt=[];else c.chu=[];bao('👩‍🏫 Đã giao bài cho em!')}
+});
+{const n0=M.nha;M.nha=()=>{const h=n0(),k='<button data-a="nvds"';const i=h.indexOf(k);return i<0?h:h.slice(0,i)+ceNut()+h.slice(i)}}
+CE.bat({ai:'chi',link:()=>S.baoLink,doi:()=>{try{CE.thuDu(S);ceThuong();if(V.m=='nha'||V.m=='chiem')ve()}catch(e){}}});
+setInterval(()=>{try{CE.thuDu(S);ceThuong()}catch(e){}},30000);
+
 window.__dangO=()=>V.m;
 if(!S.ten)V={m:'moi'};S.nhac=false;ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='1c1005c2';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='374a6dca';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>

@@ -1275,8 +1275,8 @@ const DANG={
   return{k:'chon',de:'',pa:[ve_(a,m[0]),ve_(b,m[1])],ok,doc:!cao,noi:`${cao?'Tháp':'Thanh'} nào ${hoi}?`,giai:`Con so ${cao?'chiều cao':'chiều dài'} nhé. ${cao?'Tháp':'Thanh'} được chọn ${hoi}.`}},
  tach:(n)=>{const a=Math.random()<0.15?mot([0,n]):rI(1,n-1),b=n-a,v=vatT();return{k:'chon',de:`<div class="tmbond"><div class="ca">${soH(n)}${nhomH(n,v[0],'nho')}</div><div class="hai"><div>${soH(a)}${nhomH(a,v[0],'nho')}</div><div>${soH('?')}</div></div></div>`,pa:soPA(b,0,n).map(soH),ok:null,okv:b,noi:`${SO[n]} gồm ${SO[a]} và mấy?`,giai:`${SO[n]} gồm ${SO[a]} và ${SO[b]}. Gộp ${SO[a]} và ${SO[b]} được ${SO[n]}.`}},
  gop:(n)=>{const a=Math.random()<0.15?mot([0,n]):rI(1,n-1),b=n-a,v=vatT();return{k:'chon',de:`<div class="tmbond"><div class="ca">${soH('?')}</div><div class="hai"><div>${soH(a)}${nhomH(a,v[0],'nho')}</div><div>${soH(b)}${nhomH(b,v[0],'nho')}</div></div></div>`,pa:soPA(n,0,10).map(soH),ok:null,okv:n,noi:`Gộp ${SO[a]} và ${SO[b]} được mấy?`,giai:`Gộp ${SO[a]} và ${SO[b]} được ${SO[n]}.`}},
- cong:(mx,co0)=>{let a=rI(co0?0:1,mx-1),b=rI(co0?0:1,mx-a);const v=vatT(),c=a+b;return{k:'chon',de:`<div class="tmcau"><div>${nhomH(a,v[0],'nho')}</div><div style="font-size:50px;font-weight:800">+</div><div class="moi">${nhomH(b,v[0],'nho')}</div></div>${pt(a,'+',b)}`,pa:soPA(c,0,10).map(soH),ok:null,okv:c,noi:`Có ${SO[a]} ${tenVat(v)}. Thêm ${SO[b]} ${tenVat(v)} nữa. Có tất cả mấy ${tenVat(v)}? ${SO[a]} cộng ${SO[b]} bằng mấy?`,giai:`${SO[a]} thêm ${SO[b]} là ${SO[c]}. ${SO[a]} cộng ${SO[b]} bằng ${SO[c]}.${b==0?' Cộng với không thì vẫn giữ nguyên.':''}`}},
- tru:(mx,co0)=>{const a=rI(co0?0:2,mx),b=rI(co0?0:1,a);const v=vatT(),c=a-b;return{k:'chon',de:`<div class="tmcau"><div class="tmnhom nho">${Array.from({length:a},(_,i)=>`<span style="${i>=a-b?'opacity:.3;position:relative':''}">${v[0]}${i>=a-b?'<em class="gach">✕</em>':''}</span>`).join('')||'<i style="font-size:30px;color:#999">trống</i>'}</div></div>${pt(a,'−',b)}`,pa:soPA(c,0,10).map(soH),ok:null,okv:c,noi:`Có ${SO[a]} ${tenVat(v)}. Bớt đi ${SO[b]}. Còn lại mấy ${tenVat(v)}? ${SO[a]} trừ ${SO[b]} bằng mấy?`,giai:`${SO[a]} bớt ${SO[b]} còn ${SO[c]}. ${SO[a]} trừ ${SO[b]} bằng ${SO[c]}.${b==0?' Trừ đi không thì vẫn giữ nguyên.':c==0?' Bớt hết thì còn không.':''}`}}
+ cong:(mx,co0,fa,fb)=>{let a=fa!=null?fa:rI(co0?0:1,mx-1),b=fb!=null?fb:rI(co0?0:1,mx-a);const v=vatT(),c=a+b;return{k:'chon',de:`<div class="tmcau"><div>${nhomH(a,v[0],'nho')}</div><div style="font-size:50px;font-weight:800">+</div><div class="moi">${nhomH(b,v[0],'nho')}</div></div>${pt(a,'+',b)}`,pa:soPA(c,0,10).map(soH),ok:null,okv:c,noi:`Có ${SO[a]} ${tenVat(v)}. Thêm ${SO[b]} ${tenVat(v)} nữa. Có tất cả mấy ${tenVat(v)}? ${SO[a]} cộng ${SO[b]} bằng mấy?`,giai:`${SO[a]} thêm ${SO[b]} là ${SO[c]}. ${SO[a]} cộng ${SO[b]} bằng ${SO[c]}.${b==0?' Cộng với không thì vẫn giữ nguyên.':''}`}},
+ tru:(mx,co0,fa,fb)=>{const a=fa!=null?fa:rI(co0?0:2,mx),b=fb!=null?fb:rI(co0?0:1,a);const v=vatT(),c=a-b;return{k:'chon',de:`<div class="tmcau"><div class="tmnhom nho">${Array.from({length:a},(_,i)=>`<span style="${i>=a-b?'opacity:.3;position:relative':''}">${v[0]}${i>=a-b?'<em class="gach">✕</em>':''}</span>`).join('')||'<i style="font-size:30px;color:#999">trống</i>'}</div></div>${pt(a,'−',b)}`,pa:soPA(c,0,10).map(soH),ok:null,okv:c,noi:`Có ${SO[a]} ${tenVat(v)}. Bớt đi ${SO[b]}. Còn lại mấy ${tenVat(v)}? ${SO[a]} trừ ${SO[b]} bằng mấy?`,giai:`${SO[a]} bớt ${SO[b]} còn ${SO[c]}. ${SO[a]} trừ ${SO[b]} bằng ${SO[c]}.${b==0?' Trừ đi không thì vẫn giữ nguyên.':c==0?' Bớt hết thì còn không.':''}`}}
 };
 
 // ---- giới thiệu (kiểu video: hiện dần, cô kể và đếm) ----
@@ -1340,7 +1340,7 @@ function tmOn(){const cu=Object.keys(TM().xong).map(Number);if(!cu.length)return
 const tmCau=()=>V.ds&&V.ds[V.k];
 const hienSo=t=>t.replace(/(^|[\s,])(không|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)(?=[\s,?.!]|$)/gi,(m,a,w)=>a+SO.indexOf(w.toLowerCase()));
 function tmTiep(){V.k++;V.sai=0;V.chon=null;V.daDem=null;V.an=0;if(V.k>=V.ds.length){tmXong();return}ve();setTimeout(LAP.tm,200)}
-function tmXong(){const tong=Math.max(1,V.tong),d=Math.min(6,Math.round(V.dung/tong*6));if(V.b>=0){const x=TM().xong,moi=x[V.b]==null;x[V.b]=ngT();if(moi)TM().moi={d:ngT(),n:tmMoiHN()+1};ghi('tm',{bai:TMB[V.b].ten,chang:TMB[V.b].c,dung:V.dung,tong:V.tong,daHoc:Object.keys(x).length})}else ghi('tm',{bai:'Ôn Toán',dung:V.dung,tong:V.tong,daHoc:Object.keys(TM().xong).length});
+function tmXong(){const tong=Math.max(1,V.tong),d=Math.min(6,Math.round(V.dung/tong*6));if(V.b==-2){window.ceEmXong&&ceEmXong(V.gid,V.dung,V.tong);luu();ketThuc(d,6,'cegiao','Bài chị Chi giao');V.lui='nha';ve();return}if(V.b>=0){const x=TM().xong,moi=x[V.b]==null;x[V.b]=ngT();if(moi)TM().moi={d:ngT(),n:tmMoiHN()+1};ghi('tm',{bai:TMB[V.b].ten,chang:TMB[V.b].c,dung:V.dung,tong:V.tong,daHoc:Object.keys(x).length})}else ghi('tm',{bai:'Ôn Toán',dung:V.dung,tong:V.tong,daHoc:Object.keys(TM().xong).length});
  luu();const b=V.b;ketThuc(d,6,'tm',b>=0?'Toán: '+TMB[b].ten:'Ôn Toán');V.lui='tmmap';V.tmb=b;ve()}
 {const l0=A.lai;A.lai=()=>{if(V.loai=='tm'){const b=V.tmb;V={m:'tm',lui:'tmmap',b,ds:b>=0?tmBai(b):tmOn(),k:0,dung:0,tong:0,sai:0};ve();setTimeout(LAP.tm,250);return 1}return l0()}}
 const TMCSS=`<style>.tmnhom{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:54px;max-width:380px;margin:0 auto}.tmnhom.nho{font-size:36px;gap:3px;max-width:220px}.tmnhom span,.tmhang span,.tmtach{display:inline-block;animation:tmpop .4s both}
@@ -1358,7 +1358,7 @@ const TMCSS=`<style>.tmnhom{display:flex;flex-wrap:wrap;justify-content:center;g
 M.tmmap=()=>{const k=tmDen();let h='';[1,2,3,4,5,6].forEach(c=>{h+=`<h2 style="margin:18px 0 8px">${TMCH[c]}</h2><div class="tmduong">`;TMB.forEach((b,i)=>{if(b.c!=c)return;const xo=TM().xong[i]!=null,nay=i==k,kh=i>k;h+=`<button data-a="tmvao" data-v="${i}" class="${xo?'xo':nay?'nay':'kh'}">${esc(b.ten)}${xo?'<i>✓</i>':kh?'<i>🔒</i>':''}</button>`});h+='</div>'});
  return`${dauTrang('🧮 Con đường Toán',1)}${TMCSS}<div class="chao"><div class="hinhsvg">${MEO}</div><div class="boi">${esc(S.ten)} đã học ${Object.keys(TM().xong).length}/${TMB.length} bài Toán. ${k<TMB.length?(tmKhoa(k)?esc(tmKhoa(k))+'.':'Chạm vào ô vàng để học bài mới.'):'Con học hết rồi!'}</div></div>${k>0?`<button class="o" data-a="tmonc" style="width:100%;min-height:90px;flex-direction:row;gap:14px;background:#FFD1DC"><span class="hinh">🔁</span>Ôn Toán</button>`:''}${h}`};
 LAP.tmmap=()=>{const k=tmDen(),kh=tmKhoa(k);doc(k>=TMB.length?'Con học hết con đường Toán rồi! Giỏi quá!':kh?kh:'Con chạm vào ô màu vàng để học bài Toán mới nhé.')};
-M.tm=()=>{const s=tmCau();if(!s)return'';const tieu=V.b>=0?TMB[V.b].ten:'🔁 Ôn Toán',tien=`<div style="height:10px;background:#eee;border-radius:6px;overflow:hidden;margin:0 0 12px"><i style="display:block;height:100%;width:${V.k/V.ds.length*100}%;background:var(--d)"></i></div>`,d=dauTrang(tieu,1)+TMCSS+tien;
+M.tm=()=>{const s=tmCau();if(!s)return'';const tieu=V.b>=0?TMB[V.b].ten:V.b==-2?'👩‍🏫 Bài chị Chi giao':'🔁 Ôn Toán',tien=`<div style="height:10px;background:#eee;border-radius:6px;overflow:hidden;margin:0 0 12px"><i style="display:block;height:100%;width:${V.k/V.ds.length*100}%;background:var(--d)"></i></div>`,d=dauTrang(tieu,1)+TMCSS+tien;
  if(s.k=='gt')return d+`<p style="text-align:center;font-size:24px;font-weight:700;margin:0 0 8px">📺 Xem cô giảng</p>${s.g.html}<div class="nut2"><button data-a="lap" style="font-size:26px">🔁 Xem lại</button><button data-a="tmok" style="background:var(--d);color:#fff;font-size:28px">Mình làm nhé ▶</button></div>`;
  const hoi=`<p style="text-align:center;font-size:26px;font-weight:700;margin:0 0 10px">${s.on?'🔁 Ôn: ':''}${esc(hienSo(s.noi.split('?')[0].split('. ').pop()))}${s.noi.includes('?')?'?':''}</p>`;
  const paH=()=>`<div class="tmpa">${s.pa.map((p,i)=>`<button data-a="tmchon" data-v="${i}" class="${V.chon==i?(i==s.ok?'dung':'sai'):''}">${p}</button>`).join('')}</div>`;
@@ -1383,6 +1383,52 @@ Object.assign(A,{
 {const n0=M.nha;M.nha=()=>n0().replace('<button class="o khoa" data-a="khoa" data-v="toan"><span class="hinh">🔢</span>Toán</button>','<button class="o" data-a="vao_toan" style="background:#D9F2FF"><span class="hinh">🧮</span>Toán</button>')}
 window.__tm={TMB,DANG,TGT,tmBai,tmDen,tmKhoa,taoCau};
 
+/* ===== Kênh chị em (dùng chung Gấu Tuyết và Meomeo) =====
+   Trao đổi qua trang tính "Chị em" trong Google Sheet của bố mẹ (link /exec của app Bố mẹ).
+   Hai app mở trên cùng một trình duyệt thì đọc thẳng của nhau (localStorage chung). */
+const CE=(()=>{const LK='chiem-v1',CK=a=>'chiem-cho-'+a;let cfg=null,dang=0;
+ const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const hop=a=>{const m=new Map(rd(LK).map(x=>[x.id,x]));(a||[]).forEach(x=>{if(x&&x.id&&!m.has(x.id))m.set(x.id,x)});const l=[...m.values()].sort((x,y)=>x.t-y.t).slice(-150);if(a&&a.length)wr(LK,l);return l};
+ const ngay=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+ async function day(){const u=cfg&&cfg.link();const c=rd(CK(cfg.ai));if(!u||!c.length)return;try{await fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ce:c})});const ids=new Set(c.map(x=>x.id));wr(CK(cfg.ai),rd(CK(cfg.ai)).filter(x=>!ids.has(x.id)))}catch(e){}}
+ async function tai(){const u=cfg&&cfg.link();if(u&&!dang){dang=1;try{const r=await fetch(u+'?ce=1&_='+Date.now());const j=await r.json();if(j&&j.ds)hop(j.ds)}catch(e){}dang=0}return ds()}
+ const ds=()=>hop();
+ function gui(o){o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);o.tu=cfg.ai;o.t=Date.now();hop([o]);const c=rd(CK(cfg.ai));c.push(o);wr(CK(cfg.ai),c.slice(-40));day();return o}
+ const cho=()=>rd(CK(cfg.ai)).length;
+ // nhiệm vụ chung: mỗi bạn học xong đủ MUC bài trong ngày
+ const MUC=2;
+ const da=(ai,d=ngay())=>ds().some(x=>x.k=='du'&&x.tu==ai&&x.d==d);
+ const thuDu=S=>{const d=ngay();if(!S.ceNgay||S.ceNgay.d!=d)S.ceNgay={d,cap0:S.cap||0};const n=(S.cap||0)-S.ceNgay.cap0;if(n>=MUC&&!da(cfg.ai))gui({k:'du',d,n});return n};
+ function bat(c){cfg=c;day();const lam=()=>tai().then(()=>c.doi&&c.doi());lam();setInterval(()=>{day();lam()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){day();lam()}});addEventListener('storage',e=>{if(e.key==LK&&c.doi)c.doi()})}
+ return{gui,tai,ds,bat,day,cho,ngay,da,thuDu,MUC,co:()=>!!(cfg&&cfg.link())}})();
+
+/* ===== Kênh chị em – phía em Tuệ Minh (Meomeo) ===== */
+if(!GT){
+const TLOI=[['❤️','Em thương chị!'],['⭐','Em cảm ơn chị!'],['🤗','Em ôm chị một cái!'],['😘','Chị giỏi quá!']];
+const ceDs=()=>CE.ds();
+const loiMoi=()=>ceDs().filter(x=>x.tu=='chi'&&x.k=='loi'&&x.t>(S.ceDoc||0));
+const giaoNay=()=>{const g=ceDs().filter(x=>x.tu=='chi'&&x.k=='giao').pop();if(!g)return null;if(ceDs().some(x=>x.tu=='em'&&x.k=='xong'&&x.gid==g.id))return null;return g};
+const tenChu=c=>{const v=CV.find(x=>x[0]==c);return v?v[1]:c};
+function cauGiao(g){if(g.loai=='chu')return(g.ds||[]).filter(c=>CV.some(x=>x[0]==c)).map(c=>{const v=CV.find(x=>x[0]==c),khac=tron(CV.filter(x=>x[0]!=c)).slice(0,2),pa=tron([v,...khac]);return{k:'chon',de:`<div style="text-align:center;font-size:60px">${v[3]||'🔤'}</div>`,pa:pa.map(x=>`<span style="font-size:76px;line-height:1">${x[0]}</span>`),ok:pa.indexOf(v),noi:`Đâu là chữ ${v[1]}?`,giai:`Đây là chữ ${v[1]}, như trong ${v[2]}.`}});
+ return(g.ds||[]).map(p=>{const q=window.__tm.DANG[p.o=='+'?'cong':'tru'](10,1,+p.a,+p.b);if(q.ok==null&&q.okv!=null)q.ok=q.pa.indexOf(`<span style="font-size:64px;font-weight:800;line-height:1">${q.okv}</span>`);return q})}
+window.ceEmXong=(gid,dung,tong)=>{CE.gui({k:'xong',gid,dung,tong});ghi('cegiao',{dung,tong})};
+function ceThuongChung(){const d=CE.ngay();if(CE.da('chi',d)&&CE.da('em',d)&&S.ceThuong!=d){S.ceThuong=d;luu();ghi('cechung',{d});const q=quaNay();S.qua.mo[q.k]=(S.qua.mo[q.k]||0)+1;const xong=S.qua.mo[q.k]>=q.m;luu();docChuoi([['Hoan hô! Hôm nay cả chị Chi và em đều học chăm. Hai chị em cùng cố gắng!'],['Em được thêm một mảnh ghép nhé!']]);setTimeout(()=>moManh(xong,()=>{V={m:'nha'};ve()}),2500)}}
+function ceTheNha(){if(!CE.co()&&!ceDs().length)return'';const lm=loiMoi(),l=ceDs().filter(x=>x.tu=='chi'&&x.k=='loi').pop(),g=giaoNay(),d=CE.ngay(),em=Math.max(0,(S.cap||0)-((S.ceNgay&&S.ceNgay.d==d)?S.ceNgay.cap0:(S.cap||0))),chiDu=CE.da('chi'),emDu=CE.da('em');
+ let h=`<div class="the" style="margin:0 0 14px;background:#FFF0F6;border:4px solid var(--ink);border-radius:26px;padding:12px 14px">`;
+ if(l)h+=`<div style="display:flex;align-items:center;gap:12px"><span style="font-size:52px">${esc(l.e||'💌')}</span><div style="flex:1;font-size:20px"><b>💌 Chị Chi gửi em${lm.length?' <span class="sao">mới</span>':''}</b><div>${esc(l.x||'')}</div></div><button class="tron" data-a="cenghe" aria-label="Nghe lời chị">🔊</button></div><div style="display:flex;gap:8px;justify-content:center;margin:8px 0 4px">${TLOI.map((t,i)=>`<button data-a="cetl" data-v="${i}" style="font-size:40px;min-width:70px;min-height:70px;padding:0" aria-label="${t[1]}">${t[0]}</button>`).join('')}</div>`;
+ if(g)h+=`<button data-a="cegiao" style="width:100%;margin-top:8px;min-height:84px;background:#FFE08A;font-size:24px">👩‍🏫 Làm bài chị Chi giao (${(g.ds||[]).length} câu)</button>`;
+ h+=`<p style="margin:8px 0 0;font-size:19px;text-align:center">👭 Nhiệm vụ chị em: em ${emDu?'✅':`${Math.min(em,CE.MUC)}/${CE.MUC} bài`} · chị Chi ${chiDu?'✅':'chưa xong'}${chiDu&&emDu?' · 🎉 cả hai giỏi quá!':''}</p></div>`;return h}
+{const n0=M.nha;M.nha=()=>{const h=n0();const i=h.indexOf('<div class="luoi">');return i<0?h+ceTheNha():h.slice(0,i)+ceTheNha()+h.slice(i)}}
+{const l0=LAP.nha;LAP.nha=()=>{const lm=loiMoi();if(lm.length){A.cenghe();return}l0()}}
+Object.assign(A,{
+ cenghe:()=>{const l=ceDs().filter(x=>x.tu=='chi'&&x.k=='loi').pop();if(!l)return 1;S.ceDoc=l.t;luu();docChuoi([['Chị Linh Chi gửi em lời nhắn này:'],[l.x||'Chị thương em!']]);return 1},
+ cetl:v=>{const t=TLOI[+v];CE.gui({k:'loi',e:t[0],x:t[1]});hieu('qua');bung(20);doc(`Em đã gửi cho chị: ${t[1]}`);return 1},
+ cegiao:()=>{const g=giaoNay();if(!g)return 1;const ds=cauGiao(g);if(!ds.length)return 1;V={m:'tm',lui:'nha',b:-2,gid:g.id,ds,k:0,dung:0,tong:0,sai:0};docChuoi([[`Chị Chi giao cho em ${ds.length} câu.${g.x?' Chị dặn: '+g.x:''}`]]);setTimeout(()=>LAP.tm(),2600)}
+});
+CE.bat({ai:'em',link:()=>S.link,doi:()=>{try{CE.thuDu(S);ceThuongChung();if(V.m=='nha')ve()}catch(e){}}});
+setInterval(()=>{try{CE.thuDu(S);ceThuongChung()}catch(e){}},30000);
+}
+
 function ve(){if(V.m!='bay'&&typeof dungBay=='function')dungBay();app.innerHTML=M[V.m]();if(typeof kiemNghi=='function')kiemNghi();}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(!A[a]&&!M[a])return;ac();demGio();if(a!='tl'&&a!='bome')hieu('pop');
  const r=A[a]?A[a](b.dataset.v):(V={m:a});if(r!==1){ve();if(a!='tl'&&a!='mic'&&a!='chamd')scrollTo(0,0)}});
@@ -1406,6 +1452,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 navigator.storage?.persist?.();
-(()=>{const BAN='cbfb1e20';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='b622975d';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
