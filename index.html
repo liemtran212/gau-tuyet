@@ -976,6 +976,27 @@ function odDe(so){OD_TAM={};const D=OD_DE.find(x=>x.so==so)||OD_DE[0];return D.d
 A.onde=v=>{const D=OD_DE.find(x=>x.so==+v)||OD_DE[0];V={m:'hoi',thi:1,k:0,ds:lamDs(odDe(D.so)),het:Math.floor(Date.now()/1000)+D.phut*60,mon:'toan',monThi:'toan',odCo:D.so}};
 {const m0=M.mon2;M.mon2=()=>{const h=m0();if(V.mon!='toan')return h;const nut=`<div class="the" style="background:#FFF4CC"><h2 style="margin:0 0 4px">📝 Đề cô giao – Toán cuối HK1</h2><p style="margin:0 0 8px;font-size:15px">Làm như đi thi thật. Số liệu đổi mỗi lần làm, làm lại bao nhiêu lần cũng được.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${OD_DE.map(D=>{const L=S.thi.filter(x=>x.od==D.so).slice(-2);return`<button data-a="onde" data-v="${D.so}" style="background:#fff;color:#3B2A20;min-height:72px"><b>Đề số ${D.so}</b><small style="display:block;font-size:14px">${D.ds.length} ý · ${D.phut} phút${L.length?'<br>Gần nhất: '+L.map(x=>x.d10).join(', ')+' điểm':'<br>Chưa làm'}</small></button>`}).join('')}</div></div>`;const k='<button class="to do" data-a="mthi"';const i=h.indexOf(k);return i<0?nut+h:h.slice(0,i)+nut+h.slice(i)}}
 
+/* ===== Báo "ngay lúc này" cho app Bố mẹ: con đang ở đâu, làm gì ===== */
+(()=>{const CHE=window.CHE,laGT=typeof GOI!='undefined'||!!CHE,ai=laGT?'gt':'meo';
+ const doc=()=>{try{return CHE?JSON.parse(localStorage.getItem(CHE.khoa)||'{}'):S}catch(e){return{}}};
+ const link=()=>{const o=doc();return o.baoLink||o.link||''},ten=()=>{const o=doc();return o.ten||''};
+ const CHOI=['xg','bay','khu','nhacon','to','nauan','thoitrang','nhakhoa','qua','chonqua','nhanqua','nhac'];
+ const TEN={nha:'Ở màn hình chính',khu:'Đang chọn trò ở khu vui chơi',nhacon:'Ở "Nhà của con", đang chọn việc',ltmap:'Xem con đường học chữ',tmmap:'Xem con đường Toán',bome:'Ở mục dành cho bố mẹ',het:'Hết giờ, app đã tự dừng',qua:'Xem quà và mảnh ghép',chonqua:'Đang chọn quà',nhanqua:'Đang nhận quà',hoctap:'Đang chọn môn học',caidat:'Ở phần cài đặt',dau:'Mới mở app',chonng:'Đang chọn người học cùng'};
+ function moTa(){try{const m=V&&V.m,h=document.querySelector('#app h2.gian'),t=h?h.textContent.replace(/\s+/g,' ').trim():'';
+  if(document.querySelector('#khoaapp,.khoaapp'))return['khac','App đang bị bố mẹ dừng'];
+  if(m=='hoi'&&V.ds){const d=V.ds.filter(q=>q.dung===true).length,tn=V.odCo?'Làm đề cô giao số '+V.odCo:V.thi?'Thi thử '+(t||''):V.on?'Ôn câu từng sai':(t||'Làm bài');return['hoc',`${tn.trim()}: câu ${Math.min(V.k+1,V.ds.length)}/${V.ds.length}, đúng ${d}`]}
+  if(m=='xg'&&typeof XG!='undefined'&&XG[V.g]){const st=V.bnay,tg=XG[V.g].ten;return['choi',`${String(V.g).startsWith('h_')?'Làm việc nhà':'Chơi'} "${tg.replace(/^[^\wÀ-ỹ]+\s*/,'')}" – bước ${V.b+1}/${V.ds.length}${st&&st.ten?': '+st.ten:''}`]}
+  if(m=='bay'){let bay=false;try{bay=!!(B&&B.choi)}catch(e){}return['choi',`Chơi Mèo bay – nấc ${V.nac||1}${bay?', đang bay':''}, còn ${S.bayLuot||0} lượt`]}
+  if(m=='mon2'&&V.mon)return['hoc','Đang chọn chủ đề môn '+(t||V.mon)];
+  const mo=TEN[m]||(t?(CHOI.includes(m)?'Chơi: ':'Đang học: ')+t:'Đang dùng app');return[CHOI.includes(m)?'choi':(TEN[m]?'khac':'hoc'),mo]}catch(e){return['khac','Đang dùng app']}}
+ let cu='',luc=0,cham=Date.now();addEventListener('pointerdown',()=>{cham=Date.now()},true);
+ function gui(tat){const l=link();if(!l)return;const [k,mo]=tat?['tat','Đã thoát app hoặc tắt màn hình']:moTa();
+  const body=JSON.stringify({tt:{ai,be:ten(),t:Date.now(),k,mo,ng:Math.floor((Date.now()-cham)/60000)}});luc=Date.now();
+  try{if(tat&&navigator.sendBeacon){navigator.sendBeacon(l,new Blob([body],{type:'text/plain'}));return}fetch(l,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{})}catch(e){}}
+ setInterval(()=>{if(document.hidden)return;const mo=moTa()[1];if(mo!==cu&&Date.now()-luc>6000){cu=mo;gui()}else if(Date.now()-luc>45000){cu=mo;gui()}},3000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)gui(1);else{cu='';luc=0}});addEventListener('pagehide',()=>gui(1));
+ window.__dango=moTa})();
+
 /* ===== Sao lưu – khôi phục tiến độ học (dùng chung Gấu Tuyết và Meomeo) =====
    Tự gửi bản sao lên trang tính "Sao lưu" trong Google Sheet của bố mẹ mỗi ngày một lần (và khi đóng app nếu đã quá 6 giờ).
    Có thêm cách thủ công: tải file .json về máy và khôi phục từ file. */
@@ -1012,6 +1033,6 @@ window.__dangO=()=>V.m;
 if(!S.ten)V={m:'moi'};S.nhac=false;ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='95df36f1';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='3aa7db53';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
