@@ -266,7 +266,7 @@ nha:()=>{const g=canOn()?null:goiY(),q=quaNay(),Q=quaS(),mo=Q.mo[q.k]||0,mons=MO
  <button data-a="caidat" style="width:100%;margin-top:12px;font-size:19px">⚙️ Cài đặt <small class="nho">màu, nhạc, tên</small></button>`},
 hoctap:()=>{const g=goiY();return`${dau('📚 Học tập')}${g?`<button class="to" data-a="hoctiep" style="margin:6px 0 2px">▶ Học tiếp: ${esc(g.ten)}</button><small class="nho" style="display:block;text-align:center">${esc(g.ly)}</small>`:''}
  <h2 style="margin-top:14px">Chọn môn học</h2>
- <div class="luoi mon">${MON.map(([k,t,c])=>`<button data-a="mon" data-v="${k}" style="background:${c}" class="${V.nay==k?'bung':''}">${HMON[k]}<span>${t}</span><small>${tienDo(k)}</small></button>`).join('')}</div>
+ ${dsUT().length?`<p class="nho" style="text-align:center;margin:4px 0">🔒 Tuần này bố mẹ chọn cho con học: <b>${MON.filter(x=>monMo(x[0])).map(x=>x[1]).join(', ')}</b></p>`:''}<div class="luoi mon">${MON.map(([k,t,c])=>`<button data-a="mon" data-v="${k}" style="background:${c};${monMo(k)?'':'opacity:.4;filter:grayscale(.8)'}" class="${V.nay==k?'bung':''}">${HMON[k]}<span>${monMo(k)?'':'🔒 '}${t}</span><small>${monMo(k)?tienDo(k):'Tuần này chưa mở'}</small></button>`).join('')}</div>
  ${coKhu()?`<small class="nho" style="display:block;text-align:center;margin-top:10px">Mỗi bài đúng từ ${Math.round(luat().ty*100)}% được vé vào Vui chơi. Đúng ngay 5 câu được 1 mảnh ghép quà.</small>`:''}`},
 qua:()=>{const q=quaNay(),Q=quaS(),mo=Q.mo[q.k]||0;return`${dau('🎁 Đổi quà')}<p style="margin:6px 0 10px">Trả lời đúng ngay lần đầu <b>5 câu</b> là mở được <b>1 mảnh ghép</b>. Mở hết mảnh là được quà thật từ bố mẹ!</p>
  ${ghep(q,mo)}<div class="cham5" style="margin-top:12px">${[0,1,2,3,4].map(i=>`<b class="${i<Q.dem?'co':''}"></b>`).join('')}</div>
@@ -362,11 +362,12 @@ function congManh(){const Q=quaS();Q.dem++;if(Q.dem<5)return;Q.dem=0;const q=qua
 // ===== Nâng cấp: Sổ ôn tập, chuỗi ngày, gợi ý, câu đố, kiểm tra cuối tuần, thưởng chăm chỉ =====
 const homNayN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const tuanN=d=>Math.floor((d+3)/7);
+const dsUT=()=>String(S.uuTien||'').split(',').filter(Boolean),monMo=k=>{const d=dsUT();return!d.length||d.includes(k)},monCau=q=>q?(q.mon||(/^dc/.test(q.id||'')?'':'tin')):'',cauMo=q=>{const m=monCau(q);return!m||monMo(m)};
 function cauTheoId(id){if(/^dc\d+$/.test(id))return DCQ.find(q=>q.id==id);const m=/^([a-z]+)(\d+)-(\d+)$/.exec(id);if(m){const M=MONND[m[1]],d=M&&M.cd[+m[2]],x=d&&d.hoi[+m[3]];if(!x||x[0]!='mc')return null;return{id,cd:d.ten,mon:m[1],q:x[1],ok:x[2][x[3]],sai:x[2].filter((_,j)=>j!=x[3]),gt:x[4]}}return DS.find(q=>q.id==id)||null}
 function soOn(id,d){if(!id)return;const t=homNayN(),o=S.on||(S.on={});S.lam=S.lam||{};S.lam[id]=t;const e=o[id];
  if(!d){o[id]={n:0,han:t+1};return}
  if(e&&t>=e.han){e.n++;if(e.n>=3){delete o[id];S.daSua=(S.daSua||0)+1;V.roi=(V.roi||0)+1;themDem(2,'Sửa được câu từng sai')}else e.han=t+[1,3,7][e.n]}}
-const onDen=()=>{const t=homNayN();return Object.entries(S.on||{}).filter(([id,e])=>e.han<=t&&cauTheoId(id)).sort((a,b)=>a[1].han-b[1].han).slice(0,5).map(([id])=>cauTheoId(id))};
+const onDen=()=>{const t=homNayN();return Object.entries(S.on||{}).filter(([id,e])=>e.han<=t&&cauTheoId(id)&&cauMo(cauTheoId(id))).sort((a,b)=>a[1].han-b[1].han).slice(0,5).map(([id])=>cauTheoId(id))};
 const canOn=()=>S.onNgay!=homNayN()&&onDen().length>0;
 function themDem(k,ly){for(let i=0;i<k;i++)congManh();if(ly)bao(`${ly}: +${k} câu vào mảnh ghép 🧩`)}
 // Chuỗi ngày học "mềm": mỗi tuần được 1 ngày nghỉ không mất chuỗi
@@ -394,7 +395,7 @@ const VIEC={tin:['Chỉ cho bố mẹ cách mở và đóng một chương trìn
 function viecLam(m){const L=VIEC[m]||VIEC.tv;return`<div class="the" style="background:#EAF7EF"><b>👨‍👩‍👧 Việc nhỏ làm cùng bố mẹ:</b> ${L[(homNayN()+m.length)%L.length]}</div>`}
 // Kiểm tra cuối tuần: thứ Bảy, Chủ nhật; 10 câu từ những câu đã học trong 7 ngày
 const tuanKT=()=>tuanN(homNayN());
-function poolKT(){const t=homNayN();let ids=Object.entries(S.lam||{}).filter(([,d])=>d>=t-7).map(([id])=>id);if(ids.length<10)ids=Object.keys(S.lam||{});return ids.map(cauTheoId).filter(Boolean)}
+function poolKT(){const t=homNayN();let ids=Object.entries(S.lam||{}).filter(([,d])=>d>=t-7).map(([id])=>id);if(ids.length<10)ids=Object.keys(S.lam||{});return ids.map(cauTheoId).filter(q=>q&&cauMo(q))}
 const coKT=()=>{const w=new Date().getDay();return(w==6||w==0)&&!(S.ktt||{})[tuanKT()]&&poolKT().length>=5};
 // Câu đố hôm nay (nội dung nằm trong gói: window.CDO)
 const cdoNay=()=>{const L=window.CDO||[];return L.length?L[homNayN()%L.length]:null};
@@ -413,11 +414,11 @@ function ketOn(){const n=V.ds.filter(q=>q.dung).length,tong=V.ds.length,sai=V.ds
 // ===== Tiến độ từng môn và gợi ý học tiếp =====
 const saoCD=(m,i)=>{const d=MONND[m].cd[i],n=d.hoi.filter((_,k)=>S.dung[m+i+'-'+k]).length,t=d.hoi.length;return n>=t?3:n>=t/2?2:n>0?1:0};
 function tienDo(k){if(k=='tin'){const t=BAIS.filter(b=>!b.them),x=t.filter(b=>S.xong[b.so]).length;return`★ ${x}/${t.length} bài`}const M=MONND[k];if(!M)return'Sắp có';const x=M.cd.filter((_,i)=>saoCD(k,i)>=2).length;return`★ ${x}/${M.cd.length} chủ đề`}
-function goiY(){const ds=MON.map(x=>x[0]).filter(k=>k=='tin'||MONND[k]);if(!ds.length)return null;const ngay=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
- const bd=S.uuTien&&ds.includes(S.uuTien)?ds.indexOf(S.uuTien)-0:ngay;for(let j=0;j<ds.length;j++){const k=ds[(bd+j)%ds.length];
+function goiY(){const ds=MON.map(x=>x[0]).filter(k=>(k=='tin'||MONND[k])&&monMo(k));if(!ds.length)return null;const ngay=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+ const bd=ngay;for(let j=0;j<ds.length;j++){const k=ds[(bd+j)%ds.length];
   if(k=='tin'){const b=BAIS.find(b=>!b.them&&!S.xong[b.so]);if(b)return{ten:`Tin học – Bài ${b.so}`,a:'hoc',v:b.so,ly:'Đọc lý thuyết bài mới rồi làm trò chơi, câu hỏi.'};continue}
   const M=MONND[k],i=M.cd.findIndex((_,i)=>saoCD(k,i)<2);if(i>=0){const t=MON.find(x=>x[0]==k)[1];return{ten:`${t} – ${M.cd[i].ten}`,a:'cdnho',v:k+'|'+i,ly:daDoc(k+i)?'Đã đọc Ghi nhớ rồi, luyện tiếp cho đủ sao nhé.':'Đọc Ghi nhớ trước, rồi luyện câu hỏi.'}}}
- return{ten:'Thi thử cho chắc kiến thức',a:'mon',v:'tin',ly:'Cậu đã học hết rồi! Thi thử để ôn lại nhé.'}}
+ return monMo('tin')?{ten:'Thi thử cho chắc kiến thức',a:'mon',v:'tin',ly:'Cậu đã học hết rồi! Thi thử để ôn lại nhé.'}:{ten:'Ôn lại môn bố mẹ chọn',a:'mon',v:ds[0],ly:'Con đã học hết các chủ đề tuần này rồi, ôn lại cho thật chắc nhé!'}}
 const ketTC=b=>{if(!V.ghi){V.ghi=1;if(!S.xong[b.so]){S.xong[b.so]=1;luu()}hieu('qua')}return`${dau('Bài '+b.so)}${loi(`Hoàn thành trò chơi! ${V.ok!=null?`Đúng ${V.ok} lần.`:''} Được thêm 2 quả châu.`)}<div style="width:150px;margin:10px auto">${CAY(dem())}</div><button class="to" data-a="hoibai">Trả lời câu hỏi</button>`};
 const ketHoi=()=>{if(V.on||V.ktt)return ketOn();const n=V.ds.filter(q=>q.dung).length;if(V.thi){const d=Math.round(n/V.ds.length*100)/10;if(!V.ghi){V.ghi=1;S.thi.push({d:new Date().toLocaleDateString('vi-VN'),d10:String(d).replace('.',','),...(V.monThi?{mon:V.monThi}:{})});luu();hieu('qua')}
  const sai=V.ds.filter(q=>!q.dung);return`${dau('Kết quả thi thử')}${datVe(n,V.ds.length)}${loi(d>=9?'Xuất sắc! Đi thi chắc chắn được điểm cao.':d>=7?'Giỏi lắm! Ôn thêm mấy câu sai là ổn.':'Cố lên! Học lại các bài có câu sai rồi thi lại nhé.')}<div class="the" style="text-align:center"><div class="chu" style="font-size:72px">${String(d).replace('.',',')}</div><b>điểm, đúng ${n}/${V.ds.length} câu</b></div>
@@ -439,14 +440,14 @@ const A={
  tangve:()=>{S.ve=(S.ve||0)+1;hieu('dung')},
  doima:()=>{const m=prompt('Mã mới (4 số):');if(m&&/^\d{4}$/.test(m.trim())){S.maBoMe=m.trim();alert('Đã đổi mã.')}return 1},
 mau:v=>{S.mau=v},batdau:()=>{if(!S.ten.trim()){$('#ten').focus();return 1}V={m:'nha'};nhacMon('tin');bung()},nha:()=>{V={m:'nha'}},tin:()=>{V={m:'tin'}},ve:()=>{const m=V.mon;V=['nha','caidat','hoctap','qua','nvds','tcds'].includes(V.m)?{m:'nha'}:V.m=='tc'?{m:'tcds'}:V.m=='chonqua'?{m:'qua'}:['sap','tin','mon2'].includes(V.m)?{m:'hoctap'}:m&&MONND[m]?{m:'mon2',mon:m}:{m:'tin'}},
-mon:v=>{nhacMon(v);bung(v);if(v=='tin'||MONND[v]){V={m:'hoctap',nay:v};setTimeout(()=>{if(V.m=='hoctap'&&V.nay==v){V=v=='tin'?{m:'tin'}:{m:'mon2',mon:v};ve();scrollTo(0,0)}},650);return 2}V={m:'sap',mon:v}},mon2:v=>{V={m:'mon2',mon:v}},
-cdnho:v=>{const[m,i]=v.split('|');V={m:'nho',mon:m,ci:+i}},
+mon:v=>{if(!monMo(v)){bao('🔒 Tuần này bố mẹ chọn cho con học môn khác. Con học các môn đang mở nhé!');return 1}nhacMon(v);bung(v);if(v=='tin'||MONND[v]){V={m:'hoctap',nay:v};setTimeout(()=>{if(V.m=='hoctap'&&V.nay==v){V=v=='tin'?{m:'tin'}:{m:'mon2',mon:v};ve();scrollTo(0,0)}},650);return 2}V={m:'sap',mon:v}},mon2:v=>{if(!monMo(v)){bao('🔒 Môn này tuần này chưa mở nhé!');return 1}V={m:'mon2',mon:v}},
+cdnho:v=>{const[m,i]=v.split('|');if(!monMo(m)){bao('🔒 Môn này tuần này chưa mở nhé!');return 1}V={m:'nho',mon:m,ci:+i}},
 cdmo:v=>{const[m,i]=v.split('|'),d=MONND[m].cd[+i];V={m:'dc',k:-1,ok:0,mon:m,ci:+i,dl:d.hoi,dp:m+i+'-',dt:d.ten};A.dctiep()},
 mtl:v=>{V={m:'tl',mo:{},mon:v,tll:MONND[v].tl}},
 mthi:v=>{const ch=[];MONND[v].cd.forEach((d,i)=>d.hoi.forEach((x,k)=>{if(x[0]=='mc')ch.push({id:v+i+'-'+k,b:0,cd:d.ten,q:x[1],ok:x[2][x[3]],sai:x[2].filter((_,j)=>j!=x[3]),gt:x[4]})}));V={m:'hoi',thi:1,k:0,ds:lamDs(tron(ch).slice(0,20)),het:Math.floor(Date.now()/1000)+15*60,mon:v,monThi:v}},
 caidat:()=>{V={m:'caidat'}},
 nhac:()=>{S.nhac=!S.nhac;S.nhac?batNhac():tatNhac()},tieng:()=>{S.tieng=!S.tieng},
-hoc:v=>{V={m:'the',b:+v,i:0}},toi:()=>{const b=BAIS[V.b-1];if(V.i<b.the.length-1)V.i++;else if(b.tc)A.choi();else A.hoibai()},lui:()=>{V.i--},
+hoc:v=>{if(!monMo('tin')){bao('🔒 Tuần này Tin học chưa mở nhé!');return 1}V={m:'the',b:+v,i:0}},toi:()=>{const b=BAIS[V.b-1];if(V.i<b.the.length-1)V.i++;else if(b.tc)A.choi();else A.hoibai()},lui:()=>{V.i--},
 choi:()=>{const b=BAIS[V.b-1],g=b.tc;V={m:'tc',b:b.so,k:0,ok:0};if(g.loai=='xep')V.ds=tron(g.mon);if(g.loai=='thutu'){V.ds=tron(g.buoc);V.da=[]}if(g.loai=='ngon')V.ds=tron([...'asdfjkl;ghruei',' ','1','4','7','0']).slice(0,10)},
 xep:v=>{const it=V.ds[V.k];if(it[1]==+v){hieu('dung');V.ok++;V.k++;V.lac=0}else{hieu('sai');V.lac=1}},
 buoc:v=>{const g=BAIS[V.b-1].tc;if(g.buoc[V.da.length]==v){hieu('dung');V.da.push(v);V.lac=0}else{hieu('sai');V.lac=1}},
@@ -858,6 +859,6 @@ window.__dangO=()=>V.m;
 if(!S.ten)V={m:'moi'};S.nhac=false;ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='147fab60';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='3abc2070';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
