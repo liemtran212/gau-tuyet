@@ -327,7 +327,7 @@ go:()=>{if(V.k>=V.ds.length){const s=Math.round((Date.now()-V.t0)/1000);return`$
 const LUAT_MD={ty:0.7,baiVe:1,phut:10,choiMax:30};
 const luat=()=>Object.assign({},LUAT_MD,S.luat||{});
 const coKhu=()=>!!GOI.khuChoi;
-function datVe(dung,tong){if(tong)hocNgay();if(!V.daGhiGT&&tong){V.daGhiGT=1;const mon=V.monThi?tenMon(V.monThi):V.mon?tenMon(V.mon):'Tin học',ten=V.thi?'Thi thử '+mon:(V.dt||(V.b?'Bài '+V.b:GOI.dcTen));ghiGT(V.thi?'thi':'bai',{mon,tro:ten,dung,tong,...(V.thi?{diem:Math.round(dung/tong*100)/10}:{}),dat:dung/tong>=luat().ty?1:0})}if(V.nvK==null)V.nvK=(window.nvKet&&tong)?nvKet(dung,tong):'';return V.nvK+datVe0(dung,tong)}
+function datVe(dung,tong){if(tong)hocNgay();if(!V.daGhiGT&&tong){V.daGhiGT=1;const mon=V.monThi?tenMon(V.monThi):V.mon?tenMon(V.mon):'Tin học',ten=V.thi?'Thi thử '+mon:(V.dt||(V.b?'Bài '+V.b:GOI.dcTen));ghiGT(V.thi?'thi':'bai',{mon,tro:V.odCo?'Đề cô giao số '+V.odCo:ten,dung,tong,...(V.thi?{diem:Math.round(dung/tong*100)/10,...(V.odCo?{od:V.odCo}:{}),...(V.bd?{giay:Math.round((Date.now()-V.bd)/1000)}:{}),...(V.ds?{cauSai:V.ds.filter(q=>q.dung!==true).map(q=>String(q.cd||'').replace(/^Đề \d+ · /,'')).join(', ').slice(0,300)}:{})}:{}),dat:dung/tong>=luat().ty?1:0})}if(V.nvK==null)V.nvK=(window.nvKet&&tong)?nvKet(dung,tong):'';return V.nvK+datVe0(dung,tong)}
 function datVe0(dung,tong){if(!coKhu()||!tong)return'';if(V.veMsg!=null)return V.veMsg;const c=luat();
  if(dung/tong<c.ty)V.veMsg=`<p class="nho" style="text-align:center">Đúng từ ${Math.round(c.ty*100)}% số câu trở lên là được vé vào khu vui chơi 🎟️</p>`;
  else{S.tich=(S.tich||0)+1;S.cap=(S.cap||0)+1;let t;if(S.tich>=c.baiVe){S.tich=0;S.ve=(S.ve||0)+1;ghiGT('ve',{veCon:S.ve});t=`🎟️ Được 1 vé vào khu vui chơi! (đang có ${S.ve} vé)`}else t=`🌟 Vượt thử thách! Thêm ${c.baiVe-S.tich} bài nữa là được vé.`;luu();
@@ -444,7 +444,7 @@ mon:v=>{if(!monMo(v)){bao('🔒 Tuần này bố mẹ chọn cho con học môn 
 cdnho:v=>{const[m,i]=v.split('|');if(!monMo(m)){bao('🔒 Môn này tuần này chưa mở nhé!');return 1}V={m:'nho',mon:m,ci:+i}},
 cdmo:v=>{const[m,i]=v.split('|'),d=MONND[m].cd[+i];V={m:'dc',k:-1,ok:0,mon:m,ci:+i,dl:d.hoi,dp:m+i+'-',dt:d.ten};A.dctiep()},
 mtl:v=>{V={m:'tl',mo:{},mon:v,tll:MONND[v].tl}},
-mthi:v=>{const ch=[];MONND[v].cd.forEach((d,i)=>d.hoi.forEach((x,k)=>{if(x[0]=='mc')ch.push({id:v+i+'-'+k,b:0,cd:d.ten,q:x[1],ok:x[2][x[3]],sai:x[2].filter((_,j)=>j!=x[3]),gt:x[4]})}));V={m:'hoi',thi:1,k:0,ds:lamDs(tron(ch).slice(0,20)),het:Math.floor(Date.now()/1000)+15*60,mon:v,monThi:v}},
+mthi:v=>{const ch=[];MONND[v].cd.forEach((d,i)=>d.hoi.forEach((x,k)=>{if(x[0]=='mc')ch.push({id:v+i+'-'+k,b:0,cd:d.ten,q:x[1],ok:x[2][x[3]],sai:x[2].filter((_,j)=>j!=x[3]),gt:x[4]})}));V={m:'hoi',thi:1,k:0,ds:lamDs(tron(ch).slice(0,20)),het:Math.floor(Date.now()/1000)+15*60,mon:v,monThi:v,bd:Date.now()}},
 caidat:()=>{V={m:'caidat'}},
 nhac:()=>{S.nhac=!S.nhac;S.nhac?batNhac():tatNhac()},tieng:()=>{S.tieng=!S.tieng},
 hoc:v=>{if(!monMo('tin')){bao('🔒 Tuần này Tin học chưa mở nhé!');return 1}V={m:'the',b:+v,i:0}},toi:()=>{const b=BAIS[V.b-1];if(V.i<b.the.length-1)V.i++;else if(b.tc)A.choi();else A.hoibai()},lui:()=>{V.i--},
@@ -487,8 +487,9 @@ $('#tuyet').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${Math.rando
 }
 // ===== Báo kết quả về app Bố mẹ và nhận lệnh từ bố mẹ =====
 try{const h=new URLSearchParams(location.hash.slice(1)),u=h.get('bao');if(u&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){S.baoLink=u;luu();history.replaceState(null,'',location.pathname);setTimeout(()=>{ghiGT('thu',{ghichu:'Kết nối Gấu Tuyết'});guiGT();bao('Đã kết nối với app Bố mẹ!')},900)}}catch(e){}
-function ghiGT(loai,o={}){if(!S.baoLink)return;S.hang=S.hang||[];S.hang.push({t:new Date().toISOString(),loai,...o,app:'gt'});if(S.hang.length>2000)S.hang.splice(0,S.hang.length-2000);luu()}
-let dangGuiGT=false;async function guiGT(){if(dangGuiGT||!S.baoLink||!(S.hang||[]).length||navigator.onLine===false)return;dangGuiGT=true;const lo=S.hang.slice(0,200);try{await fetch(S.baoLink,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({be:S.ten,ds:lo})});S.hang.splice(0,lo.length);S.guiLuc=Date.now();luu()}catch(e){}dangGuiGT=false}
+function ghiGT(loai,o={}){S.hang=S.hang||[];S.hang.push({t:new Date().toISOString(),loai,...o,app:'gt'});if(S.hang.length>2000)S.hang.splice(0,S.hang.length-2000);luu()}
+let dangGuiGT=false;async function guiChac(url,lo,be){const body=JSON.stringify({be,id:lo[0].t+'~'+lo[lo.length-1].t+'~'+lo.length,ds:lo});try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});const t=(await r.text()).trim();if(t=='ok')return true;S.guiLoi={luc:Date.now(),t:t.slice(0,120)};return false}catch(e){await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});return true}}
+async function guiGT(){if(dangGuiGT||!S.baoLink||!(S.hang||[]).length||navigator.onLine===false)return;dangGuiGT=true;const lo=S.hang.slice(0,200);try{if(await guiChac(S.baoLink,lo,S.ten)){S.hang.splice(0,lo.length);S.guiLuc=Date.now();S.guiLoi=null}luu()}catch(e){}dangGuiGT=false}
 setInterval(guiGT,30000);setTimeout(guiGT,3000);
 const homNayGT=()=>new Date().toDateString(),hnKey=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 let tgH=0;const ghiTGH=()=>{if(tgH>0){ghiGT('tg',{hoc:Math.round(tgH/6)/10,choi:0});tgH=0}};
@@ -973,7 +974,7 @@ const OD_DE=[
 Q.giaTri7=()=>Q.giaTri(7);
 function odBu(ok,sai){const o=sai.filter(x=>x!=ok);if(o.length>=3||/^[<>=]$/.test(ok))return o.slice(0,3);const m=String(ok).match(/(\d[\d ]*)/);if(!m)return o;const n=+m[1].replace(/ /g,''),bien=[n+1,n-1,n+10,n-10,n*10,n+100].filter(x=>x>0);for(const x of bien){const t=String(ok).replace(m[1],odS(x)).replace(/^(\d[\d ]*)/,v=>v);if(t!=ok&&!o.includes(t))o.push(t);if(o.length>=3)break}return o}
 function odDe(so){OD_TAM={};const D=OD_DE.find(x=>x.so==so)||OD_DE[0];return D.ds.map(([lb,k],i)=>{let x;for(let t=0;t<6;t++){x=Q[k]();if(x.sai&&x.sai.length>=2&&!x.sai.includes(x.ok))break}return{id:'od'+so+'-'+i,b:0,cd:'Đề '+so+' · Câu '+lb,q:`<span class="nhan">Đề ${so} · Câu ${lb}</span><br>`+x.q,ok:x.ok,sai:odBu(x.ok,x.sai),gt:x.gt}})}
-A.onde=v=>{const D=OD_DE.find(x=>x.so==+v)||OD_DE[0];V={m:'hoi',thi:1,k:0,ds:lamDs(odDe(D.so)),het:Math.floor(Date.now()/1000)+D.phut*60,mon:'toan',monThi:'toan',odCo:D.so}};
+A.onde=v=>{const D=OD_DE.find(x=>x.so==+v)||OD_DE[0];V={m:'hoi',thi:1,k:0,ds:lamDs(odDe(D.so)),het:Math.floor(Date.now()/1000)+D.phut*60,mon:'toan',monThi:'toan',odCo:D.so,bd:Date.now()}};
 {const m0=M.mon2;M.mon2=()=>{const h=m0();if(V.mon!='toan')return h;const nut=`<div class="the" style="background:#FFF4CC"><h2 style="margin:0 0 4px">📝 Đề cô giao – Toán cuối HK1</h2><p style="margin:0 0 8px;font-size:15px">Làm như đi thi thật. Số liệu đổi mỗi lần làm, làm lại bao nhiêu lần cũng được.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${OD_DE.map(D=>{const L=S.thi.filter(x=>x.od==D.so).slice(-2);return`<button data-a="onde" data-v="${D.so}" style="background:#fff;color:#3B2A20;min-height:72px"><b>Đề số ${D.so}</b><small style="display:block;font-size:14px">${D.ds.length} ý · ${D.phut} phút${L.length?'<br>Gần nhất: '+L.map(x=>x.d10).join(', ')+' điểm':'<br>Chưa làm'}</small></button>`}).join('')}</div></div>`;const k='<button class="to do" data-a="mthi"';const i=h.indexOf(k);return i<0?nut+h:h.slice(0,i)+nut+h.slice(i)}}
 
 /* ===== Báo "ngay lúc này" cho app Bố mẹ: con đang ở đâu, làm gì ===== */
@@ -1033,6 +1034,6 @@ window.__dangO=()=>V.m;
 if(!S.ten)V={m:'moi'};S.nhac=false;ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='3aa7db53';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='de2cab8a';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
