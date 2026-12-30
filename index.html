@@ -980,7 +980,7 @@ A.onde=v=>{const D=OD_DE.find(x=>x.so==+v)||OD_DE[0];V={m:'hoi',thi:1,k:0,ds:lam
 {const m0=M.mon2;M.mon2=()=>{const h=m0();if(V.mon!='toan')return h;const nut=`<div class="the" style="background:#FFF4CC"><h2 style="margin:0 0 4px">📝 Đề cô giao – Toán cuối HK1</h2><p style="margin:0 0 8px;font-size:15px">Làm như đi thi thật. Số liệu đổi mỗi lần làm, làm lại bao nhiêu lần cũng được.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${OD_DE.map(D=>{const L=S.thi.filter(x=>x.od==D.so).slice(-2);return`<button data-a="onde" data-v="${D.so}" style="background:#fff;color:#3B2A20;min-height:72px"><b>Đề số ${D.so}</b><small style="display:block;font-size:14px">${D.ds.length} ý · ${D.phut} phút${L.length?'<br>Gần nhất: '+L.map(x=>x.d10).join(', ')+' điểm':'<br>Chưa làm'}</small></button>`}).join('')}</div></div>`;const k='<button class="to do" data-a="mthi"';const i=h.indexOf(k);return i<0?nut+h:h.slice(0,i)+nut+h.slice(i)}}
 
 /* ===== Báo "ngay lúc này" cho app Bố mẹ: con đang ở đâu, làm gì ===== */
-(()=>{const CHE=window.CHE,laGT=typeof GOI!='undefined'||!!CHE,ai=laGT?'gt':'meo';
+(()=>{const CHE=window.CHE,laGT=typeof GOI!='undefined'||!!CHE,ai=(CHE&&CHE.ai)||(laGT?'gt':'meo');
  const doc=()=>{try{return CHE?JSON.parse(localStorage.getItem(CHE.khoa)||'{}'):S}catch(e){return{}}};
  const link=()=>{const o=doc();return o.baoLink||o.link||''},ten=()=>{const o=doc();return o.ten||''};
  const CHOI=['xg','bay','khu','nhacon','to','nauan','thoitrang','nhakhoa','qua','chonqua','nhanqua','nhac'];
@@ -1098,6 +1098,6 @@ window.__dangO=()=>V.m;
 if(!S.ten)V={m:'moi'};S.nhac=false;ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='ec7d2327';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='21363824';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>

@@ -117,7 +117,7 @@ th{background:var(--c)}
 <div class="bao" id="bao" role="alert" hidden></div>
 <script>
 {
-const $=s=>document.querySelector(s),app=$('#app'),GT=window.CHE||null,KEY=GT?'gt-choi-v1':'meomeo-v1';
+const $=s=>document.querySelector(s),app=$('#app'),GT=window.CHE||null,KEY=GT?(GT.k2||'gt-choi-v1'):'meomeo-v1';
 const MEO=`<svg viewBox="0 0 240 220" stroke="#3B2A20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Mèo con Meomeo đang đọc sách"> <!-- đệm -->
  <ellipse cx="120" cy="196" rx="100" ry="18" fill="var(--c,#FFD6E5)"/>
  <!-- đuôi -->
@@ -890,7 +890,7 @@ function khoiBay(cv,k){let C=thongSo(k);const dpr=Math.min(2,devicePixelRatio||1
  cv.onpointerdown=cham;st.raf=requestAnimationFrame(buoc)}
 
 /* ===================== BÁO KẾT QUẢ VỀ GOOGLE SHEET ===================== */
-function ghi(loai,o={}){S.hang=S.hang||[];S.hang.push({t:new Date().toISOString(),loai,...o,...(GT?{app:'gt'}:{})});if(S.hang.length>3000)S.hang.splice(0,S.hang.length-3000);luu()}
+function ghi(loai,o={}){S.hang=S.hang||[];S.hang.push({t:new Date().toISOString(),loai,...o,...(GT&&GT.ai!='meo'?{app:'gt'}:{})});if(S.hang.length>3000)S.hang.splice(0,S.hang.length-3000);luu()}
 let dangGui=false;
 async function guiChac(url,lo,be){const body=JSON.stringify({be,id:lo[0].t+'~'+lo[lo.length-1].t+'~'+lo.length,ds:lo});try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});const t=(await r.text()).trim();if(t=='ok')return true;S.guiLoi={luc:Date.now(),t:t.slice(0,120)};return false}catch(e){await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});return true}}
 async function guiDi(){if(dangGui||!S.link||!(S.hang||[]).length||navigator.onLine===false)return;dangGui=true;const lo=S.hang.slice(0,200);
@@ -1888,7 +1888,7 @@ setInterval(()=>{try{CE.thuDu(S);ceThuongChung()}catch(e){}},30000);
 }
 
 /* ===== Báo "ngay lúc này" cho app Bố mẹ: con đang ở đâu, làm gì ===== */
-(()=>{const CHE=window.CHE,laGT=typeof GOI!='undefined'||!!CHE,ai=laGT?'gt':'meo';
+(()=>{const CHE=window.CHE,laGT=typeof GOI!='undefined'||!!CHE,ai=(CHE&&CHE.ai)||(laGT?'gt':'meo');
  const doc=()=>{try{return CHE?JSON.parse(localStorage.getItem(CHE.khoa)||'{}'):S}catch(e){return{}}};
  const link=()=>{const o=doc();return o.baoLink||o.link||''},ten=()=>{const o=doc();return o.ten||''};
  const CHOI=['xg','bay','khu','nhacon','to','nauan','thoitrang','nhakhoa','qua','chonqua','nhanqua','nhac'];
@@ -1968,6 +1968,7 @@ setInterval(qtNut,800);
 // Gấu Tuyết: học, ôn không còn mở mảnh ghép; bài thi, đề cô giao, kiểm tra cuối tuần → hộp quà
 if(typeof congManh=='function'){congManh=function(){};
  const dv0=datVe;datVe=function(dung,tong){const r=dv0.apply(this,arguments);try{if((V.thi||V.ktt)&&tong&&!V.daQT){V.daQT=1;qtThuong(dung/tong*10,V.odCo?'Đề cô giao số '+V.odCo:V.ktt?'Kiểm tra cuối tuần':'Thi thử')}}catch(e){}return r}}
+window.__qt={thuong:qtThuong,mo:qtMo,dv:()=>String(datVe).slice(0,70),cm:()=>String(congManh).slice(0,40),S:()=>S.qt};
 
 /* ===== Sao lưu – khôi phục tiến độ học (dùng chung Gấu Tuyết và Meomeo) =====
    Tự gửi bản sao lên trang tính "Sao lưu" trong Google Sheet của bố mẹ mỗi ngày một lần (và khi đóng app nếu đã quá 6 giờ).
@@ -2024,6 +2025,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 navigator.storage?.persist?.();
-(()=>{const BAN='8bdd08ee';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='759e45c4';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
