@@ -1014,6 +1014,54 @@ A.ghepma=()=>{const i=document.getElementById('maghep'),ma=(i&&i.value||'').repl
   ve();setTimeout(()=>bao('✅ <b>Đã kết nối với app Bố mẹ!</b> Kết quả học sẽ tự gửi về.'),60)}catch(e){bao('📶 Chưa kết nối được. Kiểm tra mạng rồi thử lại.')}})();
  return 1};
 
+/* ===== QUÀ THẬT: bài thi, bài kiểm tra → hộp quà bí mật (học, ôn, bài tập chỉ cho vé chơi) =====
+   Bố mẹ đặt danh sách quà, ngưỡng điểm, số hộp tối đa mỗi tuần trong app Bố mẹ (Cài đặt → Quà thật). */
+const QT_MD=[{id:'but',ten:'Hộp bút chì màu',e:'🖍️',l:'dd',bat:1},{id:'so',ten:'Cuốn sổ tay xinh',e:'📒',l:'dd',bat:1},{id:'tay',ten:'Cục tẩy hình thú',e:'🐰',l:'dd',bat:1},
+ {id:'dan',ten:'Tấm nhãn dán lấp lánh',e:'✨',l:'dd',bat:1},{id:'kep',ten:'Kẹp tóc, kẹp sách xinh',e:'🎀',l:'dc',bat:1},{id:'thu',ten:'Thú bông nhỏ',e:'🧸',l:'dc',bat:1},
+ {id:'ga',ten:'Đi ăn gà rán',e:'🍗',l:'an',bat:1},{id:'pz',ten:'Đi ăn pizza',e:'🍕',l:'an',bat:1}];
+window.QT=1;
+const qtS=()=>{S.qt=Object.assign({luot:0,tuan:'',nTuan:0,ls:[]},S.qt||{});return S.qt};
+const qtCD=()=>{const c=S.qtCD||{};return{ds:(Array.isArray(c.qua)&&c.qua.length?c.qua:QT_MD).filter(x=>x&&x.bat!==0&&x.ten),ng:+c.quaNguong||8,tuan:+c.quaTuan||3}};
+const qtTuanK=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const qtGhi=(l,o)=>{try{typeof ghiGT=='function'?ghiGT(l,o):ghi(l,o)}catch(e){}};
+const qtNoi=t=>{try{if(typeof doc=='function')doc(t,'vi',null,'me')}catch(e){}};
+const qtLop=h=>{let o=document.getElementById('qtlop');if(!o){o=document.createElement('div');o.id='qtlop';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(40,30,60,.55);display:flex;align-items:center;justify-content:center;padding:18px';document.body.appendChild(o)}
+ o.innerHTML=`<div style="background:#fff;border:4px solid #3B2A20;border-radius:28px;max-width:460px;width:100%;padding:22px;text-align:center;font-size:20px;box-shadow:0 8px 0 #3B2A20">${h}</div>`;return o};
+const qtDong=()=>{const o=document.getElementById('qtlop');if(o)o.remove();qtNut()};
+// Gọi khi xong một bài thi / bài kiểm tra (điểm thang 10)
+function qtThuong(diem,ten){const Q=qtS(),C=qtCD(),k=qtTuanK();if(Q.tuan!=k){Q.tuan=k;Q.nTuan=0}
+ diem=Math.round(diem*10)/10;const dd=String(diem).replace('.',',');
+ if(!C.ds.length)return;
+ if(diem<C.ng){setTimeout(()=>{qtLop(`<div style="font-size:64px">💪</div><b>Con được ${dd} điểm.</b><p>Từ <b>${C.ng} điểm</b> là được mở hộp quà bí mật. Lần sau cố lên nhé!</p><button data-qt="dong" style="width:100%">Vâng ạ</button>`);qtNoi(`Con được ${dd} điểm. Từ ${C.ng} điểm là được mở hộp quà. Cố lên nhé!`)},900);return}
+ const muon=diem>=10?2:1,con=Math.max(0,C.tuan-Q.nTuan),n=Math.min(muon,con);
+ if(!n){setTimeout(()=>{qtLop(`<div style="font-size:64px">🌟</div><b>Giỏi quá, ${dd} điểm!</b><p>Tuần này con đã nhận đủ <b>${C.tuan} hộp quà</b> rồi. Tuần sau làm bài tốt sẽ có hộp quà tiếp nhé!</p><button data-qt="dong" style="width:100%">Vâng ạ</button>`);qtNoi(`Giỏi quá! Tuần này con đã nhận đủ hộp quà rồi. Tuần sau làm tốt sẽ có tiếp nhé!`)},900);return}
+ Q.luot+=n;Q.nTuan+=n;luu();qtGhi('hopqua',{tro:ten||'Bài kiểm tra',diem,luot:n});
+ setTimeout(()=>{qtLop(`<div style="font-size:84px;animation:qtrung 1s ease-in-out infinite">🎁</div><b style="font-size:24px">${dd} điểm! Con được ${n} lượt mở hộp quà bí mật!</b><p>Quà thật do bố mẹ chuẩn bị.</p><div style="display:flex;gap:10px"><button data-qt="mo" style="flex:1;background:#FF8FB1">🎁 Mở ngay</button><button data-qt="dong" style="flex:1">Để sau</button></div>`);qtNoi(`Giỏi quá! Con được ${n} lượt mở hộp quà bí mật!`);try{bung(40)}catch(e){}},900)}
+function qtMo(){const Q=qtS(),C=qtCD();if(Q.luot<=0||!C.ds.length){qtDong();return}
+ qtLop(`<div id="qthop" style="font-size:120px;display:inline-block;animation:qtlac .18s linear infinite">🎁</div><p><b>Đang mở hộp quà…</b></p>`);
+ setTimeout(()=>{const g=C.ds[Math.floor(Math.random()*C.ds.length)];Q.luot--;Q.ls.push({t:Date.now(),id:g.id,ten:g.ten,e:g.e,l:g.l});Q.ls=Q.ls.slice(-30);
+  try{S.kho=S.kho||[];S.kho.push({k:'qt-'+(g.id||''),ten:g.ten,ngay:new Date().toISOString(),trao:0})}catch(e){}
+  luu();qtGhi('qua',{qua:g.ten});try{bung(60)}catch(e){}
+  const an=g.l=='an';
+  qtLop(`<div style="font-size:110px">${g.e||'🎁'}</div><b style="font-size:26px">${esc(g.ten)}!</b><p>${an?'🎟️ <b>Phiếu hẹn</b>: bố mẹ sẽ đưa con đi khi sắp xếp được nhé.':'Con đưa máy cho <b>bố mẹ xem</b> để nhận quà nhé!'}</p>${Q.luot>0?`<button data-qt="mo" style="width:100%;background:#FF8FB1;margin-bottom:8px">🎁 Mở hộp tiếp (còn ${Q.luot})</button>`:''}<button data-qt="dong" style="width:100%">Tuyệt quá!</button>`);
+  qtNoi(an?`Hoan hô! Con trúng phiếu hẹn ${g.ten}. Bố mẹ sẽ đưa con đi khi sắp xếp được nhé!`:`Hoan hô! Con trúng ${g.ten}! Con đưa máy cho bố mẹ xem để nhận quà nhé!`)},1600)}
+// nút hộp quà nổi ở màn hình chính khi còn lượt chưa mở
+function qtNut(){let b=document.getElementById('qtnut');const n=(S.qt&&S.qt.luot)||0,o=V&&V.m=='nha'&&n>0&&!document.getElementById('qtlop');
+ if(!o){if(b)b.remove();return}
+ if(!b){b=document.createElement('button');b.id='qtnut';b.dataset.qt='mo';b.style.cssText='position:fixed;right:16px;bottom:18px;z-index:990;font-size:22px;padding:12px 18px;border-radius:999px;border:3px solid #3B2A20;background:#FFB3C9;box-shadow:0 5px 0 #3B2A20;animation:qtrung 1.4s ease-in-out infinite';document.body.appendChild(b)}
+ b.textContent='🎁 Mở hộp quà ('+n+')'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-qt]');if(!t)return;e.stopPropagation();e.preventDefault();if(t.dataset.qt=='mo')qtMo();else qtDong()},true);
+{const st=document.createElement('style');st.textContent='@keyframes qtrung{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(-4deg)}}@keyframes qtlac{0%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}100%{transform:rotate(-10deg)}}#qtlop button{font-size:20px;padding:12px;border-radius:16px;border:3px solid #3B2A20;background:#fff;font-weight:700}';document.head.appendChild(st)}
+setInterval(qtNut,800);
+// nhận cài đặt quà từ app Bố mẹ
+{const g0=typeof apCDGT=='function'?'gt':typeof apCD=='function'?'meo':'';
+ const boc=f=>function(c){try{if(c&&typeof c=='object'&&(c.qua||c.quaNguong||c.quaTuan)){S.qtCD={qua:c.qua,quaNguong:c.quaNguong,quaTuan:c.quaTuan};luu()}}catch(e){}return f.apply(this,arguments)};
+ if(g0=='gt')apCDGT=boc(apCDGT);else if(g0=='meo')apCD=boc(apCD)}
+// Gấu Tuyết: học, ôn không còn mở mảnh ghép; bài thi, đề cô giao, kiểm tra cuối tuần → hộp quà
+if(typeof congManh=='function'){congManh=function(){};
+ const dv0=datVe;datVe=function(dung,tong){const r=dv0.apply(this,arguments);try{if((V.thi||V.ktt)&&tong&&!V.daQT){V.daQT=1;qtThuong(dung/tong*10,V.odCo?'Đề cô giao số '+V.odCo:V.ktt?'Kiểm tra cuối tuần':'Thi thử')}}catch(e){}return r}}
+window.__qt={thuong:qtThuong,mo:qtMo,dv:()=>String(datVe).slice(0,70),cm:()=>String(congManh).slice(0,40),S:()=>S.qt};
+
 /* ===== Sao lưu – khôi phục tiến độ học (dùng chung Gấu Tuyết và Meomeo) =====
    Tự gửi bản sao lên trang tính "Sao lưu" trong Google Sheet của bố mẹ mỗi ngày một lần (và khi đóng app nếu đã quá 6 giờ).
    Có thêm cách thủ công: tải file .json về máy và khôi phục từ file. */
@@ -1050,6 +1098,6 @@ window.__dangO=()=>V.m;
 if(!S.ten)V={m:'moi'};S.nhac=false;ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='ebbd1b38';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='ec7d2327';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__dangO?__dangO():'nha';if(m=='nha'||m=='moi'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
